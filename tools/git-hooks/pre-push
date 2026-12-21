@@ -1,0 +1,8 @@
+#!/bin/sh
+# TENOVA PoC repository policy (ISSUE_REGISTER.md P4-S1, REPOSITORY_CONFIDENTIALITY.md):
+# this repository contains customer documents and customer-derived evidence in its history and must stay local.
+# Every push, to any destination, is refused. This hook is a secondary safeguard only: `git push --no-verify`
+# or removing the hook bypasses it. The primary control is the policy itself (no remote, no push).
+echo "push refused: the TENOVA PoC repository is strictly local (P4-S1). See REPOSITORY_CONFIDENTIALITY.md." >&2
+echo "Remote collaboration requires the separate sanitized repository described there." >&2
+exit 1

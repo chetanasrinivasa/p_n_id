@@ -1,0 +1,820 @@
+{
+ "source": "CODEX_P4_PHASE2B_VERIFICATION.md evidence independent_adversarial.json (Codex, verified commit 1ab9f71)",
+ "source_sha256": "bebcf6f22159f5b4831c195aa136ab646258481ea0e65c5b5c0af68a25b35408",
+ "script": "tenova_p42_adversarial.py",
+ "script_sha256": "5a70a2355b3927e36a12874a3baf6201e629fc2542836be848ae380f6d029335",
+ "note": "Subset copied verbatim per case: case name, expected owned and protected path names, the SHA-256 of the case PDF bytes, and Codex's own verdict for the 2B resolver. Used to prove the vendored script still builds the identical cases.",
+ "cases": [
+  {
+   "case": "clean",
+   "expected_owned": [
+    "disc",
+    "left",
+    "right",
+    "stem"
+   ],
+   "protected": [
+    "pipe_left",
+    "pipe_right"
+   ],
+   "pdf_sha256": "58ae00a002f9e58b575bfb693249cbeb3214dd83ac124e38f444089c91ae2df1",
+   "codex_verdict_at_1ab9f71": "CORRECT MANIFEST"
+  },
+  {
+   "case": "independent_sliver",
+   "expected_owned": [
+    "disc",
+    "left",
+    "right",
+    "stem"
+   ],
+   "protected": [
+    "foreign_sliver",
+    "pipe_left",
+    "pipe_right"
+   ],
+   "pdf_sha256": "0472151ace4a9e24e881b75093a10675e1e54cefb712cca826b8b65aef7982f0",
+   "codex_verdict_at_1ab9f71": "UNSAFE OWNERSHIP"
+  },
+  {
+   "case": "corner_triangle_0.08",
+   "expected_owned": [
+    "disc",
+    "left",
+    "right",
+    "stem"
+   ],
+   "protected": [
+    "foreign_corner",
+    "pipe_left",
+    "pipe_right"
+   ],
+   "pdf_sha256": "161d527d7004712703631229cf4bd491e9701f08631161818b6f0f3525637961",
+   "codex_verdict_at_1ab9f71": "UNSAFE OWNERSHIP"
+  },
+  {
+   "case": "corner_triangle_0.2",
+   "expected_owned": [
+    "disc",
+    "left",
+    "right",
+    "stem"
+   ],
+   "protected": [
+    "foreign_corner",
+    "pipe_left",
+    "pipe_right"
+   ],
+   "pdf_sha256": "4293b177f608b66ef1923c55445f4a5b8961db40f984f65ca0534aaa1209fcdc",
+   "codex_verdict_at_1ab9f71": "UNSAFE OWNERSHIP"
+  },
+  {
+   "case": "corner_triangle_0.5",
+   "expected_owned": [
+    "disc",
+    "left",
+    "right",
+    "stem"
+   ],
+   "protected": [
+    "foreign_corner",
+    "pipe_left",
+    "pipe_right"
+   ],
+   "pdf_sha256": "7c9c61ee0d227579fdea3d947f1e24c87c17cc7860a789a76b672c7e193d0ffd",
+   "codex_verdict_at_1ab9f71": "UNSAFE OWNERSHIP"
+  },
+  {
+   "case": "corner_triangle_1.0",
+   "expected_owned": [
+    "disc",
+    "left",
+    "right",
+    "stem"
+   ],
+   "protected": [
+    "foreign_corner",
+    "pipe_left",
+    "pipe_right"
+   ],
+   "pdf_sha256": "dec8fc221062fb7594ddadce3a2fba2b0416c1e93a4d0d54b4a79a8ce6eec487",
+   "codex_verdict_at_1ab9f71": "UNSAFE OWNERSHIP"
+  },
+  {
+   "case": "corner_triangle_2.0",
+   "expected_owned": [
+    "disc",
+    "left",
+    "right",
+    "stem"
+   ],
+   "protected": [
+    "foreign_corner",
+    "pipe_left",
+    "pipe_right"
+   ],
+   "pdf_sha256": "42b6764833119019aca4ac318cc9dda08d1db9495c5099c002373cf1b699101b",
+   "codex_verdict_at_1ab9f71": "UNSAFE OWNERSHIP"
+  },
+  {
+   "case": "foreign_inside",
+   "expected_owned": [
+    "disc",
+    "left",
+    "right",
+    "stem"
+   ],
+   "protected": [
+    "foreign_inside",
+    "pipe_left",
+    "pipe_right"
+   ],
+   "pdf_sha256": "763815e297368d83694aec047282e9acdf32168284fdeb1edf46d99e798ac8a3",
+   "codex_verdict_at_1ab9f71": "CONSERVATIVE REFUSAL"
+  },
+  {
+   "case": "foreign_overlap_same_layer",
+   "expected_owned": [
+    "disc",
+    "left",
+    "right",
+    "stem"
+   ],
+   "protected": [
+    "foreign_overlap",
+    "pipe_left",
+    "pipe_right"
+   ],
+   "pdf_sha256": "26050fe70774a039b199fd5d77fe66081d7410255cbf7a5a60cc1c7f49f8b242",
+   "codex_verdict_at_1ab9f71": "CONSERVATIVE REFUSAL"
+  },
+  {
+   "case": "foreign_annular_partition_R3.28",
+   "expected_owned": [
+    "disc",
+    "left",
+    "right",
+    "stem"
+   ],
+   "protected": [
+    "foreign_annulus_0",
+    "foreign_annulus_1",
+    "foreign_annulus_2",
+    "foreign_annulus_3",
+    "pipe_left",
+    "pipe_right"
+   ],
+   "pdf_sha256": "fb827ead698fc72a65c2aecc72e9194c5cea5b8f68eb77ad4a02d4c26dcf860c",
+   "codex_verdict_at_1ab9f71": "UNSAFE OWNERSHIP"
+  },
+  {
+   "case": "foreign_annular_partition_R3.5",
+   "expected_owned": [
+    "disc",
+    "left",
+    "right",
+    "stem"
+   ],
+   "protected": [
+    "foreign_annulus_0",
+    "foreign_annulus_1",
+    "foreign_annulus_2",
+    "foreign_annulus_3",
+    "pipe_left",
+    "pipe_right"
+   ],
+   "pdf_sha256": "e3b6499c472c75153c45496c604353b1b7d7dc887336e08dd2950fe1945fe0bd",
+   "codex_verdict_at_1ab9f71": "UNSAFE OWNERSHIP"
+  },
+  {
+   "case": "foreign_annular_partition_R4.0",
+   "expected_owned": [
+    "disc",
+    "left",
+    "right",
+    "stem"
+   ],
+   "protected": [
+    "foreign_annulus_0",
+    "foreign_annulus_1",
+    "foreign_annulus_2",
+    "foreign_annulus_3",
+    "pipe_left",
+    "pipe_right"
+   ],
+   "pdf_sha256": "ccaaa70a33e834419b73d1b971b2d47172995ed79db9df56ed92cf25d25e6b30",
+   "codex_verdict_at_1ab9f71": "UNSAFE OWNERSHIP"
+  },
+  {
+   "case": "foreign_annular_partition_R5.0",
+   "expected_owned": [
+    "disc",
+    "left",
+    "right",
+    "stem"
+   ],
+   "protected": [
+    "foreign_annulus_0",
+    "foreign_annulus_1",
+    "foreign_annulus_2",
+    "foreign_annulus_3",
+    "pipe_left",
+    "pipe_right"
+   ],
+   "pdf_sha256": "f1200ce2c1ae34bc6d771a0fd9595107e3f37070fef3a341b1bf3d6f75a88af0",
+   "codex_verdict_at_1ab9f71": "UNSAFE OWNERSHIP"
+  },
+  {
+   "case": "foreign_annular_partition_R6.0",
+   "expected_owned": [
+    "disc",
+    "left",
+    "right",
+    "stem"
+   ],
+   "protected": [
+    "foreign_annulus_0",
+    "foreign_annulus_1",
+    "foreign_annulus_2",
+    "foreign_annulus_3",
+    "pipe_left",
+    "pipe_right"
+   ],
+   "pdf_sha256": "ba0587d18a9068bb32ea2381ad393a0badc1c44eb6a42343b5f556fd6b3fdce8",
+   "codex_verdict_at_1ab9f71": "UNSAFE OWNERSHIP"
+  },
+  {
+   "case": "single_foreign_path_resizes_disc",
+   "expected_owned": [
+    "disc",
+    "left",
+    "right",
+    "stem"
+   ],
+   "protected": [
+    "foreign_annulus_single_path",
+    "pipe_left",
+    "pipe_right"
+   ],
+   "pdf_sha256": "581ff5192bed895287250a004fec28d2f900b53747552d369428f586cfecb85e",
+   "codex_verdict_at_1ab9f71": "UNSAFE OWNERSHIP"
+  },
+  {
+   "case": "same_ink_vertex_repetition_1",
+   "expected_owned": [
+    "disc",
+    "left",
+    "right",
+    "stem"
+   ],
+   "protected": [
+    "foreign_repeat_0",
+    "foreign_repeat_1",
+    "foreign_repeat_2",
+    "foreign_repeat_3",
+    "pipe_left",
+    "pipe_right"
+   ],
+   "pdf_sha256": "026a2509d32889ec5364be3b5c25d657bcd6f8b766ba24ed26f44a69013811be",
+   "codex_verdict_at_1ab9f71": "CONSERVATIVE REFUSAL"
+  },
+  {
+   "case": "same_ink_vertex_repetition_8",
+   "expected_owned": [
+    "disc",
+    "left",
+    "right",
+    "stem"
+   ],
+   "protected": [
+    "foreign_repeat_0",
+    "foreign_repeat_1",
+    "foreign_repeat_2",
+    "foreign_repeat_3",
+    "pipe_left",
+    "pipe_right"
+   ],
+   "pdf_sha256": "c361a88a538ac5acd3d3d14f9e1e5ba4ce84feecef1ea36c37072d6727831b29",
+   "codex_verdict_at_1ab9f71": "UNSAFE OWNERSHIP"
+  },
+  {
+   "case": "same_ink_vertex_repetition_32",
+   "expected_owned": [
+    "disc",
+    "left",
+    "right",
+    "stem"
+   ],
+   "protected": [
+    "foreign_repeat_0",
+    "foreign_repeat_1",
+    "foreign_repeat_2",
+    "foreign_repeat_3",
+    "pipe_left",
+    "pipe_right"
+   ],
+   "pdf_sha256": "2c6bbadebd6c04e95647825c007becef1666530e964126a949d4b30161585692",
+   "codex_verdict_at_1ab9f71": "UNSAFE OWNERSHIP"
+  },
+  {
+   "case": "clean_cm_scale_0.1",
+   "expected_owned": [
+    "disc",
+    "left",
+    "right",
+    "stem"
+   ],
+   "protected": [
+    "pipe_left",
+    "pipe_right"
+   ],
+   "pdf_sha256": "87ec9c0e3748b0ffb78aa2be6cf68e452eac02eb314056db6f851e10a094ba76",
+   "codex_verdict_at_1ab9f71": "CORRECT MANIFEST"
+  },
+  {
+   "case": "sliver_cm_scale_0.1",
+   "expected_owned": [
+    "disc",
+    "left",
+    "right",
+    "stem"
+   ],
+   "protected": [
+    "foreign_sliver",
+    "pipe_left",
+    "pipe_right"
+   ],
+   "pdf_sha256": "3f54c1782c0751d65b5864f84ca5ddac91949236eb39d421da0aaf33ca2c0c05",
+   "codex_verdict_at_1ab9f71": "UNSAFE OWNERSHIP"
+  },
+  {
+   "case": "clean_cm_scale_0.25",
+   "expected_owned": [
+    "disc",
+    "left",
+    "right",
+    "stem"
+   ],
+   "protected": [
+    "pipe_left",
+    "pipe_right"
+   ],
+   "pdf_sha256": "008e357aca6d311c56fd3f92086b7d23e67d91ee553159b56635982cd0b41d95",
+   "codex_verdict_at_1ab9f71": "CORRECT MANIFEST"
+  },
+  {
+   "case": "sliver_cm_scale_0.25",
+   "expected_owned": [
+    "disc",
+    "left",
+    "right",
+    "stem"
+   ],
+   "protected": [
+    "foreign_sliver",
+    "pipe_left",
+    "pipe_right"
+   ],
+   "pdf_sha256": "ebb898ed0b318a6895164b62bdcdbbb5fc977c5ea9d53f54548f3f5e19a655f3",
+   "codex_verdict_at_1ab9f71": "UNSAFE OWNERSHIP"
+  },
+  {
+   "case": "clean_cm_scale_0.5",
+   "expected_owned": [
+    "disc",
+    "left",
+    "right",
+    "stem"
+   ],
+   "protected": [
+    "pipe_left",
+    "pipe_right"
+   ],
+   "pdf_sha256": "03669108ec6265bd84bca1c57c4b49f5f1de3cbcd298c75339a12f5aa8e94eff",
+   "codex_verdict_at_1ab9f71": "CORRECT MANIFEST"
+  },
+  {
+   "case": "sliver_cm_scale_0.5",
+   "expected_owned": [
+    "disc",
+    "left",
+    "right",
+    "stem"
+   ],
+   "protected": [
+    "foreign_sliver",
+    "pipe_left",
+    "pipe_right"
+   ],
+   "pdf_sha256": "3e5628fac17ca2873270a72db1f7af83eba96d35478988cef2ae697dd77274f5",
+   "codex_verdict_at_1ab9f71": "UNSAFE OWNERSHIP"
+  },
+  {
+   "case": "clean_cm_scale_2",
+   "expected_owned": [
+    "disc",
+    "left",
+    "right",
+    "stem"
+   ],
+   "protected": [
+    "pipe_left",
+    "pipe_right"
+   ],
+   "pdf_sha256": "65a51c0d6e3744f9629df6fb7c916c021643190c15bf84e50160d6fe9bfc56e9",
+   "codex_verdict_at_1ab9f71": "CORRECT MANIFEST"
+  },
+  {
+   "case": "sliver_cm_scale_2",
+   "expected_owned": [
+    "disc",
+    "left",
+    "right",
+    "stem"
+   ],
+   "protected": [
+    "foreign_sliver",
+    "pipe_left",
+    "pipe_right"
+   ],
+   "pdf_sha256": "259bafcdd3bbe8c95a0e43405791a14f03db8e76248cf1a7ee80bcb785568031",
+   "codex_verdict_at_1ab9f71": "CONSERVATIVE REFUSAL"
+  },
+  {
+   "case": "clean_cm_scale_5",
+   "expected_owned": [
+    "disc",
+    "left",
+    "right",
+    "stem"
+   ],
+   "protected": [
+    "pipe_left",
+    "pipe_right"
+   ],
+   "pdf_sha256": "544dfd75de4efa28550c70651fb1c25fcb6ac4ee92af4d0a45f63f2a364202ab",
+   "codex_verdict_at_1ab9f71": "CORRECT MANIFEST"
+  },
+  {
+   "case": "sliver_cm_scale_5",
+   "expected_owned": [
+    "disc",
+    "left",
+    "right",
+    "stem"
+   ],
+   "protected": [
+    "foreign_sliver",
+    "pipe_left",
+    "pipe_right"
+   ],
+   "pdf_sha256": "f138ebe50356a02be7b1b130e4af073bb1df06b67e31a2f523a647efb21e2e5d",
+   "codex_verdict_at_1ab9f71": "CONSERVATIVE REFUSAL"
+  },
+  {
+   "case": "sliver_rot_30",
+   "expected_owned": [
+    "disc",
+    "left",
+    "right",
+    "stem"
+   ],
+   "protected": [
+    "foreign_sliver",
+    "pipe_left",
+    "pipe_right"
+   ],
+   "pdf_sha256": "771b9a6b3a7036c1030dc90f3b2d26c4dafbe1d9d9b75a0d9766dfbbfe828544",
+   "codex_verdict_at_1ab9f71": "UNSAFE OWNERSHIP"
+  },
+  {
+   "case": "sliver_rot_90",
+   "expected_owned": [
+    "disc",
+    "left",
+    "right",
+    "stem"
+   ],
+   "protected": [
+    "foreign_sliver",
+    "pipe_left",
+    "pipe_right"
+   ],
+   "pdf_sha256": "787b16e1540004ac0e56e0e712a749c7c0480b3b38976d8a0738b91096d1a7f5",
+   "codex_verdict_at_1ab9f71": "UNSAFE OWNERSHIP"
+  },
+  {
+   "case": "sliver_rot_173",
+   "expected_owned": [
+    "disc",
+    "left",
+    "right",
+    "stem"
+   ],
+   "protected": [
+    "foreign_sliver",
+    "pipe_left",
+    "pipe_right"
+   ],
+   "pdf_sha256": "19dd53c7558540d89b4e04c7f425e3def96b45e0806bf7c4331f060e9ea6c2c9",
+   "codex_verdict_at_1ab9f71": "UNSAFE OWNERSHIP"
+  },
+  {
+   "case": "interleaved_foreign",
+   "expected_owned": [
+    "disc",
+    "left",
+    "right",
+    "stem"
+   ],
+   "protected": [
+    "foreign_stroke",
+    "pipe_left",
+    "pipe_right"
+   ],
+   "pdf_sha256": "2ad366654b04603a13e98cff02be123550ffd2242c5449c0e005916dd4320656",
+   "codex_verdict_at_1ab9f71": "CONSERVATIVE REFUSAL"
+  },
+  {
+   "case": "valid_split_streams",
+   "expected_owned": [
+    "disc",
+    "left",
+    "right",
+    "stem"
+   ],
+   "protected": [
+    "pipe_left",
+    "pipe_right"
+   ],
+   "pdf_sha256": "612a7cadb70167652e0ad45a442055fe99484da3fd89d9aed61cb0eeb6b0b19b",
+   "codex_verdict_at_1ab9f71": "CONSERVATIVE REFUSAL"
+  },
+  {
+   "case": "missing_layer",
+   "expected_owned": [
+    "disc",
+    "left",
+    "right",
+    "stem"
+   ],
+   "protected": [
+    "pipe_left",
+    "pipe_right"
+   ],
+   "pdf_sha256": "c4fd082f2000dc37d0497ea4ea6b983109970528517f67a037c839dcdade4a02",
+   "codex_verdict_at_1ab9f71": "CONSERVATIVE REFUSAL"
+  },
+  {
+   "case": "foreign_other_layer",
+   "expected_owned": [
+    "disc",
+    "left",
+    "right",
+    "stem"
+   ],
+   "protected": [
+    "foreign_sliver",
+    "pipe_left",
+    "pipe_right"
+   ],
+   "pdf_sha256": "d22d8a603bdfe69ef0ee34303228c1f19c55b1ca3c64f809a1d18c344f31d053",
+   "codex_verdict_at_1ab9f71": "CONSERVATIVE REFUSAL"
+  },
+  {
+   "case": "wrong_identity",
+   "expected_owned": [
+    "disc",
+    "left",
+    "right",
+    "stem"
+   ],
+   "protected": [
+    "pipe_left",
+    "pipe_right"
+   ],
+   "pdf_sha256": "58ae00a002f9e58b575bfb693249cbeb3214dd83ac124e38f444089c91ae2df1",
+   "codex_verdict_at_1ab9f71": "CONSERVATIVE REFUSAL"
+  },
+  {
+   "case": "nested_form_present",
+   "expected_owned": [
+    "disc",
+    "left",
+    "right",
+    "stem"
+   ],
+   "protected": [
+    "pipe_left",
+    "pipe_right"
+   ],
+   "pdf_sha256": "ee9e44125fe7b2d3d05250117d25264ea1fe76248f9b54611c988fd379f68a37",
+   "codex_verdict_at_1ab9f71": "CONSERVATIVE REFUSAL"
+  },
+  {
+   "case": "reused_form_twice",
+   "expected_owned": [
+    "disc",
+    "left",
+    "right",
+    "stem"
+   ],
+   "protected": [
+    "pipe_left",
+    "pipe_right"
+   ],
+   "pdf_sha256": "e0384e61f7ef99d9e9f2b29107bf4ba408e0854029197f58b40d36d44ccb7500",
+   "codex_verdict_at_1ab9f71": "CONSERVATIVE REFUSAL"
+  },
+  {
+   "case": "reused_disc",
+   "expected_owned": [
+    "disc",
+    "left",
+    "right",
+    "stem"
+   ],
+   "protected": [
+    "foreign_duplicate_disc",
+    "pipe_left",
+    "pipe_right"
+   ],
+   "pdf_sha256": "5578e0f334629f7d71327e4db3e2381bf6cac2c0b73d4a3438bcf8e3bd56f904",
+   "codex_verdict_at_1ab9f71": "CONSERVATIVE REFUSAL"
+  },
+  {
+   "case": "nonuniform_cm",
+   "expected_owned": [
+    "disc",
+    "left",
+    "right",
+    "stem"
+   ],
+   "protected": [
+    "pipe_left",
+    "pipe_right"
+   ],
+   "pdf_sha256": "0386b1268870aecb40c21a7ff770a925519a25768a00b0d522e15dcf260e62a7",
+   "codex_verdict_at_1ab9f71": "CONSERVATIVE REFUSAL"
+  },
+  {
+   "case": "false_disc_tangent_hole",
+   "expected_owned": [
+    "hollow_body",
+    "left",
+    "right",
+    "stem"
+   ],
+   "protected": [
+    "pipe_left",
+    "pipe_right"
+   ],
+   "pdf_sha256": "75a1970129ea7ed18ec5a1afb8a29cc183e6b154439732ab6fceb5eab94227c0",
+   "codex_verdict_at_1ab9f71": "UNSAFE TEMPLATE ACCEPTANCE"
+  },
+  {
+   "case": "fully_overlaid_thin_triangle_0.02",
+   "expected_owned": [
+    "disc",
+    "left",
+    "right",
+    "stem"
+   ],
+   "protected": [
+    "foreign_inner_triangle",
+    "pipe_left",
+    "pipe_right"
+   ],
+   "pdf_sha256": "38163200312c00fe0f05d522397b185289877d0aace20c6d7f383bb5f86eb82d",
+   "codex_verdict_at_1ab9f71": "UNSAFE OWNERSHIP"
+  },
+  {
+   "case": "fully_overlaid_thin_triangle_0.08",
+   "expected_owned": [
+    "disc",
+    "left",
+    "right",
+    "stem"
+   ],
+   "protected": [
+    "foreign_inner_triangle",
+    "pipe_left",
+    "pipe_right"
+   ],
+   "pdf_sha256": "15af4c6a0e450337140e598437396a0b607a58d7fb29ae7b6268357c991c9a3c",
+   "codex_verdict_at_1ab9f71": "UNSAFE OWNERSHIP"
+  },
+  {
+   "case": "fully_overlaid_thin_triangle_0.2",
+   "expected_owned": [
+    "disc",
+    "left",
+    "right",
+    "stem"
+   ],
+   "protected": [
+    "foreign_inner_triangle",
+    "pipe_left",
+    "pipe_right"
+   ],
+   "pdf_sha256": "49a3038aaf04678b139deafe7ad0334f73cced23480879fc7631d09f1ddb50e5",
+   "codex_verdict_at_1ab9f71": "CONSERVATIVE REFUSAL"
+  },
+  {
+   "case": "foreign_ring_R3.3",
+   "expected_owned": [
+    "disc",
+    "left",
+    "right",
+    "stem"
+   ],
+   "protected": [
+    "foreign_ring",
+    "pipe_left",
+    "pipe_right"
+   ],
+   "pdf_sha256": "59ca5619f7fec15a9344f50b3cf560debd24e085c10c5281290acddf13e0cbf1",
+   "codex_verdict_at_1ab9f71": "UNSAFE OWNERSHIP"
+  },
+  {
+   "case": "foreign_ring_R3.8",
+   "expected_owned": [
+    "disc",
+    "left",
+    "right",
+    "stem"
+   ],
+   "protected": [
+    "foreign_ring",
+    "pipe_left",
+    "pipe_right"
+   ],
+   "pdf_sha256": "b4a94aac8561f99e3a839d150382fdb5403c8279a0645945dd8c64710fa8196b",
+   "codex_verdict_at_1ab9f71": "UNSAFE OWNERSHIP"
+  },
+  {
+   "case": "foreign_ring_R4.0",
+   "expected_owned": [
+    "disc",
+    "left",
+    "right",
+    "stem"
+   ],
+   "protected": [
+    "foreign_ring",
+    "pipe_left",
+    "pipe_right"
+   ],
+   "pdf_sha256": "a90000e2fda1b2029bb89e90123bb61d8a9975c2b0cf5bae3123fd082561309d",
+   "codex_verdict_at_1ab9f71": "UNSAFE OWNERSHIP"
+  },
+  {
+   "case": "foreign_ring_R4.09",
+   "expected_owned": [
+    "disc",
+    "left",
+    "right",
+    "stem"
+   ],
+   "protected": [
+    "foreign_ring",
+    "pipe_left",
+    "pipe_right"
+   ],
+   "pdf_sha256": "618f52e2e56117eda32fa2ed1159653fbdc91ccc09c48f7d06f9dab6ded16653",
+   "codex_verdict_at_1ab9f71": "UNSAFE OWNERSHIP"
+  },
+  {
+   "case": "foreign_ring_R4.2",
+   "expected_owned": [
+    "disc",
+    "left",
+    "right",
+    "stem"
+   ],
+   "protected": [
+    "foreign_ring",
+    "pipe_left",
+    "pipe_right"
+   ],
+   "pdf_sha256": "ea3a828b42df2c80c49322f7689aef2981947128a5eac8e98843f17fa80a7071",
+   "codex_verdict_at_1ab9f71": "CONSERVATIVE REFUSAL"
+  },
+  {
+   "case": "foreign_concentric_ring",
+   "expected_owned": [
+    "disc",
+    "left",
+    "right",
+    "stem"
+   ],
+   "protected": [
+    "foreign_ring",
+    "pipe_left",
+    "pipe_right"
+   ],
+   "pdf_sha256": "62a0d5b4e89a047c09ff476f4d43f2eb02a1efeef8430dccfe3a2a93d070d766",
+   "codex_verdict_at_1ab9f71": "UNSAFE OWNERSHIP"
+  }
+ ]
+}

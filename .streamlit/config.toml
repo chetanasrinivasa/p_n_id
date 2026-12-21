@@ -1,0 +1,26 @@
+[theme]
+base = "light"
+primaryColor = "#1F3A68"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F2F4F8"
+textColor = "#1B2430"
+font = "sans-serif"
+baseFontSize = 14
+baseRadius = "small"
+borderColor = "#D5DAE3"
+showWidgetBorder = true
+
+[theme.sidebar]
+backgroundColor = "#F2F4F8"
+
+[server]
+# Engineering documents stay on this machine. Change to 0.0.0.0 only on a trusted network.
+address = "localhost"
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "viewer"
+# Navigation is the application header (ui_shell.header); no sidebar page list.
+showSidebarNavigation = false

@@ -1,0 +1,333 @@
+{
+  "version": "P2A-1",
+  "legend": {
+    "file": "inputs/214THP1-DOINA-PSO-0100-001-02-ISO.pdf",
+    "drawing_number": "214THP1-DOINA-PSO-0100 rev 02",
+    "page": 1,
+    "panel": "VALVES SYMBOLS",
+    "panel_region": [
+      555.6,
+      1111.7,
+      952.4,
+      1341.2
+    ],
+    "exclude_layers": [
+      "ITTEXT",
+      "I17TABLAS"
+    ],
+    "note": "legend_region values are manually configured PDF-point boxes around each symbol (excluding its label text and pipe stubs), measured on the legend sheet. They locate the reference only; nothing here refers to target drawings. Pipe stubs (I09PRIMARY LINE) are kept so references show their port connections."
+  },
+  "drawing": {
+    "exclude_layers": [
+      "ITTEXT",
+      "Text",
+      "99FORMATO",
+      "IHHATCH"
+    ],
+    "note": "Layers excluded on layered drawings: stroked text, sheet frame and hatching. All other layers are searched; the fitting layer is not assumed to contain every symbol."
+  },
+  "candidate_generator": {
+    "end_ratio": [
+      1.3,
+      2.2
+    ],
+    "end_length": [
+      4.0,
+      40.0
+    ],
+    "length_tol": 0.06,
+    "parallel_tol": 0.002,
+    "perp_tol": 0.03,
+    "note": "Legend symbols have spacing/end-length 1.48-1.50. The range is widened to 1.3-2.2 because PSO-3005 also uses compact block variants (end length 8.40-8.52, ratio 2.0) that are not in the legend."
+  },
+  "classifier": {
+    "method": "feature_signature",
+    "feature_bands": {
+      "bowtie": [
+        0.4,
+        0.7
+      ],
+      "line_through": [
+        0.5,
+        0.75
+      ],
+      "center_solid": [
+        0.3,
+        0.6
+      ],
+      "ring": [
+        0.6,
+        0.8
+      ],
+      "ring_gate": [
+        0.45,
+        0.55
+      ],
+      "end_solid": [
+        0.4,
+        0.7
+      ],
+      "residual": [
+        0.07,
+        0.1
+      ],
+      "stem": [
+        0.5,
+        0.5
+      ],
+      "port_connected": [
+        0.5,
+        0.5
+      ]
+    },
+    "template_accept": 0.78,
+    "template_margin": 0.06,
+    "note": "Primary decision: topological feature signatures (features.py), each verified against its own legend reference. A value inside a feature's [low, high] band is uncertain and makes the result 'ambiguous'. Template F1 (classify.py) is reported as secondary evidence; experiments showed it fails on project block variants (see VERIFICATION_P2A.md). common_signature applies to every valve class: an inline valve must have a pipe stroke leaving at least one port along its axis (library 'ports').",
+    "common_signature": {
+      "port_connected": "high"
+    }
+  },
+  "symbols": [
+    {
+      "type": "butterfly",
+      "label": "Butterfly valve",
+      "priority": 1,
+      "supported": true,
+      "legend_label": "BUTTERFLY VALVE",
+      "legend_region": [
+        575.0,
+        1198.0,
+        605.0,
+        1217.0
+      ],
+      "ports": [
+        [
+          -0.5,
+          0.0
+        ],
+        [
+          0.5,
+          0.0
+        ]
+      ],
+      "orientations": "any",
+      "mirror": true,
+      "features": [
+        "two port-end strokes",
+        "single diagonal disc through centre",
+        "filled centre dot",
+        "no bowtie"
+      ],
+      "signature": {
+        "bowtie": "low",
+        "line_through": "high",
+        "center_solid": "high",
+        "stem": "low",
+        "residual": "low"
+      }
+    },
+    {
+      "type": "ball",
+      "label": "Ball valve",
+      "priority": 1,
+      "supported": true,
+      "legend_label": "BALL VALVE",
+      "legend_region": [
+        574.0,
+        1139.0,
+        604.0,
+        1158.0
+      ],
+      "ports": [
+        [
+          -0.5,
+          0.0
+        ],
+        [
+          0.5,
+          0.0
+        ]
+      ],
+      "orientations": "any",
+      "mirror": true,
+      "features": [
+        "bowtie (two triangles meeting at centre)",
+        "hollow centre circle",
+        "bowtie diagonals cross inside circle"
+      ],
+      "signature": {
+        "bowtie": "high",
+        "ring": "high",
+        "center_solid": "low",
+        "stem": "low",
+        "residual": "low"
+      }
+    },
+    {
+      "type": "globe",
+      "label": "Globe valve",
+      "priority": 2,
+      "supported": true,
+      "legend_label": "GLOBE VALVE",
+      "legend_region": [
+        574.0,
+        1168.0,
+        605.0,
+        1188.0
+      ],
+      "ports": [
+        [
+          -0.5,
+          0.0
+        ],
+        [
+          0.5,
+          0.0
+        ]
+      ],
+      "orientations": "any",
+      "mirror": true,
+      "features": [
+        "bowtie",
+        "filled centre disk"
+      ],
+      "signature": {
+        "bowtie": "high",
+        "center_solid": "high",
+        "stem": "low",
+        "residual": "low"
+      }
+    },
+    {
+      "type": "gate",
+      "label": "Gate valve (or generic valve)",
+      "priority": 2,
+      "supported": true,
+      "legend_label": "GATE VALVE (OR GENERIC VALVE)",
+      "legend_region": [
+        574.0,
+        1255.0,
+        604.0,
+        1274.0
+      ],
+      "ports": [
+        [
+          -0.5,
+          0.0
+        ],
+        [
+          0.5,
+          0.0
+        ]
+      ],
+      "orientations": "any",
+      "mirror": true,
+      "features": [
+        "bowtie",
+        "empty centre"
+      ],
+      "signature": {
+        "bowtie": "high",
+        "ring": "low@ring_gate",
+        "center_solid": "low",
+        "stem": "low",
+        "residual": "low"
+      }
+    },
+    {
+      "type": "check",
+      "label": "Check valve (reference negative)",
+      "priority": 3,
+      "supported": false,
+      "legend_label": "CHECK VALVE (NOTE 1)",
+      "legend_region": [
+        575.0,
+        1227.0,
+        605.0,
+        1246.0
+      ],
+      "ports": [
+        [
+          -0.5,
+          0.0
+        ],
+        [
+          0.5,
+          0.0
+        ]
+      ],
+      "orientations": "any",
+      "mirror": true,
+      "features": [
+        "two port-end strokes",
+        "full-length diagonal",
+        "arrowhead at one end",
+        "no centre dot"
+      ],
+      "signature": {
+        "bowtie": "low",
+        "line_through": "high",
+        "center_solid": "low",
+        "end_solid": "high"
+      }
+    },
+    {
+      "type": "plug",
+      "label": "Plug valve (reference negative)",
+      "priority": 3,
+      "supported": false,
+      "legend_label": "PLUG VALVE",
+      "legend_region": [
+        778.0,
+        1139.0,
+        808.0,
+        1158.0
+      ],
+      "ports": [
+        [
+          -0.5,
+          0.0
+        ],
+        [
+          0.5,
+          0.0
+        ]
+      ],
+      "orientations": "any",
+      "mirror": true,
+      "features": [
+        "two half-bowties",
+        "trapezoid plug at centre",
+        "no feature signature: template evidence only"
+      ],
+      "signature": {}
+    }
+  ],
+  "negative_rules": [
+    {
+      "name": "actuated_valve_body",
+      "label": "Actuated / control valve body (out of manual-valve scope)",
+      "signature": {
+        "bowtie": "high",
+        "stem": "high"
+      },
+      "source": "Legend ACTUATORS SYMBOLS panel: actuators attach to the valve body centre by a stem perpendicular to the pipe."
+    }
+  ],
+  "pipe_gap_generator": {
+    "enabled": true,
+    "pipe_layers": [
+      "I09PRIMARY LINE",
+      "I10SECONDARY LINE",
+      "I17TABLAS"
+    ],
+    "gap": [
+      8.0,
+      40.0
+    ],
+    "perp_tol": 0.3,
+    "min_pipe": 6.0,
+    "default_ratio": 1.5,
+    "note": "Second candidate generator: facing endpoints of collinear pipe segments. Pipe layers are configurable; on PSO-3005 most process lines are I09PRIMARY LINE but some branch lines (e.g. to valve 4301) are on I17TABLAS, so layer names are not assumed to be semantic. An empty list searches all layers."
+  }
+}

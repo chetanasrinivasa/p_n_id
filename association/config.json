@@ -1,0 +1,33 @@
+{
+  "version": "p2b-1",
+  "note": "Layer roles for Autodesk Intelligent P&ID exports (inspected on PSO-3005). Edit here for other drawings; no layer names are used in code.",
+  "layers": {
+    "process": ["I09PRIMARY LINE", "I10SECONDARY LINE"],
+    "process_conditional": ["I17TABLAS"],
+    "process_conditional_note": "I17TABLAS holds tables and also short drain stubs; its geometry is kept only where it connects to the process network or a valve port.",
+    "excluded_signals": ["I13PNEUMATIC SIGNAL", "I16ELETTRICA", "I11CONNSOFTWARE", "I19LINEA INSTRUMENTOS", "I12CAPILLARY TUBE"],
+    "leaders": ["IDDIM"],
+    "flow_arrows": ["IDDIM", "Annotation"],
+    "flow_arrows_note": "small filled triangles; a pipe that stops at an arrow base continues from the arrow tip",
+    "off_page_connectors": ["I14CONNECTOR"],
+    "equipment": ["I05EQUIPOS"],
+    "instruments": ["I01INSTRUMENTOS"],
+    "fittings": ["I15P FITTINGS"],
+    "revision_clouds": ["I18SEGMENTS"]
+  },
+  "tolerances_pt": {
+    "node_snap": 0.75,
+    "t_junction": 0.75,
+    "valve_port_snap": 3.0,
+    "inline_gap_max": 90.0,
+    "inline_gap_lateral": 1.0,
+    "terminal_contact": 2.5,
+    "leader_to_tag": 24.0,
+    "leader_to_pipe": 12.0,
+    "tag_above_pipe": [-4.0, 12.0],
+    "tag_min_overlap": 0.5,
+    "tag_ambiguity_margin": 3.0,
+    "reducer_label_radius": 40.0
+  },
+  "walk": {"straight_cos": 0.98, "max_steps": 400}
+}

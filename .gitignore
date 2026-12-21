@@ -1,0 +1,21 @@
+# Internal handover: adding a remote requires a separate publication review.
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+inputs/
+outputs/
+local_evidence/
+local_ownership/
+screenshots/
+shots/
+specs/synthetic/*.pdf
+specs/synthetic/REGISTRY.json
+evaluation/results/
+evaluation/ground_truth*.json
+*.pending.pdf
+*.log
+recognition_report.json
