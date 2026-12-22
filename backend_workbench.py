@@ -279,7 +279,14 @@ class BackendSession:
             raise BackendError('Unknown or duplicate instance ID')
         return found[0]
 
-    def preview(self, instance_id, target_type):
+    def preview(self, instance_id, target_type, stage=None):
+        """Optional `stage(key)`: called as the backend reaches each preview stage (replacement.progress_stages);
+        reporting only."""
+        from replacement import progress_stages
+        with progress_stages.reporting(stage):
+            return self._preview(instance_id, target_type)
+
+    def _preview(self, instance_id, target_type):
         self._check_current()
         self._preview_bindings.pop((instance_id, target_type), None)
         c = self._candidate(instance_id)
@@ -306,10 +313,13 @@ class BackendSession:
             self._preview_bindings[(instance_id, target_type)] = self._head_sha
         return out
 
-    def apply_requests(self, requests, confirm=False, reviewer='', progress=None):
+    def apply_requests(self, requests, confirm=False, reviewer='', progress=None, stage=None):
+        """Optional `stage(key)`: called as the transaction reaches each stage (replacement.progress_stages);
+        reporting only, it cannot affect the transaction."""
         from demo_correction.requests import apply_requests
         from backend_queries import public_transaction
-        with self._operation_lock:
+        from replacement import progress_stages
+        with self._operation_lock, progress_stages.reporting(stage):
             return public_transaction(apply_requests(self, requests, confirm, reviewer, progress))
 
     def revalidate(self):

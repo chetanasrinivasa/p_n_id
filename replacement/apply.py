@@ -44,6 +44,7 @@ from . import contentstream as cs
 from .annotations import page_annots
 from . import ownership
 from . import ownership_engine
+from . import progress_stages
 from .vector_replace import (KEYWORDS, ReplacementError, _layer, _signature, demo_title, edit_document,
                              establish_ownership, frame_from_candidate)
 
@@ -118,6 +119,7 @@ def apply_vector(drawing, spec, report, output, confirm=False, lib=None):
     c = next(c for c in report['candidates'] if c['id'] == f['candidate_id'])
 
     # Reconfirm the symbol against the source document, independent of cached results.
+    progress_stages.report('source')
     before, cur, tag = _redetect(drawing, c['center'], lib)
     if cur is None or (cur['recognition_status'], cur['type']) != ('classified', source_type):
         raise ReplacementError('Stale or ambiguous detection: the reviewed symbol is not re-detected as '
@@ -152,6 +154,7 @@ def apply_vector(drawing, spec, report, output, confirm=False, lib=None):
     finally:
         doc.close()
     try:
+        progress_stages.report('verify')
         ver = verify(drawing, tmp, report['source_sha256'], rec, cur, before, tag, source_type, target_type, lib)
         if not ver['passed']:
             failed = '; '.join(f"{ch['check']} ({_status(ch)})" for ch in ver['checks']

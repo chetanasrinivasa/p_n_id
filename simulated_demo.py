@@ -101,9 +101,11 @@ class ReferenceRegistry:
         return {tid for tid, p in self.centres.items() if np.linalg.norm(np.asarray(p) - c) <= LEAVE_ONE_OUT_PT}
 
     @classmethod
-    def build(cls, drawing, candidates, lib):
+    def build(cls, drawing, candidates, lib, geometry_cache=None):
         """Legend templates plus one reference per classified valve symbol of `drawing` (its legacy resolver
-        source selection). Candidates come from the analysis already run on this drawing."""
+        source selection). Candidates come from the analysis already run on this drawing. With a session
+        `geometry_cache`, the drawing is parsed through it (same result), so later ownership checks on the
+        unmodified drawing reuse the parse."""
         import fitz
         from replacement import contentstream as cs, ownership as ow, template_library as TL, vector_replace as vr
         templates, centres, built, skipped = [], {}, [], []
@@ -117,7 +119,8 @@ class ReferenceRegistry:
         sha = TL.sha256_file(drawing)
         ex = tuple(lib.config['drawing']['exclude_layers'])
         with fitz.open(drawing) as d:
-            objs, layers = cs.page_paths(d, d[0]), cs.oc_layers(d, d[0])
+            objs = geometry_cache.page_paths(d, d[0]) if geometry_cache is not None else cs.page_paths(d, d[0])
+            layers = cs.oc_layers(d, d[0])
             for c in candidates:
                 if c.get('recognition_status') != 'classified' or c.get('type') not in VALVE_TYPES_DEMO:
                     continue
@@ -141,21 +144,26 @@ class ReferenceRegistry:
 class DemoContext:
     """Simulated-approval context for one loaded drawing. Holds the registry and a private library copy."""
 
-    def __init__(self, registry, lib):
+    def __init__(self, registry, lib, geometry_cache=None):
+        from replacement.geometry_cache import GeometryCache
         require_enabled()
         if not isinstance(registry, ReferenceRegistry):
             raise SimulatedDemoDisabled('The simulated demonstration only runs against its in-memory registry')
         self.registry = registry
         self.lib = copy.copy(lib)            # private copy: the cached production library is never modified
         self.lib.template_store = registry
+        # session-scoped input-geometry cache (replacement.geometry_cache); dies with the session
+        self.lib.geometry_cache = geometry_cache if geometry_cache is not None else GeometryCache()
         self.label = LABEL
 
     @classmethod
     def for_drawing(cls, drawing, candidates):
         from recognition import library as reclib
         require_enabled()
+        from replacement.geometry_cache import GeometryCache
         lib = reclib.load()
-        return cls(ReferenceRegistry.build(Path(drawing), candidates, lib), lib)
+        gc = GeometryCache()
+        return cls(ReferenceRegistry.build(Path(drawing), candidates, lib, gc), lib, gc)
 
     def authorise(self, reviewer):
         """Called by review.apply_corrections before any edit."""
@@ -188,11 +196,13 @@ def preview(ctx, pdf_path, candidate, target_type, detections=None):
     the exact paths proposed for removal, the combined continuous/raster removal gate, and the replacement
     geometry that would be inserted. Never edits a document. Returns a dict with PNG bytes for display."""
     import fitz
-    from replacement import apply as A, ownership_review as orv, ownership_viz as viz, vector_replace as vr
+    from replacement import apply as A, ownership_review as orv, ownership_viz as viz, progress_stages, vector_replace as vr
     out = {'candidate_id': candidate['id'], 'source_type': candidate['type'], 'target_type': target_type}
+    progress_stages.report('prepare')
     with ctx.scope(), fitz.open(pdf_path) as doc:
         page = doc[candidate.get('page', 0)]
         frame = vr.frame_from_candidate(candidate)
+        progress_stages.report('source')
         pkg = orv.review_package(doc, page, frame, candidate['type'], ctx.lib, ctx.registry)
         out.update(decision=pkg['decision'], reason=pkg['reason'],
                    removal_png=viz.render(doc, page, frame, pkg, scale=7.0))
@@ -211,6 +221,7 @@ def preview(ctx, pdf_path, candidate, target_type, detections=None):
             if ok:
                 try:
                     # Phase 3: the same generalized uniform-scale planner the editor uses (no stretching)
+                    progress_stages.report('align')
                     paths, source = vr.plan_uniform(ctx.lib, target_type, frame, m['owned'], m['_objs'],
                                                     m['_layers'], detections, frame.center,
                                                     vr.page_text_boxes(page, vr.ut.load_policy()))

@@ -108,6 +108,8 @@ def apply_requests(s, requests, confirm, reviewer, progress=None):
             raise BackendError('Source was already corrected; duplicate correction refused')
         jobs.append({'instance_id': c['id'], 'source_type': c['type'], 'target_type': target,
                      'valve_number': c['valve_number'], 'center': list(c['center']), 'candidate': c})
+    from replacement import progress_stages
+    progress_stages.report('prepare')
     number = len(s._transactions) + 1
     tx = s.root / f'manual_tx_{number}'
     tx.mkdir()
@@ -147,10 +149,12 @@ def apply_requests(s, requests, confirm, reviewer, progress=None):
                                    {'change': ch, 'approval_mode': 'SIMULATED', 'approved_by': who})
             prev = output
         applied = s._applied + result['steps']
+        progress_stages.report('revalidate')
         revision, det, nets = _revalidate(s, prev, applied)
         if not revision['passed']:
             result['revalidation'] = revision
             raise BackendError('Saved-document revalidation failed; no output published')
+        progress_stages.report('finalize')
         native = native_accounting(s._original, prev)
         removed = sum(len(x['change']['edit']['removed']) for x in applied)
         inserted = sum(x['change']['edit']['inserted_count'] for x in applied)

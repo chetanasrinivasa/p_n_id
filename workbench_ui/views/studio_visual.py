@@ -20,6 +20,7 @@ S = state.S
 VIEWS = ['Original', 'Corrected', 'Side-by-side']
 BODY_H = 'calc(100dvh - 168px)'               # the refreshed frame: header and status bar outside it
 CANVAS_H = 'calc(var(--tn-body-h) - 112px)'   # drawing card minus its heading row and foot
+SBS_H = 'calc(var(--tn-body-h) - 112px - 72px)'   # side by side: also minus the panel heading, padding and border
 
 
 def _verified(job):
@@ -208,11 +209,11 @@ def _success(job, d, sim):
                      use_container_width=True)
 
 
-def _panel(d, sim, inst, inv, head, job, busy):
+def _panel(d, sim, inst, inv, head, job, busy, previewing=False):
     success = _verified(job) and not job.get('dismissed')
     req = S.get('studio_preview_requested')
     previewed = bool(req and req[1:] == (S.get('studio_iid'), S.get('studio_target')))
-    stage = 3 if success or busy else 2 if previewed else 1
+    stage = 3 if success or busy else 2 if previewed or previewing else 1
     steps = '<div class="studio-step">' + ''.join(
                     f'<span class="{"on" if n == stage else ""}"><span class="num">{n}</span> {name}</span>'
                     + ('<span class="sep"></span>' if n < 3 else '')
@@ -230,7 +231,7 @@ def _panel(d, sim, inst, inv, head, job, busy):
                 _report_summary(sim, job)
         return selected, None
     with st.container(key='studio_editor_scroll'):
-        selected, src, target = _selection(inst, inv, busy)
+        selected, src, target = _selection(inst, inv, busy or previewing)
         if busy:
             base._progress(job)
         elif selected is None:
@@ -263,13 +264,16 @@ def _panel(d, sim, inst, inv, head, job, busy):
         key = (head, selected['instance_id'], target)
         done = selected['instance_id'] in _corrected_ids()
         with st.container(key='studio_preview'):
-            if st.button('Preview replacement', use_container_width=True, key='studio_preview_button', disabled=done):
+            if st.button('Previewing…' if previewing else 'Preview replacement', use_container_width=True,
+                         key='studio_preview_button', disabled=done or previewing):
                 S['studio_preview_requested'] = key
-        pv = (_run_preview(sim, head, selected, target, note)
-              if S.get('studio_preview_requested') == key and not done else None)
-        allowed = bool(pv and pv.get('eligible'))
-        with note.container():
-            if done:     # the backend refuses a second correction of the same component; say so before approval
+        pv, running = (_run_preview(sim, head, selected, target, note, src)
+                       if S.get('studio_preview_requested') == key and not done else (None, False))
+        allowed = bool(pv and pv.get('eligible')) and not running
+        with st.container() if running else note.container():   # while running, the note holds the progress
+            if running:
+                st.empty()
+            elif done:     # the backend refuses a second correction of the same component; say so before approval
                 st.markdown('<div class="studio-safe"><span class="check">ⓘ</span><div>This component was already '
                             'corrected in this working copy. Choose another component.</div></div>',
                             unsafe_allow_html=True)
@@ -296,6 +300,7 @@ def _panel(d, sim, inst, inv, head, job, busy):
                     st.warning('A correction is already running on this working copy.')
                 st.rerun()
         hint = ('This component is already corrected.' if done else
+                'Preview running: Apply correction is enabled only after the backend finishes the preview.' if running else
                 'Next: press Preview replacement.' if pv is None else
                 'This replacement cannot be applied (reason above).' if not allowed else
                 'Next: tick the simulated approval to enable Apply correction.' if not ack else
@@ -304,25 +309,31 @@ def _panel(d, sim, inst, inv, head, job, busy):
     return selected, pv
 
 
-def _run_preview(sim, head, selected, target, note):
-    """The backend preview (cached per working copy, component and target), with visible progress while it runs."""
+def _run_preview(sim, head, selected, target, note, src=None):
+    """The backend preview (cached per working copy, component and target). It runs in a background job
+    (jobs.start_preview) so the page stays live and shows the stages the backend reports. Returns
+    (preview or None, running)."""
     cache = base._cache().setdefault('previews', {})
     key = (head, selected['instance_id'], target)
-    if key not in cache:
+    if key in cache:
+        return cache[key], False
+    job = jobs.latest_preview(sim)
+    if job is None or job.get('key') != key:
+        try:
+            jobs.start_preview(sim, selected['instance_id'], target, key=key,
+                               info={'valve': selected['valve_number'] or selected['instance_id'], 'source_type': src})
+        except jobs.Busy as e:
+            with note.container():
+                st.warning(str(e))
+            return None, True
+        st.rerun()       # redraw with the controls disabled and the progress shown
+    if job['state'] == 'running':
         with note.container():
-            st.markdown('<div class="wb-run"><div class="h">Preparing the preview · valve '
-                        f'{T.esc(selected["valve_number"] or selected["instance_id"])} → {T.esc(A.type_label(target))}</div>'
-                        '<div class="wb-indet"><div></div></div>'
-                        '<div class="st cur"><span class="m"></span><span class="l">Identifying the geometry owned by this '
-                        'valve and aligning the legend symbol to its ports</span></div>'
-                        '<div class="el">Usually 10–30 seconds.</div></div>', unsafe_allow_html=True)
-            with st.spinner('Checking the replacement…', show_time=True):
-                try:
-                    cache[key] = sim.preview(selected['instance_id'], target)
-                except Exception as e:      # a backend refusal is shown, never hidden
-                    cache[key] = {'eligible': False, 'reason': f'{type(e).__name__}: {e}'}
-        st.rerun()       # redraw the whole panel (step indicator, preview geometry) from the cached preview
-    return cache[key]
+            base._progress(job)       # polls once a second; reruns the page when the preview finishes
+        return None, True
+    # terminal: a backend refusal or error is shown, never hidden
+    cache[key] = job['result'] if job['state'] == 'done' else {'eligible': False, 'reason': job['error']}
+    return cache[key], False
 
 
 def _path_shapes(d, geometry, style):
@@ -381,13 +392,18 @@ def _canvas(d, sim, selected, pv, job):
     original = d.render((), 3.)
     current = base._current_render(d, sim)
     if mode == 'Side-by-side' and has_copy:
-        a, b = st.columns(2, gap='small')
-        with a:
-            viewer('studio_before', original, shapes, focus=state.focus_for('studio'), sync='studio_visual',
-                   height=CANVAS_H, min_height=300, hint=False, cad=True, legend=[{'color': T.TEAL, 'label': 'Original drawing'}])
-        with b:
-            viewer('studio_after', current, shapes, focus=state.focus_for('studio'), sync='studio_visual',
-                   height=CANVAS_H, min_height=300, hint=False, cad=True, legend=[{'color': T.GREEN, 'label': 'Corrected working copy'}])
+        # Two equal, bordered panels with large headings; the divider is drawn by the panel row (studio_theme),
+        # outside both drawing canvases, so zoom, pan and resizing never move or hide it. Zoom and pan stay
+        # synchronised (sync='studio_visual'); the canvases lose only the heading row's height.
+        with st.container(key='studio_sbs'):
+            a, b = st.columns(2, gap='medium')
+            for col, key, title, render_, color in ((a, 'studio_before', 'Original Drawing', original, T.TEAL),
+                                                    (b, 'studio_after', 'Corrected Drawing', current, T.GREEN)):
+                with col, st.container(key=key + '_panel'):
+                    st.markdown(f'<div class="studio-sbs-title"><span class="dot" style="background:{color}"></span>'
+                                f'{title}</div>', unsafe_allow_html=True)
+                    viewer(key, render_, shapes, focus=state.focus_for('studio'), sync='studio_visual',
+                           height=SBS_H, min_height=300, hint=False, cad=True)
     else:
         viewer('studio_visual', current if mode == 'Corrected' else original, shapes, focus=state.focus_for('studio'),
                height=CANVAS_H, min_height=300, cad=True, minimap=True,
@@ -411,6 +427,8 @@ def render():
     if latest and (job is None or latest['started'] > job['started']):
         job = S['studio_job'] = latest
     busy = bool(job and job['state'] == 'running')
+    pjob = jobs.latest_preview(sim)
+    previewing = bool(pjob and pjob['state'] == 'running') and not busy
     if job and job['state'] == 'applied' and not job.get('recorded'):   # the working copy changed either way
         job['recorded'] = True
         S.setdefault('studio_applied', []).append(job['result'])
@@ -428,7 +446,7 @@ def render():
     with st.container(key='studio_workspace'):
         canvas, panel = st.columns([2.15, 1], gap='medium')
         with panel, st.container(key='studio_side'):
-            selected, preview = _panel(d, sim, inst, inv, head, job, busy)
+            selected, preview = _panel(d, sim, inst, inv, head, job, busy, previewing)
         with canvas, st.container(key='studio_canvas'):
             _canvas(d, sim, selected, preview, job)
     docking('studio', 'studio_workspace', ('canvas', 'right'), widths={'right': 470}, min_width=380)

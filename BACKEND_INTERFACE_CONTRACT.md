@@ -97,6 +97,15 @@ unchanged through `review.py`; `session.engineering_analysis()` exposes actual s
 without inventing requirements from manual requests. Unsupported previews return `eligible=False`; invalid request
 state raises `BackendError`. Document/parser errors retain their underlying diagnostic exceptions.
 
+## Optional stage reporting (additive)
+
+`preview(instance_id, target_type, stage=None)` and `apply_requests(..., progress=None, stage=None)` accept an
+optional `stage` callback, called with a key from `replacement.progress_stages.STAGES` when the backend actually
+reaches that stage: `prepare`, `source`, `align` (preview stops here), then `write`, `verify`, `revalidate`,
+`finalize`. Omitting it changes nothing. The callback is reporting only: it is called in the backend's thread,
+an exception it raises is logged and swallowed, and reaching `finalize` is not completion; only the returned
+result (`status`) is. Existing callers and return values are unchanged.
+
 ## Additive structured query interfaces
 
 ```python

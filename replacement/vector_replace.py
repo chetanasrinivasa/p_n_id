@@ -34,6 +34,7 @@ raises ReplacementError and no output is written.
 """
 from __future__ import annotations
 
+import hashlib
 import re
 from collections import Counter
 from functools import lru_cache
@@ -48,9 +49,12 @@ from recognition.primitives import Primitives
 from recognition.pipeline import classify_frame
 
 from . import contentstream as cs
+from . import geometry_cache
 from . import ownership
 from . import ownership_engine
+from . import progress_stages
 from . import uniform_target as ut
+from .annotations import page_annots
 from .errors import ReplacementError  # noqa: F401  (re-exported)
 
 ENVELOPE_TOL = 0.04          # canonical units around the end-stroke box
@@ -186,9 +190,16 @@ def _bbox_overlap(b, box):
 
 # --------------------------------------------------------------------------- replacement geometry
 
-@lru_cache(maxsize=2)
 def _legend_paths(legend_path):
-    with fitz.open(legend_path) as doc:
+    """Parsed legend page, cached per process and bound to the legend file's SHA-256 (the bytes that were hashed
+    are the bytes that are parsed), so a changed legend file is never served from the cache."""
+    data = Path(legend_path).read_bytes()
+    return _legend_paths_bound(str(legend_path), hashlib.sha256(data).hexdigest(), data)
+
+
+@lru_cache(maxsize=2)
+def _legend_paths_bound(legend_path, digest, data):
+    with fitz.open(stream=data, filetype='pdf') as doc:
         page = doc[0]
         return cs.page_paths(doc, page), cs.oc_layers(doc, page)
 
@@ -327,7 +338,8 @@ def page_text_boxes(page, policy):
         boxes += [('word', tuple(w[:4])) for w in page.get_text('words')]
     if col.get('check_annotation_boxes', True):
         doc = page.parent
-        for a in page.annots() or []:
+        # page_annots: the same annotations in the same order as page.annots(), read in linear time
+        for a in page_annots(page):
             visible = doc.xref_get_key(a.xref, 'AP')[0] != 'null'
             boxes.append(('annotation' if visible else 'annotation_without_appearance', tuple(a.rect)))
     return boxes
@@ -358,8 +370,10 @@ def plan_uniform(lib, target_type, frame, selected, objs, layers, detections=Non
     foreign = [o for o in objs if id(o) not in sel_ids]
 
     def templates():
-        try:
-            yield legend_template(lib, target_type, policy)
+        try:   # planner only: the session cache may supply the qualified legend template (see geometry_cache)
+            gc = geometry_cache.for_lib(lib)
+            yield (gc.legend_template(lib, target_type, policy, legend_template) if gc is not None
+                   else legend_template(lib, target_type, policy))
         except ReplacementError as e:
             evaluations.append({'template': 'legend', 'accepted': False, 'reason': str(e)})
         src_class = ut.size_class(src['height'], src['spacing'], policy)
@@ -542,9 +556,11 @@ def edit_document(doc, page_no, candidate, target_type, lib, detections=None):
     if not strokes:
         raise ReplacementError('Symbol has no stroked path to take stroke properties from')
     ref = strokes[0]
+    progress_stages.report('align')
     new_paths, source = plan_uniform(lib, target_type, frame, selected, objs, layers, detections,
                                      candidate['center'], page_text_boxes(page, ut.load_policy()))
 
+    progress_stages.report('write')
     xref, copied = _private_stream(doc, page, ref.stream)
     data = doc.xref_stream(xref)
     toks = cs.tokenize(data)

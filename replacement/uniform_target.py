@@ -272,8 +272,14 @@ def pipe_connections(objs, exclude_ids, src, layers, policy):
     n = normal(u)
     r = policy['pipe_search_radius_pt']
     out = [[], []]
+    ports = [np.asarray(p, float) for p in src['ports']]
     for o in objs:
         if id(o) in exclude_ids or o.clip or not o.stroked:
+            continue
+        # Exact pre-test (performance): every straight-segment endpoint is a vertex of the path's subpaths, so a
+        # path whose bounding box is farther than r from both ports cannot contribute. Margin covers rounding.
+        bb = o.bbox()
+        if bb is None or all(_box_distance(bb, p) > r + BBOX_PRETEST_MARGIN_PT for p in ports):
             continue
         for a, b in straight_segments(o.items):
             for k, (port, outward) in enumerate(zip(src['ports'], (-1, 1))):
@@ -354,6 +360,19 @@ def check_alignment(al, policy):
 
 # --------------------------------------------------------------------------- collision
 
+BBOX_PRETEST_MARGIN_PT = 1e-6   # pre-tests keep a superset; the exact tests are unchanged
+
+
+def _box_distance(bb, p):
+    dx = max(bb[0] - p[0], 0.0, p[0] - bb[2])
+    dy = max(bb[1] - p[1], 0.0, p[1] - bb[3])
+    return math.hypot(dx, dy)
+
+
+def _bounds_disjoint(bb, rb, margin):
+    return bb[0] - margin > rb[2] or bb[2] + margin < rb[0] or bb[1] - margin > rb[3] or bb[3] + margin < rb[1]
+
+
 def path_ink(p, half_width, min_half):
     half = max(half_width, min_half)
     geoms = []
@@ -387,17 +406,23 @@ def collisions(target_paths, target_half_width, source_objs, foreign_objs, boxes
                                     for p in target_paths) if g is not None])
     sink = unary_union([g for g in (path_ink(o, _obj_half_width(o), mh) for o in source_objs) if g is not None])
     region = _box(*tink.bounds).buffer(col['search_margin_pt'])
+    rb = region.bounds
     items = []
     for o in foreign_objs:
         if o.clip or o.paint == 'n' or not o.subpaths:
             continue
         bb = o.bbox()
-        if bb is None or not region.intersects(_box(*bb).buffer(1e-6)):
+        # exact pre-test (performance): geometries whose bounds are disjoint cannot intersect; the exact test
+        # below still decides every remaining object
+        if bb is None or _bounds_disjoint(bb, rb, 1e-6 + BBOX_PRETEST_MARGIN_PT) or \
+                not region.intersects(_box(*bb).buffer(1e-6)):
             continue
         g = path_ink(o, _obj_half_width(o), mh)
         if g is not None:
             items.append(('path', layers.get(o.oc) if o.oc else None, [round(float(v), 2) for v in bb], g))
     for kind, bb in boxes:
+        if _bounds_disjoint(bb, rb, BBOX_PRETEST_MARGIN_PT):
+            continue
         g = _box(*bb)
         if region.intersects(g):
             items.append((kind, None, [round(float(v), 2) for v in bb], g))

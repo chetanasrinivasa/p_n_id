@@ -107,9 +107,11 @@ class WiringTest(unittest.TestCase):
             self.assertIn(needed, text)
 
     def test_progress_uses_observed_stages_in_plain_words_without_percentages(self):
-        self.assertEqual([k for k, _ in jobs.STAGES], ['check', 'replace', 'verify', 'revalidate', 'publish'])
-        self.assertEqual(jobs.STAGE_LABEL['check'], 'Validating component')
-        self.assertEqual(jobs.STAGE_LABEL['publish'], 'Preparing corrected PDF')
+        self.assertEqual([k for k, _ in jobs.STAGES],
+                         ['prepare', 'source', 'align', 'write', 'verify', 'revalidate', 'finalize'])
+        self.assertEqual(jobs.STAGE_LABEL['prepare'], 'Preparing replacement')
+        self.assertEqual(jobs.STAGE_LABEL['finalize'], 'Finalizing corrected PDF')
+        self.assertEqual([k for k, _ in jobs.PREVIEW_STAGES], ['prepare', 'source', 'align'])
         src = (ROOT / 'workbench_ui' / 'views' / 'studio_visual.py').read_text()
         self.assertIsNone(re.search(r'\d+\s*%', src))
 

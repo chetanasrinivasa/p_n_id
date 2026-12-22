@@ -166,29 +166,38 @@ def _pipeline_text(i):
 # ============================================================================================ progress
 
 def progress_html(job, now=None):
-    order = [k for k, _ in jobs.STAGES]
+    """Progress of a running correction or preview: the stages the backend has reached (in its order), the current
+    one, elapsed time and an indeterminate activity bar. Stage counts are completed work; no percentages."""
+    preview = job.get('kind') == 'preview'
+    stages = jobs.PREVIEW_STAGES if preview else jobs.STAGES
+    order = [k for k, _ in stages]
     cur = order.index(job['stage']) if job['stage'] in order else 0
     seen = {s: t for s, t in job['timeline']}
     rows = []
-    for k, (key, label) in enumerate(jobs.STAGES):
+    for k, (key, label) in enumerate(stages):
         cls, mark = ('done', '✓') if k < cur else (('cur', '') if k == cur else ('todo', ''))
         when = f"<span class='t'>{_fmt_s(seen[key] - job['started'])}</span>" if key in seen else ''
         rows.append(f"<div class='st {cls}'><span class='m'>{mark}</span><span class='l'>{T.esc(label)}</span>{when}</div>")
     r = job['request']
-    return (f"<div class='wb-run'><div class='h'>Applying correction · valve {T.esc(r['valve'])}: "
-            f"{T.esc(A.type_label(r['source_type']).lower())} → {T.esc(A.type_label(r['target_type']).lower())}</div>"
-            "<div class='wb-indet'><div></div></div>"
-            f"<div class='now'>{T.esc(jobs.STAGE_LABEL.get(job['stage'], ''))}…</div>" + ''.join(rows) +
-            f"<div class='el'>{_fmt_s((now or time.time()) - job['started'])} elapsed · usually 1–2 minutes per valve. "
-            'The page stays usable; the result appears here when the backend finishes.</div></div>')
+    what = (f"valve {T.esc(r.get('valve') or r.get('instance_id', ''))}"
+            + (f": {T.esc(A.type_label(r['source_type']).lower())}" if r.get('source_type') else '')
+            + f" → {T.esc(A.type_label(r['target_type']).lower())}")
+    usual = ('usually 5–15 seconds. Nothing is changed by a preview.' if preview else
+             'usually under 2 minutes per valve. The result appears here only when the backend transaction finishes.')
+    return (f"<div class='wb-run'><div class='h'>{'Previewing replacement' if preview else 'Applying correction'} · "
+            f"{what}</div><div class='wb-indet'><div></div></div>"
+            f"<div class='now'>Stage {cur + 1} of {len(stages)}: {T.esc(jobs.STAGE_LABEL.get(job['stage'], ''))}…</div>"
+            + ''.join(rows) +
+            f"<div class='el'>{_fmt_s((now or time.time()) - job['started'])} elapsed · {usual} "
+            'The page stays usable.</div></div>')
 
 
-def _progress(job):
+def _progress(job, every=1.0):
     def tick():
         if job['state'] != 'running':
             st.rerun()      # whole page: render the terminal state
         st.markdown(progress_html(job), unsafe_allow_html=True)
-    st.fragment(tick, run_every=1.0)()
+    st.fragment(tick, run_every=every)()
 
 
 # ============================================================================================ outcome

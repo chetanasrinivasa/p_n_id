@@ -53,7 +53,7 @@ class FakeSession:
         try:
             try:
                 progress(0, 1, reqs[0]['instance_id'])
-                self._seen('replace')
+                self._seen('write')
                 (tx / 'step_1.pending.pdf').write_bytes(b'x')
                 self._seen('verify')
                 (tx / 'step_1.pending.pdf').rename(tx / 'step_1.pdf')
@@ -61,7 +61,7 @@ class FakeSession:
                 if self.outcome != 'APPLIED':
                     raise RuntimeError('verification failed: ports_connected')
                 (self.root / '.manual_pending_1.pdf').write_bytes(b'x')
-                self._seen('publish')
+                self._seen('finalize')
                 (self.root / '.manual_pending_1.pdf').unlink()
                 return {'status': 'APPLIED', 'steps': [{}]}
             except Exception as e:
@@ -88,7 +88,9 @@ class JobTest(unittest.TestCase):
         j = jobs.wait(jobs.start(s, REQ, 'Demo operator', poll=0.02), timeout=60)
         self.assertEqual(j['state'], 'applied')
         seen = [k for k, _ in j['timeline']]
-        self.assertEqual(seen, ['check', 'replace', 'verify', 'revalidate', 'publish'])
+        # without backend reporting, the transaction artefacts mark these five of the seven named stages
+        self.assertEqual(seen, ['prepare', 'write', 'verify', 'revalidate', 'finalize'])
+        self.assertFalse(j['stages_reported_by_backend'])
         self.assertIsNotNone(j['ended'])
 
     def test_second_submission_while_running_is_refused(self):
@@ -139,15 +141,172 @@ class JobTest(unittest.TestCase):
         src = (ROOT / 'workbench_ui' / 'jobs.py').read_text()
         self.assertNotIn('import streamlit', src)
         from workbench_ui.views import studio
-        j = {'stage': 'verify', 'timeline': [('check', 0.0), ('replace', 1.0), ('verify', 30.0)], 'started': 0.0,
+        j = {'stage': 'verify', 'timeline': [('prepare', 0.0), ('write', 1.0), ('verify', 30.0)], 'started': 0.0,
              'request': REQ}
         html = studio.progress_html(j, now=75.0)
-        self.assertIn('Verifying drawing integrity', html)
+        self.assertIn('Verifying saved drawing', html)
+        self.assertIn('Stage 5 of 7', html)
         self.assertIn('1 min 15 s elapsed', html)
         self.assertNotRegex(html, r'\d+\s*%')
 
 
+class ReportingSession(FakeSession):
+    """A backend that reports its stages (the real BackendSession signature: preview/apply_requests take stage=)."""
+
+    def __init__(self, preview_exc=None, stage_order=None, **kw):
+        super().__init__(**kw)
+        self.preview_exc, self.preview_calls = preview_exc, 0
+        self.stage_order = stage_order or [k for k, _ in jobs.STAGES]
+        self.gate = None
+
+    def preview(self, instance_id, target_type, stage=None):
+        self.preview_calls += 1
+        for k in ('prepare', 'source', 'align'):
+            if stage:
+                stage(k)
+            time.sleep(self.delay)
+            if self.gate is not None:
+                self.gate.wait(30)
+        if self.preview_exc:
+            raise self.preview_exc
+        return {'eligible': True, 'instance_id': instance_id, 'target_type': target_type, 'source_sha256': 'abc'}
+
+    def apply_requests(self, reqs, confirm, reviewer, progress=None, stage=None):
+        self.calls += 1
+        for k in self.stage_order:
+            stage(k)
+            time.sleep(self.delay)
+        if self.gate is not None:          # held after the last stage, before the transaction returns
+            self.gate.wait(30)
+        if self.outcome != 'APPLIED':
+            return {'status': 'FAILED_NO_CHANGES', 'failure': 'verification failed: ports_connected',
+                    'head_unchanged': True, 'failed_verification': {'checks': [{'check': 'ports_connected',
+                                                                                'passed': False}]}}
+        return {'status': 'APPLIED', 'steps': [{}]}
+
+
+class ReportedStagesTest(unittest.TestCase):
+    def test_backend_reported_stages_form_the_whole_timeline(self):
+        j = jobs.wait(jobs.start(ReportingSession(delay=0.01), REQ, 'Demo operator'), timeout=20)
+        self.assertEqual(j['state'], 'applied')
+        self.assertTrue(j['stages_reported_by_backend'])
+        self.assertEqual([k for k, _ in j['timeline']], [k for k, _ in jobs.STAGES])
+
+    def test_completion_is_shown_only_from_the_terminal_backend_result(self):
+        import threading
+        from workbench_ui.views import studio
+        s = ReportingSession(delay=0.01)
+        s.gate = threading.Event()
+        j = jobs.start(s, REQ, 'Demo operator')
+        end = time.time() + 20
+        while j['stage'] != 'finalize' and time.time() < end:
+            time.sleep(0.01)
+        self.assertEqual(j['stage'], 'finalize')
+        self.assertEqual(j['state'], 'running')          # the last stage reached is not completion
+        self.assertIsNone(j['ended'])
+        html = studio.progress_html(j, now=j['started'] + 3)
+        self.assertIn('Stage 7 of 7', html)
+        self.assertNotIn('applied', html.lower())
+        s.gate.set()
+        self.assertEqual(jobs.wait(j, timeout=20)['state'], 'applied')
+
+    def test_a_failed_transaction_after_every_stage_is_still_a_failure(self):
+        j = jobs.wait(jobs.start(ReportingSession(outcome='FAILED', delay=0.01), REQ, 'Demo operator'), timeout=20)
+        self.assertEqual(j['state'], 'failed')
+        self.assertIn('ports_connected', j['error'])
+
+    def test_preview_job_reports_its_three_stages_and_result(self):
+        s = ReportingSession(delay=0.01)
+        p = jobs.wait(jobs.start_preview(s, 'p1-x', 'ball', key=('h', 'p1-x', 'ball'),
+                                         info={'valve': '4300', 'source_type': 'butterfly'}), timeout=20)
+        self.assertEqual(p['state'], 'done')
+        self.assertEqual(p['kind'], 'preview')
+        self.assertEqual([k for k, _ in p['timeline']], ['prepare', 'source', 'align'])
+        self.assertTrue(p['result']['eligible'])
+        self.assertEqual(p['request']['valve'], '4300')
+        self.assertIs(jobs.latest_preview(s), p)
+        self.assertIsNone(jobs.latest(s))                # a preview is not a correction
+
+    def test_preview_error_is_terminal_and_reported(self):
+        p = jobs.wait(jobs.start_preview(ReportingSession(preview_exc=ValueError('no owned paths'), delay=0.01),
+                                         'p1-x', 'ball'), timeout=20)
+        self.assertEqual(p['state'], 'error')
+        self.assertIn('no owned paths', p['error'])
+        self.assertIsNotNone(p['ended'])
+
+    def test_preview_and_correction_block_each_other_and_duplicates(self):
+        import threading
+        s = ReportingSession(delay=0.01)
+        s.gate = threading.Event()
+        p = jobs.start_preview(s, 'p1-x', 'ball')
+        with self.assertRaises(jobs.Busy):
+            jobs.start_preview(s, 'p1-x', 'ball')
+        with self.assertRaises(jobs.Busy):
+            jobs.start(s, REQ, 'Demo operator')
+        s.gate.set()
+        jobs.wait(p, timeout=20)
+        s.gate.clear()
+        j = jobs.start(s, REQ, 'Demo operator')
+        with self.assertRaises(jobs.Busy):
+            jobs.start_preview(s, 'p1-x', 'ball')
+        with self.assertRaises(jobs.Busy):
+            jobs.start(s, REQ, 'Demo operator')
+        s.gate.set()
+        jobs.wait(j, timeout=20)
+        self.assertEqual((s.preview_calls, s.calls), (1, 1))
+
+    def test_preview_progress_names_its_own_stages(self):
+        from workbench_ui.views import studio
+        j = {'kind': 'preview', 'stage': 'source', 'timeline': [('prepare', 0.0), ('source', 0.5)], 'started': 0.0,
+             'request': {'valve': '4300', 'target_type': 'ball', 'instance_id': 'p1-x'}}
+        html = studio.progress_html(j, now=4.0)
+        self.assertIn('Stage 2 of 3', html)
+        self.assertIn('Verifying source valve geometry', html)
+        self.assertIn('Nothing is changed by a preview', html)
+        self.assertNotIn('Applying vector changes', html)
+        self.assertNotRegex(html, r'\d+\s*%')
+
+
+class ProgressStagesModuleTest(unittest.TestCase):
+    def test_reporting_is_thread_local_inert_by_default_and_cannot_affect_the_caller(self):
+        from replacement import progress_stages as ps
+        ps.report('verify')                               # no observer: nothing happens
+        with self.assertRaises(ValueError):
+            ps.report('done')                             # only the named stages exist
+        seen = []
+
+        def bad(k):
+            seen.append(k)
+            raise RuntimeError('observer failure')
+        with self.assertLogs('tenova.replacement.stages', 'WARNING'):
+            with ps.reporting(bad):
+                ps.report('prepare')                      # the exception is logged and swallowed
+                with ps.reporting(None):
+                    ps.report('source')                   # nested None: not observed
+                ps.report('align')
+        self.assertEqual(seen, ['prepare', 'align'])
+        import threading
+        other = []
+        with ps.reporting(seen.append):
+            t = threading.Thread(target=lambda: other.append(ps._CALLBACK.get()))
+            t.start()
+            t.join()
+        self.assertEqual(other, [None])                   # another thread never sees this observer
+
+    def test_labels_are_the_requested_seven_stages_in_order(self):
+        from replacement import progress_stages as ps
+        self.assertEqual([l for _, l in ps.STAGES], [
+            'Preparing replacement', 'Verifying source valve geometry', 'Aligning replacement symbol',
+            'Applying vector changes', 'Verifying saved drawing', 'Revalidating components and connectivity',
+            'Finalizing corrected PDF'])
+
+
 class StudioPageTest(unittest.TestCase):
+    def test_launcher_disables_the_per_run_full_garbage_collection(self):
+        # Streamlit's default full collection after every rerun (each progress poll) starved the backend worker
+        # of the interpreter lock once a session held the parsed drawing (measured 0.29-0.48 s per collection).
+        self.assertIn('--runner.postScriptGC false', (ROOT / 'workbench_ui' / 'run.sh').read_text())
+
     def test_only_manual_operation_remains_and_apply_label(self):
         src = (ROOT / 'workbench_ui' / 'views' / 'studio.py').read_text()
         self.assertNotIn('From validation finding', src)
@@ -178,7 +337,10 @@ class RealCorrectionTest(unittest.TestCase):
                 self.assertEqual(v['type_id'], 'butterfly')
                 self.assertTrue(s.preview(v['instance_id'], 'globe')['eligible'])        # absent type is offered
                 self.assertFalse(s.preview(v['instance_id'], 'check')['eligible'])       # reference negative
-                pv = s.preview(v['instance_id'], 'ball')
+                pj = jobs.wait(jobs.start_preview(s, v['instance_id'], 'ball'), timeout=300)
+                self.assertEqual(pj['state'], 'done', pj['error'])
+                self.assertEqual([k for k, _ in pj['timeline']], ['prepare', 'source', 'align'])   # as reached
+                pv = pj['result']
                 self.assertTrue(pv['eligible'], pv.get('reason'))
                 req = {'instance_id': v['instance_id'], 'target_type': 'ball', 'source_sha256': pv['source_sha256'],
                        'source_type': 'butterfly', 'valve': '4300', 'bbox': v['bbox']}
@@ -193,7 +355,8 @@ class RealCorrectionTest(unittest.TestCase):
                 self.assertEqual(ver['tally']['pass'], ver['tally']['total'])
                 self.assertTrue(tx['revalidation']['passed'])
                 self.assertTrue(tx['original_unchanged'])
-                self.assertIn('verify', [k for k, _ in j['timeline']])
+                self.assertTrue(j['stages_reported_by_backend'])
+                self.assertEqual([k for k, _ in j['timeline']], [k for k, _ in jobs.STAGES])   # reached in order
                 again = jobs.wait(jobs.start(s, req, 'Demo operator'), timeout=300)       # stale / duplicate
                 self.assertEqual(again['state'], 'rejected', again['error'])
                 self.assertTrue(s.corrected_pdf_bytes().startswith(b'%PDF'))

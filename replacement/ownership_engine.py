@@ -580,7 +580,10 @@ def store_for(lib):
 def establish(doc, page, frame, vtype, lib, store=None):
     """Page-level automatic ownership: structure checks, engine verification, graphics-state checks."""
     structure = {}
-    objs = cs.page_paths(doc, page, structure)
+    # Geometry only: a session cache (replacement.geometry_cache, bound to the exact document content) may supply
+    # the parse of an unmodified page; it returns exactly what page_paths returns. No decision below changes.
+    gc = getattr(lib, 'geometry_cache', None)
+    objs = gc.page_paths(doc, page, structure) if gc is not None else cs.page_paths(doc, page, structure)
     layers = cs.oc_layers(doc, page)
     problems = ow.check_page_structure(doc, page, structure)
     if problems:

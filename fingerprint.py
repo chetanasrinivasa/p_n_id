@@ -21,7 +21,11 @@ VALIDATION = ('validation/execute.py', 'validation/rules.py', 'validation/psm.py
               'specs/synthetic/REGISTRY.json')
 REPLACEMENT = ('replacement/apply.py', 'replacement/vector_replace.py', 'replacement/ownership.py',
                'replacement/contentstream.py', 'replacement/errors.py', 'replacement/uniform_target.py',
-               'replacement/uniform_verify.py', 'replacement/scale_policy.json')
+               'replacement/uniform_verify.py', 'replacement/scale_policy.json',
+               # the geometry cache and the modules whose results it binds to (the ownership engine and the
+               # annotation reader were previously not part of the fingerprint)
+               'replacement/geometry_cache.py', 'replacement/ownership_engine.py', 'replacement/annotations.py',
+               'replacement/progress_stages.py')
 
 
 def _hash_files(rel, extra=()):
