@@ -1,9 +1,0 @@
-# Direct runtime dependencies pinned to the source workstation environment.
-# This is not a complete dependency lock or an independent clean-install certification.
-PyMuPDF==1.26.7
-numpy==2.5.5
-reportlab==4.5.1
-streamlit==1.68.0
-shapely==2.1.2
-Pillow==13.0.0
-pandas==3.1.2

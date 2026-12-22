@@ -14,7 +14,7 @@ import demo_mode
 import review as rv
 import simulated_demo as sd
 from demo_correction import demo_spec
-from workbench_ui import adapter as A, theme as T
+from workbench_ui import adapter as A, layered_adapter as LA, theme as T
 
 ROOT = A.ROOT
 DEV_DRAWING = ROOT / 'inputs' / '214THP1-DOINA-PSO-3005-001-02.pdf'
@@ -129,6 +129,49 @@ def ctx():
     return c[1]
 
 
+def _start_layered():
+    """Start the provisional layer-aware inventory in the background (read-only; see layered_adapter). A failure here
+    must never stop the documents from loading: it is recorded and the pages keep today's content."""
+    try:
+        S['wb_layered_key'] = LA.start(rv.paths(S)[0], S['ev_analysis']['candidates'])
+    except Exception as e:
+        S['wb_layered_key'] = None
+        LA.LOG.warning('layered inventory not started: %s: %s', type(e).__name__, e)
+
+
+def layered():
+    """(status, result) of the provisional inventory for the loaded drawing; result is None until it is ready.
+    status['state'] is absent, running, ready or failed. Never raises."""
+    if not loaded():
+        return {'state': 'absent', 'error': None, 'seconds': None}, None
+    if 'wb_layered_key' not in S:
+        _start_layered()
+    key = S.get('wb_layered_key')
+    if key is None:
+        return {'state': 'failed', 'error': 'not started', 'seconds': None}, None
+    st_ = LA.status(key)
+    if st_['state'] == 'absent':           # dropped from the bounded cache: run again
+        _start_layered()
+        key = S.get('wb_layered_key')
+        if key is None:
+            return {'state': 'failed', 'error': 'not started', 'seconds': None}, None
+        st_ = LA.status(key)
+    return st_, (LA.result(key) if st_['state'] == 'ready' else None)
+
+
+def studio_target(component):
+    """(engine instance id, None) when this inventory component may open the Correction Studio, else (None, reason).
+    Only the engine's classified instances qualify; the backend preview then decides eligibility (see layered_adapter)."""
+    d = drawing()
+    if d is None:
+        return None, 'No drawing loaded'
+    return LA.studio_target(component, d.instances(include_unidentified=True))
+
+
+def layered_expected_seconds():
+    return LA.EXPECTED_S
+
+
 def _load(docs):
     for k in [k for k in S.keys() if k.startswith(('wb_', 'sel_', 'studio_', 'rec_', 'pipe_', 'val_', 'exp_', '_w_'))
               and k not in ('wb_src', '_w_wb_src', 'wb_autoloaded')]:
@@ -144,6 +187,7 @@ def _load(docs):
         st.write('Preparing the drawing, legend inventory and layers…')
         d = A.load_drawing(rv.paths(S)[0])
         S['wb_drawing_sha'] = d.sha
+        _start_layered()
         box.update(label=f'Documents loaded and analysed in {time.time() - t:.0f} s', state='complete', expanded=False)
 
 

@@ -298,7 +298,8 @@ class BackendSession:
                    source_ownership={k: result.get(k) for k in ('decision', 'reason', 'template', 'owned_spans',
                                                                 'audit_passed', 'audit_detail', 'protected')},
                    target_insertion={'source': result.get('replacement_source'), 'paths': _plain(result.get('replacement_geometry')),
-                                     'ports': result.get('connection_ports'), 'path_count': result.get('replacement_paths')},
+                                     'ports': result.get('connection_ports'), 'path_count': result.get('replacement_paths'),
+                                     'uniform_plan': _plain(result.get('uniform_plan'))},
                    removal_png=result.get('removal_png'), replacement_png=result.get('replacement_png'))
         out['source_ownership']['paths'] = _plain(result.get('removal_geometry', []))
         if out['eligible']:

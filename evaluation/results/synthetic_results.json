@@ -1,0 +1,678 @@
+{
+ "dataset": "SYNTHETIC - legend symbols under controlled transformations; not real-drawing accuracy",
+ "seed": 7,
+ "pdf": "/tmp/claude-1000/s/282971328120/scratchpad/synthetic_legend_s7.pdf",
+ "pages": 2,
+ "objects": 149,
+ "capability": "flattened_vector",
+ "detect_seconds": 0.7,
+ "stroke_width_note": "stroke width changes only the rendering; the vector adapter reads centre-lines, so this factor is a no-op for the vector pipeline",
+ "positives": {
+  "n": 131,
+  "candidate_found": 131,
+  "classified_correct": 105,
+  "classified_wrong": 0,
+  "ambiguous": 26,
+  "unknown_or_rejected": 0,
+  "missed": 0,
+  "correct_rate": 0.802
+ },
+ "by_class": {
+  "butterfly": {
+   "n": 28,
+   "candidate_found": 28,
+   "classified_correct": 27,
+   "classified_wrong": 0,
+   "ambiguous": 1,
+   "unknown_or_rejected": 0,
+   "missed": 0,
+   "correct_rate": 0.964
+  },
+  "ball": {
+   "n": 47,
+   "candidate_found": 47,
+   "classified_correct": 23,
+   "classified_wrong": 0,
+   "ambiguous": 24,
+   "unknown_or_rejected": 0,
+   "missed": 0,
+   "correct_rate": 0.489
+  },
+  "globe": {
+   "n": 28,
+   "candidate_found": 28,
+   "classified_correct": 28,
+   "classified_wrong": 0,
+   "ambiguous": 0,
+   "unknown_or_rejected": 0,
+   "missed": 0,
+   "correct_rate": 1.0
+  },
+  "gate": {
+   "n": 28,
+   "candidate_found": 28,
+   "classified_correct": 27,
+   "classified_wrong": 0,
+   "ambiguous": 1,
+   "unknown_or_rejected": 0,
+   "missed": 0,
+   "correct_rate": 0.964
+  }
+ },
+ "by_rotation": {
+  "0": {
+   "n": 19,
+   "candidate_found": 19,
+   "classified_correct": 14,
+   "classified_wrong": 0,
+   "ambiguous": 5,
+   "unknown_or_rejected": 0,
+   "missed": 0,
+   "correct_rate": 0.737
+  },
+  "135": {
+   "n": 19,
+   "candidate_found": 19,
+   "classified_correct": 16,
+   "classified_wrong": 0,
+   "ambiguous": 3,
+   "unknown_or_rejected": 0,
+   "missed": 0,
+   "correct_rate": 0.842
+  },
+  "180": {
+   "n": 19,
+   "candidate_found": 19,
+   "classified_correct": 15,
+   "classified_wrong": 0,
+   "ambiguous": 4,
+   "unknown_or_rejected": 0,
+   "missed": 0,
+   "correct_rate": 0.789
+  },
+  "270": {
+   "n": 19,
+   "candidate_found": 19,
+   "classified_correct": 14,
+   "classified_wrong": 0,
+   "ambiguous": 5,
+   "unknown_or_rejected": 0,
+   "missed": 0,
+   "correct_rate": 0.737
+  },
+  "30": {
+   "n": 18,
+   "candidate_found": 18,
+   "classified_correct": 15,
+   "classified_wrong": 0,
+   "ambiguous": 3,
+   "unknown_or_rejected": 0,
+   "missed": 0,
+   "correct_rate": 0.833
+  },
+  "45": {
+   "n": 19,
+   "candidate_found": 19,
+   "classified_correct": 17,
+   "classified_wrong": 0,
+   "ambiguous": 2,
+   "unknown_or_rejected": 0,
+   "missed": 0,
+   "correct_rate": 0.895
+  },
+  "90": {
+   "n": 18,
+   "candidate_found": 18,
+   "classified_correct": 14,
+   "classified_wrong": 0,
+   "ambiguous": 4,
+   "unknown_or_rejected": 0,
+   "missed": 0,
+   "correct_rate": 0.778
+  }
+ },
+ "by_scale": {
+  "0.6": {
+   "n": 28,
+   "candidate_found": 28,
+   "classified_correct": 25,
+   "classified_wrong": 0,
+   "ambiguous": 3,
+   "unknown_or_rejected": 0,
+   "missed": 0,
+   "correct_rate": 0.893
+  },
+  "1.0": {
+   "n": 37,
+   "candidate_found": 37,
+   "classified_correct": 27,
+   "classified_wrong": 0,
+   "ambiguous": 10,
+   "unknown_or_rejected": 0,
+   "missed": 0,
+   "correct_rate": 0.73
+  },
+  "1.5": {
+   "n": 28,
+   "candidate_found": 28,
+   "classified_correct": 26,
+   "classified_wrong": 0,
+   "ambiguous": 2,
+   "unknown_or_rejected": 0,
+   "missed": 0,
+   "correct_rate": 0.929
+  },
+  "2.0": {
+   "n": 38,
+   "candidate_found": 38,
+   "classified_correct": 27,
+   "classified_wrong": 0,
+   "ambiguous": 11,
+   "unknown_or_rejected": 0,
+   "missed": 0,
+   "correct_rate": 0.711
+  }
+ },
+ "by_mirror": {
+  "None": {
+   "n": 57,
+   "candidate_found": 57,
+   "classified_correct": 43,
+   "classified_wrong": 0,
+   "ambiguous": 14,
+   "unknown_or_rejected": 0,
+   "missed": 0,
+   "correct_rate": 0.754
+  },
+  "across": {
+   "n": 37,
+   "candidate_found": 37,
+   "classified_correct": 32,
+   "classified_wrong": 0,
+   "ambiguous": 5,
+   "unknown_or_rejected": 0,
+   "missed": 0,
+   "correct_rate": 0.865
+  },
+  "along": {
+   "n": 37,
+   "candidate_found": 37,
+   "classified_correct": 30,
+   "classified_wrong": 0,
+   "ambiguous": 7,
+   "unknown_or_rejected": 0,
+   "missed": 0,
+   "correct_rate": 0.811
+  }
+ },
+ "by_aspect": {
+  "legend": {
+   "n": 57,
+   "candidate_found": 57,
+   "classified_correct": 57,
+   "classified_wrong": 0,
+   "ambiguous": 0,
+   "unknown_or_rejected": 0,
+   "missed": 0,
+   "correct_rate": 1.0
+  },
+  "squeezed": {
+   "n": 74,
+   "candidate_found": 74,
+   "classified_correct": 48,
+   "classified_wrong": 0,
+   "ambiguous": 26,
+   "unknown_or_rejected": 0,
+   "missed": 0,
+   "correct_rate": 0.649
+  }
+ },
+ "by_stroke": {
+  "0.25": {
+   "n": 56,
+   "candidate_found": 56,
+   "classified_correct": 51,
+   "classified_wrong": 0,
+   "ambiguous": 5,
+   "unknown_or_rejected": 0,
+   "missed": 0,
+   "correct_rate": 0.911
+  },
+  "0.7": {
+   "n": 75,
+   "candidate_found": 75,
+   "classified_correct": 54,
+   "classified_wrong": 0,
+   "ambiguous": 21,
+   "unknown_or_rejected": 0,
+   "missed": 0,
+   "correct_rate": 0.72
+  }
+ },
+ "by_clutter": {
+  "None": {
+   "n": 19,
+   "candidate_found": 19,
+   "classified_correct": 19,
+   "classified_wrong": 0,
+   "ambiguous": 0,
+   "unknown_or_rejected": 0,
+   "missed": 0,
+   "correct_rate": 1.0
+  },
+  "bubble_nearby": {
+   "n": 18,
+   "candidate_found": 18,
+   "classified_correct": 13,
+   "classified_wrong": 0,
+   "ambiguous": 5,
+   "unknown_or_rejected": 0,
+   "missed": 0,
+   "correct_rate": 0.722
+  },
+  "crossing_pipe": {
+   "n": 19,
+   "candidate_found": 19,
+   "classified_correct": 19,
+   "classified_wrong": 0,
+   "ambiguous": 0,
+   "unknown_or_rejected": 0,
+   "missed": 0,
+   "correct_rate": 1.0
+  },
+  "neighbour_of_other": {
+   "n": 19,
+   "candidate_found": 19,
+   "classified_correct": 5,
+   "classified_wrong": 0,
+   "ambiguous": 14,
+   "unknown_or_rejected": 0,
+   "missed": 0,
+   "correct_rate": 0.263
+  },
+  "neighbour_valve": {
+   "n": 19,
+   "candidate_found": 19,
+   "classified_correct": 19,
+   "classified_wrong": 0,
+   "ambiguous": 0,
+   "unknown_or_rejected": 0,
+   "missed": 0,
+   "correct_rate": 1.0
+  },
+  "pipe_through_body": {
+   "n": 18,
+   "candidate_found": 18,
+   "classified_correct": 11,
+   "classified_wrong": 0,
+   "ambiguous": 7,
+   "unknown_or_rejected": 0,
+   "missed": 0,
+   "correct_rate": 0.611
+  },
+  "text_strokes": {
+   "n": 19,
+   "candidate_found": 19,
+   "classified_correct": 19,
+   "classified_wrong": 0,
+   "ambiguous": 0,
+   "unknown_or_rejected": 0,
+   "missed": 0,
+   "correct_rate": 1.0
+  }
+ },
+ "negatives": {
+  "negative:actuated": {
+   "n": 3,
+   "classified_as_valve": 0,
+   "ambiguous": 0,
+   "rejected_or_unknown": 3,
+   "outcomes": [
+    "rejected_lookalike:actuated_valve_body"
+   ]
+  },
+  "negative:bubble_on_line": {
+   "n": 3,
+   "classified_as_valve": 0,
+   "ambiguous": 0,
+   "rejected_or_unknown": 3,
+   "outcomes": [
+    "missed:None"
+   ]
+  },
+  "negative:check": {
+   "n": 3,
+   "classified_as_valve": 0,
+   "ambiguous": 0,
+   "rejected_or_unknown": 3,
+   "outcomes": [
+    "rejected_lookalike:check"
+   ]
+  },
+  "negative:flange_pair": {
+   "n": 3,
+   "classified_as_valve": 0,
+   "ambiguous": 0,
+   "rejected_or_unknown": 3,
+   "outcomes": [
+    "unknown:unknown"
+   ]
+  },
+  "negative:plug": {
+   "n": 3,
+   "classified_as_valve": 0,
+   "ambiguous": 0,
+   "rejected_or_unknown": 3,
+   "outcomes": [
+    "unknown:unknown"
+   ]
+  },
+  "negative:reducer": {
+   "n": 3,
+   "classified_as_valve": 0,
+   "ambiguous": 0,
+   "rejected_or_unknown": 3,
+   "outcomes": [
+    "missed:None"
+   ]
+  }
+ },
+ "template_only": {
+  "n_evaluated": 131,
+  "classified_correct": 127,
+  "classified_wrong": 0,
+  "note": "template decision on the same candidates (secondary evidence)"
+ },
+ "false_positives": {
+  "valve_class_at_no_gt": 0,
+  "examples": []
+ },
+ "positive_failures": [
+  {
+   "class": "ball",
+   "rotation": 90,
+   "scale": 2.0,
+   "mirror": "along",
+   "aspect": "squeezed",
+   "clutter": "pipe_through_body",
+   "status": "ambiguous",
+   "predicted": "ball",
+   "score": 0.375
+  },
+  {
+   "class": "ball",
+   "rotation": 135,
+   "scale": 1.0,
+   "mirror": "along",
+   "aspect": "squeezed",
+   "clutter": "pipe_through_body",
+   "status": "ambiguous",
+   "predicted": "ball",
+   "score": 0.375
+  },
+  {
+   "class": "ball",
+   "rotation": 0,
+   "scale": 1.0,
+   "mirror": null,
+   "aspect": "squeezed",
+   "clutter": "neighbour_of_other",
+   "status": "ambiguous",
+   "predicted": "ball",
+   "score": 0.28
+  },
+  {
+   "class": "ball",
+   "rotation": 270,
+   "scale": 1.0,
+   "mirror": "along",
+   "aspect": "squeezed",
+   "clutter": "pipe_through_body",
+   "status": "ambiguous",
+   "predicted": "ball",
+   "score": 0.375
+  },
+  {
+   "class": "ball",
+   "rotation": 0,
+   "scale": 0.6,
+   "mirror": "across",
+   "aspect": "squeezed",
+   "clutter": "bubble_nearby",
+   "status": "ambiguous",
+   "predicted": "ball",
+   "score": 0.375
+  },
+  {
+   "class": "butterfly",
+   "rotation": 45,
+   "scale": 2.0,
+   "mirror": "along",
+   "aspect": "squeezed",
+   "clutter": "pipe_through_body",
+   "status": "ambiguous",
+   "predicted": "butterfly",
+   "score": 0.11
+  },
+  {
+   "class": "ball",
+   "rotation": 30,
+   "scale": 1.0,
+   "mirror": null,
+   "aspect": "squeezed",
+   "clutter": "neighbour_of_other",
+   "status": "ambiguous",
+   "predicted": "ball",
+   "score": 0.28
+  },
+  {
+   "class": "ball",
+   "rotation": 270,
+   "scale": 0.6,
+   "mirror": "across",
+   "aspect": "squeezed",
+   "clutter": "bubble_nearby",
+   "status": "ambiguous",
+   "predicted": "ball",
+   "score": 0.22
+  },
+  {
+   "class": "ball",
+   "rotation": 30,
+   "scale": 1.5,
+   "mirror": "across",
+   "aspect": "squeezed",
+   "clutter": "bubble_nearby",
+   "status": "ambiguous",
+   "predicted": "ball",
+   "score": 0.375
+  },
+  {
+   "class": "ball",
+   "rotation": 0,
+   "scale": 1.0,
+   "mirror": "along",
+   "aspect": "squeezed",
+   "clutter": "pipe_through_body",
+   "status": "ambiguous",
+   "predicted": "ball",
+   "score": 0.15
+  },
+  {
+   "class": "ball",
+   "rotation": 180,
+   "scale": 2.0,
+   "mirror": null,
+   "aspect": "squeezed",
+   "clutter": "neighbour_of_other",
+   "status": "ambiguous",
+   "predicted": "ball",
+   "score": 0.28
+  },
+  {
+   "class": "ball",
+   "rotation": 30,
+   "scale": 2.0,
+   "mirror": "along",
+   "aspect": "squeezed",
+   "clutter": "pipe_through_body",
+   "status": "ambiguous",
+   "predicted": "ball",
+   "score": 0.428
+  },
+  {
+   "class": "ball",
+   "rotation": 90,
+   "scale": 2.0,
+   "mirror": null,
+   "aspect": "squeezed",
+   "clutter": "neighbour_of_other",
+   "status": "ambiguous",
+   "predicted": "ball",
+   "score": 0.28
+  },
+  {
+   "class": "ball",
+   "rotation": 45,
+   "scale": 1.0,
+   "mirror": null,
+   "aspect": "squeezed",
+   "clutter": "neighbour_of_other",
+   "status": "ambiguous",
+   "predicted": "ball",
+   "score": 0.28
+  },
+  {
+   "class": "ball",
+   "rotation": 180,
+   "scale": 1.0,
+   "mirror": null,
+   "aspect": "squeezed",
+   "clutter": "neighbour_of_other",
+   "status": "ambiguous",
+   "predicted": "ball",
+   "score": 0.28
+  },
+  {
+   "class": "ball",
+   "rotation": 0,
+   "scale": 2.0,
+   "mirror": null,
+   "aspect": "squeezed",
+   "clutter": "neighbour_of_other",
+   "status": "ambiguous",
+   "predicted": "ball",
+   "score": 0.28
+  },
+  {
+   "class": "ball",
+   "rotation": 270,
+   "scale": 2.0,
+   "mirror": null,
+   "aspect": "squeezed",
+   "clutter": "neighbour_of_other",
+   "status": "ambiguous",
+   "predicted": "ball",
+   "score": 0.28
+  },
+  {
+   "class": "ball",
+   "rotation": 135,
+   "scale": 2.0,
+   "mirror": null,
+   "aspect": "squeezed",
+   "clutter": "neighbour_of_other",
+   "status": "ambiguous",
+   "predicted": "ball",
+   "score": 0.28
+  },
+  {
+   "class": "ball",
+   "rotation": 90,
+   "scale": 1.5,
+   "mirror": "across",
+   "aspect": "squeezed",
+   "clutter": "bubble_nearby",
+   "status": "ambiguous",
+   "predicted": "ball",
+   "score": 0.375
+  },
+  {
+   "class": "ball",
+   "rotation": 90,
+   "scale": 1.0,
+   "mirror": null,
+   "aspect": "squeezed",
+   "clutter": "neighbour_of_other",
+   "status": "ambiguous",
+   "predicted": "ball",
+   "score": 0.28
+  },
+  {
+   "class": "ball",
+   "rotation": 270,
+   "scale": 2.0,
+   "mirror": null,
+   "aspect": "squeezed",
+   "clutter": "neighbour_of_other",
+   "status": "ambiguous",
+   "predicted": "ball",
+   "score": 0.28
+  },
+  {
+   "class": "ball",
+   "rotation": 180,
+   "scale": 1.0,
+   "mirror": null,
+   "aspect": "squeezed",
+   "clutter": "neighbour_of_other",
+   "status": "ambiguous",
+   "predicted": "ball",
+   "score": 0.28
+  },
+  {
+   "class": "ball",
+   "rotation": 0,
+   "scale": 2.0,
+   "mirror": null,
+   "aspect": "squeezed",
+   "clutter": "neighbour_of_other",
+   "status": "ambiguous",
+   "predicted": "ball",
+   "score": 0.28
+  },
+  {
+   "class": "ball",
+   "rotation": 135,
+   "scale": 0.6,
+   "mirror": "across",
+   "aspect": "squeezed",
+   "clutter": "bubble_nearby",
+   "status": "ambiguous",
+   "predicted": "ball",
+   "score": 0.22
+  },
+  {
+   "class": "ball",
+   "rotation": 270,
+   "scale": 1.0,
+   "mirror": null,
+   "aspect": "squeezed",
+   "clutter": "neighbour_of_other",
+   "status": "ambiguous",
+   "predicted": "ball",
+   "score": 0.28
+  },
+  {
+   "class": "gate",
+   "rotation": 180,
+   "scale": 2.0,
+   "mirror": "along",
+   "aspect": "squeezed",
+   "clutter": "pipe_through_body",
+   "status": "ambiguous",
+   "predicted": "gate",
+   "score": 0.167
+  }
+ ]
+}

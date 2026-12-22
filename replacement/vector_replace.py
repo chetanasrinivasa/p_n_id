@@ -10,10 +10,16 @@ the page content stream directly. The stages are kept separate:
    paths inside the envelope are preserved; ambiguous ownership, incomplete
    coverage and unsupported PDF structure/graphics state refuse the edit.
    (P2D removed every path inside the envelope: finding C-01.)
-3. Replacement planning: the legend symbol (PSO-0100) or the drawing's own
-   block of the target type (itself ownership-resolved), mapped to the target
-   frame: same centre, axis, port spacing and end length, so scale,
-   orientation and connection ports are preserved.
+3. Replacement planning (Phase 3, plan_uniform): the legend symbol (PSO-0100)
+   or the drawing's own block of the target type (itself ownership-resolved)
+   placed by translation, rotation and ONE uniform scale that takes the
+   template's measured end-stroke midpoints exactly onto the source's measured
+   end-stroke midpoints. Width and height are never fitted independently. The
+   configurable policy (replacement/uniform_target.py, scale_policy.json)
+   decides size class, scale tolerance, pipe connection and collisions, and
+   refuses otherwise. The earlier frame mapping (replacement_paths), which fits
+   port spacing and end length separately, is kept only for the read-only
+   legacy callers and tests that document it; no editor path uses it.
 4. Document modification: remove exactly the owned byte spans (plus empty
    `q ... Q` wrappers that only held their state) and insert the replacement
    at the same position in the same stream, so it sits in the same
@@ -44,6 +50,7 @@ from recognition.pipeline import classify_frame
 from . import contentstream as cs
 from . import ownership
 from . import ownership_engine
+from . import uniform_target as ut
 from .errors import ReplacementError  # noqa: F401  (re-exported)
 
 ENVELOPE_TOL = 0.04          # canonical units around the end-stroke box
@@ -252,6 +259,166 @@ def replacement_paths(lib, target_type, frame, objs=None, layers=None, detection
         'note': "project block variant not in the legend; copied from the drawing's own classified instance"}
 
 
+def _line_scale(o):
+    return float(np.sqrt(abs(np.linalg.det(o.ctm[:2, :2]))))
+
+
+def legend_template(lib, target_type, policy):
+    """The qualified legend symbol of target_type: its ownership-verified paths and measured end strokes."""
+    sym = lib.by_type.get(target_type)
+    if sym is None or not sym.supported:
+        raise ReplacementError(f'No supported library symbol for {target_type!r}')
+    lobjs, llayers = _legend_paths(str(lib.legend_path))
+    try:   # the legend symbol's own paths only, never other legend ink in its box
+        src = ownership_engine.verify(lobjs, llayers, sym.frame, target_type,
+                                      ownership_engine.store_for(lib).approved_for(target_type),
+                                      tuple(lib.config['legend']['exclude_layers']))['owned']
+    except ReplacementError as e:
+        raise ReplacementError(f'Legend geometry for {target_type!r} cannot be isolated: {e}') from e
+    meas = ut.end_strokes(src, sym.frame.center, sym.frame.u, sym.frame.width, f'legend {target_type}',
+                          policy['end_stroke_equal_length_tol_pt'])
+    return src, meas, {'kind': 'legend', 'symbol': target_type, 'legend': lib.config['legend']['drawing_number'],
+                       'legend_region': sym.legend_region}
+
+
+def _donor_templates(objs, layers, detections, target_type, lib, exclude_center, policy, angle, want_class):
+    """Classified blocks of target_type in the same drawing, of the source's size class (by their recognised
+    frame; measured again below), whose paths isolate cleanly (ownership verified and selection-checked), with their
+    measured end strokes. Same orientation first (only for a stable order)."""
+    pool = [c for c in detections or () if c['recognition_status'] == 'classified' and c['type'] == target_type
+            and c.get('scale') and np.hypot(c['center'][0] - exclude_center[0], c['center'][1] - exclude_center[1]) > 1
+            and ut.size_class(c['scale']['end_length'], c['scale']['port_spacing'], policy) == want_class]
+    pool.sort(key=lambda c: (abs(((c['angle_deg'] - angle) + 90) % 180 - 90) > 2, -c['match_score'], c['id']))
+    for c in pool:
+        df = frame_from_candidate(c)
+        try:
+            man = ownership_engine.verify(objs, layers, df, target_type,
+                                          ownership_engine.store_for(lib).approved_for(target_type),
+                                          tuple(lib.config['drawing']['exclude_layers']))
+            sel = man['owned']
+            check_selection(objs, sel, df, lib, target_type)
+            meas = ut.end_strokes(sel, df.center, df.u, df.width, f'donor {c["id"]}',
+                                  policy['end_stroke_equal_length_tol_pt'])
+        except ReplacementError:
+            continue
+        yield sel, meas, {'kind': 'drawing_block', 'symbol': target_type, 'id': c['id'],
+                          'center': [round(v, 2) for v in c['center']], 'orientation': c['orientation'],
+                          'ratio': c['scale']['ratio'], 'paths': len(sel),
+                          'note': "project block of the target type, copied from the drawing's own classified "
+                                  "instance (ownership verified)"}
+
+
+def _jsonable(v):
+    if isinstance(v, dict):
+        return {k: _jsonable(x) for k, x in v.items() if k != 'object'}
+    if isinstance(v, (list, tuple)):
+        return [_jsonable(x) for x in v]
+    if isinstance(v, np.ndarray):
+        return [_jsonable(x) for x in v.tolist()]
+    if isinstance(v, np.generic):
+        return v.item()
+    return v
+
+
+def page_text_boxes(page, policy):
+    col = policy['collision']
+    boxes = []
+    if col.get('check_text_words', True):
+        boxes += [('word', tuple(w[:4])) for w in page.get_text('words')]
+    if col.get('check_annotation_boxes', True):
+        doc = page.parent
+        for a in page.annots() or []:
+            visible = doc.xref_get_key(a.xref, 'AP')[0] != 'null'
+            boxes.append(('annotation' if visible else 'annotation_without_appearance', tuple(a.rect)))
+    return boxes
+
+
+def plan_uniform(lib, target_type, frame, selected, objs, layers, detections=None, exclude_center=None,
+                 boxes=(), policy=None):
+    """Generalized replacement geometry (Phase 3): the target template placed by one uniform similarity
+    on the source's measured connection ports, accepted only within the configured policy.
+
+    selected: the source symbol's ownership-established paths (removed); objs/layers: the parsed page.
+    Returns (paths, provenance); provenance['uniform'] holds every measurement and decision.
+    Raises ReplacementError naming the failed condition; geometry is never stretched or moved to fit."""
+    policy = policy or ut.load_policy()
+    if exclude_center is None:
+        exclude_center = frame.center
+    eq = policy['end_stroke_equal_length_tol_pt']
+    src = ut.end_strokes(selected, frame.center, frame.u, frame.width, 'source', eq)
+    fp = frame.ports()
+    dev = max(float(np.linalg.norm(src['ports'][k] - fp[k])) for k in (0, 1))
+    if dev > policy['source_frame_consistency_tol_pt']:
+        raise ReplacementError(f'source: measured end-stroke ports differ from the recognised frame by {dev:.3f} pt')
+    sel_ids = {id(o) for o in selected}
+    conns = ut.pipe_connections(objs, sel_ids, src, layers, policy)
+    ut.check_connections(conns, src, policy)
+    strokes = [o for o in selected if o.stroked and not o.filled]
+    half = (strokes[0].state['w'] * _line_scale(strokes[0]) / 2) if strokes else 0.0
+    foreign = [o for o in objs if id(o) not in sel_ids]
+
+    def templates():
+        try:
+            yield legend_template(lib, target_type, policy)
+        except ReplacementError as e:
+            evaluations.append({'template': 'legend', 'accepted': False, 'reason': str(e)})
+        src_class = ut.size_class(src['height'], src['spacing'], policy)
+        if src_class is None:
+            return
+        n = 0
+        for t in _donor_templates(objs, layers, detections, target_type, lib, exclude_center, policy, frame.angle,
+                                  src_class):
+            n += 1
+            yield t
+        if n == 0:
+            evaluations.append({'template': 'drawing blocks', 'accepted': False,
+                                'reason': f'no isolable {target_type} block of size class {src_class!r} in the drawing'})
+
+    evaluations, chosen = [], None
+    for tpaths, tpl, prov in templates():
+        name = 'legend' if prov['kind'] == 'legend' else f"drawing block {prov['id']}"
+        ev = ut.evaluate_scale(src, tpl, policy)
+        row = {'template': name, **{k: v for k, v in ev.items() if k != 'policy_id'}}
+        evaluations.append(row)
+        if not ev['accepted']:
+            continue
+        T, s, rot = ut.similarity(tpl['ports'], src['ports'])
+        paths = ut.transform_paths(tpaths, T, _line_scale)
+        try:
+            al = ut.port_alignment(paths, src, conns, policy)
+            ut.check_alignment(al, policy)
+            col = ut.collisions(paths, half, selected, foreign, boxes, layers, policy)
+            ut.check_collisions(col)
+        except ReplacementError as e:
+            row.update(accepted=False, reason=str(e))
+            continue
+        chosen = (paths, prov, ev, T, rot, al, col)
+        break
+    if chosen is None:
+        why = '; '.join(f"{e['template']}: {e['reason']}" for e in evaluations) or 'no qualified template'
+        raise ReplacementError(f'No uniform placement of {target_type} satisfies scale policy '
+                               f'{policy["policy_id"]}: {why}')
+    paths, prov, ev, T, rot, al, col = chosen
+    uniform = {
+        'method': 'uniform similarity on measured connection ports (translation, rotation, one scale; no mirror)',
+        'policy_id': policy['policy_id'], 'policy_status': policy['status'],
+        'scale': ev['scale'], 'rotation_deg': rot, 'anisotropy': 0.0, 'transform_row_vector': T.tolist(),
+        'size_class': ev['source_class'], 'template_class': ev['template_class'],
+        'port_spacing_delta_pt': ev['port_spacing_delta_pt'],
+        'source': {'ports': src['ports'], 'end_lengths_pt': src['lengths'], 'port_spacing_pt': src['spacing'],
+                   'frame_port_deviation_pt': dev},
+        'template': {'port_spacing_pt': ev['template_port_spacing_pt'], 'end_length_pt': ev['template_end_length_pt'],
+                     'proportion': ev['template_proportion']},
+        'target_end_length_pt': ev['target_end_length_pt'],
+        'end_length_change_per_side_pt': ev['end_length_change_per_side_pt'],
+        'port_alignment': {'port_error_pt': al['port_error_pt'], 'max_port_error_pt': al['max_port_error_pt'],
+                           'pipe_ends': al['pipe_ends']},
+        'connections': [[{k: v for k, v in c.items() if k not in ('object', 'far')} for c in cs_] for cs_ in conns],
+        'collision': col, 'evaluations': evaluations,
+        'handedness': 'template handedness kept (rotation only, no reflection)'}
+    return paths, dict(prov, uniform=_jsonable(uniform))
+
+
 def _fmt(v):
     s = f'{v:.3f}'.rstrip('0').rstrip('.')
     return '0' if s in ('-0', '') else s
@@ -375,7 +542,8 @@ def edit_document(doc, page_no, candidate, target_type, lib, detections=None):
     if not strokes:
         raise ReplacementError('Symbol has no stroked path to take stroke properties from')
     ref = strokes[0]
-    new_paths, source = replacement_paths(lib, target_type, frame, objs, layers, detections, candidate['center'])
+    new_paths, source = plan_uniform(lib, target_type, frame, selected, objs, layers, detections,
+                                     candidate['center'], page_text_boxes(page, ut.load_policy()))
 
     xref, copied = _private_stream(doc, page, ref.stream)
     data = doc.xref_stream(xref)
@@ -412,6 +580,7 @@ def edit_document(doc, page_no, candidate, target_type, lib, detections=None):
         'ownership': ownership_engine.summary(manifest, layers),
         'removed_signatures': [_signature(o, layers) for o in selected],
         'inserted_count': len(new_paths), 'insert_offset': insert_at, 'replacement_source': source,
+        'uniform_plan': source['uniform'],
         'stroke_state': {k: ref.state[k] for k in ('w', 'J', 'j', 'RG', 'CS')},
         'expected_inserted_items': [p['items'] for p in new_paths],
         'selection_check': {'with_selection': with_sel['best'], 'without_selection': without['status']},

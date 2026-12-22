@@ -1,12 +1,16 @@
-"""4. Pipeline Explorer: connected vector extent of an actual line tag, with its components."""
+"""4. Pipeline Explorer: connected vector extent of an actual line tag, with its components.
+
+Refreshed layout: the drawing with an overview and a resizable, collapsible line panel; the engineering list for the
+components on the line; the common status bar. Display only.
+"""
 from __future__ import annotations
 
 import streamlit as st
 
-from workbench_ui import adapter as A, state, theme as T
+from workbench_ui import adapter as A, design as D, state, theme as T
+from workbench_ui.listview import listview
 from workbench_ui.viewer import viewer
 from workbench_ui.views.common import instance_label
-from workbench_ui.views.common_table import selectable_table
 from workbench_ui.views import workspace as W
 
 S = state.S
@@ -24,7 +28,7 @@ def line_groups(d):
 
 
 def render():
-    W.header('Pipeline Explorer', 'Follow a tagged line through the drawn pipe network')
+    W.header('Pipeline Explorer', 'Follow a tagged line through the drawn pipe network', refreshed=True)
     state.require_documents()
     d = state.drawing()
     if d.network_error:
@@ -33,11 +37,15 @@ def render():
     groups = line_groups(d)
     names = sorted(groups)
     psm = (state.analysis() or {}).get('psm_lines') or {}
-    left, right = W.frame()
+    D.body_height('calc(100dvh - 168px)')
+    left, right = D.docked('pipelines', (2.3, 1), ('canvas', 'right'), dock_px={'right': 420})
+    with st.container(key='tn_bottom'):
+        D.status_bar(f'<b>Pipeline network</b> · {len(names)} line tags on this drawing · a traced extent follows '
+                     'connected vector pipe geometry; uncertain boundaries are marked', D.BLUE, 'piping')
     extents, comps = [], []
     with right:
-        W.panel_heading('Line', 'Trace a line tag through the connected pipe geometry and list its components.')
-        scroller = W.scroll()
+        D.dock_title('Line', 'piping', 'trace a line tag')
+        scroller = st.container(key='tn_rscroll')
     with scroller:
         if state.keep('pipe_tag', None) not in names:
             S['pipe_tag'] = None
@@ -84,8 +92,11 @@ def render():
                     rows.append({'ID': i['valve_number'] or '—', 'Type': A.type_label(i['type_id']),
                                  'Connection': A.ASSOC_LABEL.get(c['association_state'], c['association_state'] or '—')})
                     ids.append(c['instance_id'])
-                picked = selectable_table(f'pipe_tbl_{tag}', rows, ids, S.get('sel_instance'),
-                                          height=min(38 + 35 * len(rows), 250))
+                picked = listview(f'pipe_list_{tag}', [{'key': 'ID', 'label': 'Valve', 'width': 80, 'mono': True},
+                                                       {'key': 'Type', 'label': 'Type'},
+                                                       {'key': 'Connection', 'label': 'Connection'}],
+                                  [{'id': i, 'cells': r, 'color': D.TEAL} for i, r in zip(ids, rows)],
+                                  S.get('sel_instance'), max_height='300px')
                 if picked:
                     state.select_instance(picked, 'pipelines')
             else:
@@ -103,7 +114,7 @@ def render():
                     for n in notes:
                         st.markdown(f'- {n}')
                     st.caption(extents[0].get('qualification', ''))
-    with right, W.footer():
+    with right, st.container(key='tn_rfoot'):
         if st.button('Show selected component in Recognition', use_container_width=True,
                      disabled=not (tag and S.get('sel_instance') in {c['instance_id'] for c in comps})):
             i = d.instance(S['sel_instance'])
@@ -144,8 +155,7 @@ def render():
                     state.focus([min(p[0] for p in pts), min(p[1] for p in pts), max(p[0] for p in pts),
                                  max(p[1] for p in pts)], 'pipelines')
         clicked = viewer('pipelines', d.render((), 3.0), shapes, focus=state.focus_for('pipelines'), legend=LEGEND,
-                         height=W.CANVAS_HEIGHT, min_height=330, studio=True)
-        W.canvas_foot()
+                         height='calc(var(--tn-body-h) - 50px)', min_height=300, cad=True, minimap=True)
         if clicked and clicked.get('id') and clicked['id'] != S.get('sel_instance'):
             S['sel_instance'] = clicked['id']
             st.rerun()

@@ -20,7 +20,8 @@ ASSOCIATION = ('association/config.json', 'association/associate.py', 'associati
 VALIDATION = ('validation/execute.py', 'validation/rules.py', 'validation/psm.py', 'validation/run.py',
               'specs/synthetic/REGISTRY.json')
 REPLACEMENT = ('replacement/apply.py', 'replacement/vector_replace.py', 'replacement/ownership.py',
-               'replacement/contentstream.py', 'replacement/errors.py')
+               'replacement/contentstream.py', 'replacement/errors.py', 'replacement/uniform_target.py',
+               'replacement/uniform_verify.py', 'replacement/scale_policy.json')
 
 
 def _hash_files(rel, extra=()):

@@ -10,13 +10,16 @@ import json
 import pandas as pd
 import streamlit as st
 
-from workbench_ui import adapter as A, jobs, state, theme as T, studio_theme
+from workbench_ui import adapter as A, design as D, jobs, state, theme as T, studio_theme
+from workbench_ui.docking import docking
 from workbench_ui.viewer import viewer
 from workbench_ui.views import studio as base, workspace
 from workbench_ui.views.common import b64
 
 S = state.S
 VIEWS = ['Original', 'Corrected', 'Side-by-side']
+BODY_H = 'calc(100dvh - 168px)'               # the refreshed frame: header and status bar outside it
+CANVAS_H = 'calc(var(--tn-body-h) - 112px)'   # drawing card minus its heading row and foot
 
 
 def _verified(job):
@@ -368,8 +371,8 @@ def _canvas(d, sim, selected, pv, job):
         if selected['instance_id'] in corrected:     # one marker: the corrected one, emphasised
             corrected[selected['instance_id']].update(sw=3.5, fs=18)
         else:
-            shapes = [{'t': 'rect', 'b': bbox, 'pad': 6, 'c': 'pickring', 'sw': 3},
-                      {'t': 'rect', 'b': bbox, 'pad': 2, 'c': 'pick', 'sw': 3, 'lc': 'pickt', 'fs': 18,
+            shapes = [{'t': 'rect', 'b': bbox, 'padpx': 9, 'c': 'pickring', 'sw': 3},
+                      {'t': 'rect', 'b': bbox, 'padpx': 3, 'c': 'pick', 'sw': 3, 'lc': 'pickt', 'fs': 18, 'pr': 100,
                        'tip': 'Selected component', 'label': str(selected['valve_number'] or selected['instance_id'])}]
         if pv and pv.get('eligible') and mode != 'Side-by-side':
             shapes += _path_shapes(d, pv['source_ownership'].get('paths', []), 'studio-removal')
@@ -381,13 +384,13 @@ def _canvas(d, sim, selected, pv, job):
         a, b = st.columns(2, gap='small')
         with a:
             viewer('studio_before', original, shapes, focus=state.focus_for('studio'), sync='studio_visual',
-                   height='calc(100dvh - 292px)', min_height=330, hint=False, studio=True, legend=[{'color': T.TEAL, 'label': 'Original drawing'}])
+                   height=CANVAS_H, min_height=300, hint=False, cad=True, legend=[{'color': T.TEAL, 'label': 'Original drawing'}])
         with b:
             viewer('studio_after', current, shapes, focus=state.focus_for('studio'), sync='studio_visual',
-                   height='calc(100dvh - 292px)', min_height=330, hint=False, studio=True, legend=[{'color': T.GREEN, 'label': 'Corrected working copy'}])
+                   height=CANVAS_H, min_height=300, hint=False, cad=True, legend=[{'color': T.GREEN, 'label': 'Corrected working copy'}])
     else:
         viewer('studio_visual', current if mode == 'Corrected' else original, shapes, focus=state.focus_for('studio'),
-               height='calc(100dvh - 292px)', min_height=330, studio=True,
+               height=CANVAS_H, min_height=300, cad=True, minimap=True,
                legend=[{'color': T.TEAL, 'label': 'Selected component'}]
                       + ([{'color': T.GREEN, 'label': 'Corrected in the working copy'}] if corrected else []))
     st.markdown('<div class="studio-canvas-foot">' + ('Preview: red = owned geometry to remove · green = replacement geometry'
@@ -397,6 +400,7 @@ def _canvas(d, sim, selected, pv, job):
 
 def render():
     studio_theme.setup()
+    D.setup(BODY_H)
     state.require_documents()
     if not state.simulation_enabled():
         st.info('Simulated correction is disabled. Production correction remains disabled.')
@@ -427,3 +431,9 @@ def render():
             selected, preview = _panel(d, sim, inst, inv, head, job, busy)
         with canvas, st.container(key='studio_canvas'):
             _canvas(d, sim, selected, preview, job)
+    docking('studio', 'studio_workspace', ('canvas', 'right'), widths={'right': 470}, min_width=380)
+    with st.container(key='tn_bottom'):
+        D.status_bar('<b>Correction Studio</b> · ' + ('a correction is running on the disposable working copy' if busy
+                     else 'simulated corrections on a disposable working copy; the original drawing is never modified; '
+                     'each replacement is decided by the backend checks'), D.BLUE if busy else D.TEAL,
+                     'clock' if busy else 'lock')

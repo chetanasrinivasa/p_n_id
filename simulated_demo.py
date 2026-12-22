@@ -210,11 +210,14 @@ def preview(ctx, pdf_path, candidate, target_type, detections=None):
                        audit_passed=bool(ok), audit_detail=detail)
             if ok:
                 try:
-                    paths, source = vr.replacement_paths(ctx.lib, target_type, frame, m['_objs'], m['_layers'],
-                                                         detections, frame.center)
+                    # Phase 3: the same generalized uniform-scale planner the editor uses (no stretching)
+                    paths, source = vr.plan_uniform(ctx.lib, target_type, frame, m['owned'], m['_objs'],
+                                                    m['_layers'], detections, frame.center,
+                                                    vr.page_text_boxes(page, vr.ut.load_policy()))
                     out.update(replacement_source=source, replacement_png=_replacement_png(page, frame, paths),
                                replacement_paths=len(paths), replacement_geometry=paths,
-                               connection_ports=[[float(v) for v in p] for p in frame.ports()])
+                               uniform_plan=source['uniform'],
+                               connection_ports=[[float(v) for v in p] for p in source['uniform']['source']['ports']])
                 except Exception as e:
                     out.update(replacement_error=f'{type(e).__name__}: {e}')
         else:

@@ -1,0 +1,399 @@
+{
+ "drawing": "inputs/214THP1-DOINA-PSO-3005-001-02.pdf",
+ "ground_truth": "evaluation/ground_truth_pso3005.json",
+ "scope": "Annotated regions of one drawing only. Not whole-drawing accuracy; only one representative P&ID is available, so generalisation to other drawings is untested.",
+ "parameters_tuned_on_this_drawing": true,
+ "timing_s": {
+  "baseline_full_drawing": 1.22,
+  "generalized_full_drawing": 17.43,
+  "generalized_breakdown": {
+   "page1_recognition_s": 6.893,
+   "page1_ocr_s": 9.676,
+   "total_s": 17.423
+  }
+ },
+ "regions": {
+  "A: upper process line (QCW-24\" around 4300)": {
+   "baseline": {
+    "butterfly": {
+     "gt": 4,
+     "tp": 3,
+     "fp": 0,
+     "ambiguous": 0,
+     "wrong_class": 0,
+     "unknown_or_missed": 1,
+     "precision": 1.0,
+     "recall": 0.75
+    },
+    "classification_accuracy_on_classified": 1.0,
+    "id_extraction": {
+     "tagged_correct_detections": 3,
+     "id_correct": 3,
+     "id_unread": 0,
+     "id_wrong": 0,
+     "rate": 1.0
+    },
+    "negatives": {
+     "n": 3,
+     "classified_as_valve": 0,
+     "ambiguous": 0,
+     "outcomes": [
+      "negative:actuated -> missed:None",
+      "negative:actuated -> missed:None",
+      "negative:actuated -> missed:None"
+     ]
+    },
+    "false_positives_valve_class": 0,
+    "missed_or_uncertain": [
+     "butterfly 4307 -> missed:None",
+     "ball 4301 -> missed:None",
+     "ball 4303 -> missed:None",
+     "ball 4304 -> missed:None",
+     "ball 4306 -> missed:None"
+    ],
+    "id_misses": [],
+    "note": "baseline detects butterflies only; other classes are out of its scope"
+   },
+   "generalized": {
+    "butterfly": {
+     "gt": 4,
+     "tp": 4,
+     "fp": 0,
+     "ambiguous": 0,
+     "wrong_class": 0,
+     "unknown_or_missed": 0,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "ball": {
+     "gt": 4,
+     "tp": 4,
+     "fp": 0,
+     "ambiguous": 0,
+     "wrong_class": 0,
+     "unknown_or_missed": 0,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "classification_accuracy_on_classified": 1.0,
+    "id_extraction": {
+     "tagged_correct_detections": 8,
+     "id_correct": 8,
+     "id_unread": 0,
+     "id_wrong": 0,
+     "rate": 1.0
+    },
+    "negatives": {
+     "n": 3,
+     "classified_as_valve": 0,
+     "ambiguous": 0,
+     "outcomes": [
+      "negative:actuated -> rejected_lookalike:actuated_valve_body",
+      "negative:actuated -> rejected_lookalike:actuated_valve_body",
+      "negative:actuated -> rejected_lookalike:actuated_valve_body"
+     ]
+    },
+    "false_positives_valve_class": 0,
+    "missed_or_uncertain": [],
+    "id_misses": []
+   },
+   "template_only": {
+    "butterfly": {
+     "gt": 4,
+     "tp": 3,
+     "fp": 0,
+     "ambiguous": 0,
+     "wrong_class": 0,
+     "unknown_or_missed": 1,
+     "precision": 1.0,
+     "recall": 0.75
+    },
+    "ball": {
+     "gt": 4,
+     "tp": 2,
+     "fp": 0,
+     "ambiguous": 2,
+     "wrong_class": 0,
+     "unknown_or_missed": 0,
+     "precision": 1.0,
+     "recall": 0.5
+    },
+    "classification_accuracy_on_classified": 1.0,
+    "id_extraction": {
+     "tagged_correct_detections": 5,
+     "id_correct": 5,
+     "id_unread": 0,
+     "id_wrong": 0,
+     "rate": 1.0
+    },
+    "negatives": {
+     "n": 3,
+     "classified_as_valve": 0,
+     "ambiguous": 1,
+     "outcomes": [
+      "negative:actuated -> unknown:globe",
+      "negative:actuated -> ambiguous:gate",
+      "negative:actuated -> unknown:globe"
+     ]
+    },
+    "false_positives_valve_class": 0,
+    "missed_or_uncertain": [
+     "butterfly 4307 -> unknown:butterfly",
+     "ball 4301 -> ambiguous:plug",
+     "ball 4306 -> ambiguous:plug"
+    ],
+    "id_misses": []
+   },
+   "annotated_png": "evaluation/results/annotated_region_A.png"
+  },
+  "B: lower pump suction/discharge lines (QCR)": {
+   "baseline": {
+    "butterfly": {
+     "gt": 5,
+     "tp": 1,
+     "fp": 0,
+     "ambiguous": 0,
+     "wrong_class": 0,
+     "unknown_or_missed": 4,
+     "precision": 1.0,
+     "recall": 0.2
+    },
+    "classification_accuracy_on_classified": 1.0,
+    "id_extraction": {
+     "tagged_correct_detections": 1,
+     "id_correct": 0,
+     "id_unread": 1,
+     "id_wrong": 0,
+     "rate": 0.0
+    },
+    "negatives": {
+     "n": 5,
+     "classified_as_valve": 0,
+     "ambiguous": 0,
+     "outcomes": [
+      "negative:check -> missed:None",
+      "negative:check -> missed:None",
+      "negative:actuated -> missed:None",
+      "negative:strainer -> missed:None",
+      "negative:strainer -> missed:None"
+     ]
+    },
+    "false_positives_valve_class": 0,
+    "missed_or_uncertain": [
+     "butterfly 4088 -> missed:None",
+     "butterfly 4083 -> missed:None",
+     "butterfly 4094 -> missed:None",
+     "butterfly 4089 -> missed:None",
+     "ball untagged -> missed:None",
+     "ball 4086 -> missed:None",
+     "ball untagged -> missed:None",
+     "ball 4084 -> missed:None",
+     "ball untagged -> missed:None",
+     "ball 4092 -> missed:None",
+     "ball untagged -> missed:None",
+     "ball 4090 -> missed:None"
+    ],
+    "id_misses": [
+     "4077: raw='20 AFOS11\u2014\\n407]'"
+    ],
+    "note": "baseline detects butterflies only; other classes are out of its scope"
+   },
+   "generalized": {
+    "butterfly": {
+     "gt": 5,
+     "tp": 5,
+     "fp": 0,
+     "ambiguous": 0,
+     "wrong_class": 0,
+     "unknown_or_missed": 0,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "ball": {
+     "gt": 8,
+     "tp": 8,
+     "fp": 0,
+     "ambiguous": 0,
+     "wrong_class": 0,
+     "unknown_or_missed": 0,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "classification_accuracy_on_classified": 1.0,
+    "id_extraction": {
+     "tagged_correct_detections": 9,
+     "id_correct": 5,
+     "id_unread": 4,
+     "id_wrong": 0,
+     "rate": 0.556
+    },
+    "negatives": {
+     "n": 5,
+     "classified_as_valve": 0,
+     "ambiguous": 0,
+     "outcomes": [
+      "negative:check -> unknown:unknown",
+      "negative:check -> unknown:unknown",
+      "negative:actuated -> rejected_lookalike:actuated_valve_body",
+      "negative:strainer -> unknown:unknown",
+      "negative:strainer -> unknown:unknown"
+     ]
+    },
+    "false_positives_valve_class": 0,
+    "missed_or_uncertain": [],
+    "id_misses": [
+     "4077: raw='20 AFOS11\u2014\\n407]'",
+     "4083: raw='24 AFOS11-\\n<+ 4083\\nCoO'",
+     "4092: raw=\"1-1/2\u00b0AB1881-\\n4092 _. '\"",
+     "4090: raw='1-1/7AB1881- |\\n4090 ns'"
+    ]
+   },
+   "template_only": {
+    "butterfly": {
+     "gt": 5,
+     "tp": 1,
+     "fp": 0,
+     "ambiguous": 0,
+     "wrong_class": 0,
+     "unknown_or_missed": 4,
+     "precision": 1.0,
+     "recall": 0.2
+    },
+    "ball": {
+     "gt": 8,
+     "tp": 0,
+     "fp": 0,
+     "ambiguous": 8,
+     "wrong_class": 0,
+     "unknown_or_missed": 0,
+     "precision": null,
+     "recall": 0.0
+    },
+    "classification_accuracy_on_classified": 1.0,
+    "id_extraction": {
+     "tagged_correct_detections": 1,
+     "id_correct": 0,
+     "id_unread": 1,
+     "id_wrong": 0,
+     "rate": 0.0
+    },
+    "negatives": {
+     "n": 5,
+     "classified_as_valve": 2,
+     "ambiguous": 0,
+     "outcomes": [
+      "negative:check -> classified:gate",
+      "negative:check -> classified:gate",
+      "negative:actuated -> unknown:globe",
+      "negative:strainer -> unknown:ball",
+      "negative:strainer -> unknown:ball"
+     ]
+    },
+    "false_positives_valve_class": 2,
+    "missed_or_uncertain": [
+     "butterfly 4088 -> unknown:butterfly",
+     "butterfly 4083 -> unknown:butterfly",
+     "butterfly 4094 -> unknown:butterfly",
+     "butterfly 4089 -> unknown:butterfly",
+     "ball untagged -> ambiguous:plug",
+     "ball 4086 -> ambiguous:plug",
+     "ball untagged -> ambiguous:plug",
+     "ball 4084 -> ambiguous:plug",
+     "ball untagged -> ambiguous:plug",
+     "ball 4092 -> ambiguous:plug",
+     "ball untagged -> ambiguous:plug",
+     "ball 4090 -> ambiguous:plug"
+    ],
+    "id_misses": [
+     "4077: raw='20 AFOS11\u2014\\n407]'"
+    ]
+   },
+   "annotated_png": "evaluation/results/annotated_region_B.png"
+  }
+ },
+ "whole_drawing_counts_no_ground_truth": {
+  "note": "Counts only. Outside the annotated regions there is no ground truth, so these are not accuracy.",
+  "by_type_and_status": {
+   "ambiguous:ball": 7,
+   "ambiguous:gate": 1,
+   "classified:ball": 23,
+   "classified:butterfly": 12,
+   "classified:gate": 1,
+   "rejected_lookalike:actuated_valve_body": 11,
+   "rejected_lookalike:check": 3,
+   "unknown:unknown": 195
+  },
+  "baseline_candidates": 6,
+  "generators": {
+   "end_pair_only": 204,
+   "pipe_gap_only": 15,
+   "both": 34,
+   "valves_classified_from_pipe_gap_only": 0
+  },
+  "stats": {
+   "pairs": 1864,
+   "after_dedup": 253,
+   "pipe_gaps": 50,
+   "unique_frames": 1880
+  }
+ },
+ "baseline_regression": {
+  "all_reproduced": true,
+  "rows": [
+   {
+    "baseline_id": "p1-v001",
+    "valve_number": null,
+    "generalized_id": "p1-g123",
+    "type": "butterfly",
+    "status": "classified",
+    "bbox_identical": true,
+    "valve_number_identical": true
+   },
+   {
+    "baseline_id": "p1-v002",
+    "valve_number": "4078",
+    "generalized_id": "p1-g121",
+    "type": "butterfly",
+    "status": "classified",
+    "bbox_identical": true,
+    "valve_number_identical": true
+   },
+   {
+    "baseline_id": "p1-v003",
+    "valve_number": "4081",
+    "generalized_id": "p1-g117",
+    "type": "butterfly",
+    "status": "classified",
+    "bbox_identical": true,
+    "valve_number_identical": true
+   },
+   {
+    "baseline_id": "p1-v004",
+    "valve_number": "4302",
+    "generalized_id": "p1-g039",
+    "type": "butterfly",
+    "status": "classified",
+    "bbox_identical": true,
+    "valve_number_identical": true
+   },
+   {
+    "baseline_id": "p1-v005",
+    "valve_number": "4305",
+    "generalized_id": "p1-g043",
+    "type": "butterfly",
+    "status": "classified",
+    "bbox_identical": true,
+    "valve_number_identical": true
+   },
+   {
+    "baseline_id": "p1-v006",
+    "valve_number": "4300",
+    "generalized_id": "p1-g034",
+    "type": "butterfly",
+    "status": "classified",
+    "bbox_identical": true,
+    "valve_number_identical": true
+   }
+  ]
+ }
+}

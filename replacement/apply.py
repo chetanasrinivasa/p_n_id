@@ -17,6 +17,15 @@ removed ink against the type template with a separate raster method, proves
 that every unrelated path (including those inside the symbol envelope)
 survives, and limits permitted rendered change to the removed and inserted ink
 rather than exempting the whole envelope.
+
+Phase 3 (generalized uniform-scale replacement): eleven further mandatory checks
+(replacement/uniform_verify.py), measured again from the saved file: target
+identity, uniform scaling (affine fit against the re-isolated template),
+legend proportions, scale within the configured policy, port and pipe-end
+alignment, connecting pipes unchanged at full precision, exact removal,
+unrelated geometry at full precision, collision clearance, layer structure
+and saved-document integrity after reopening. An edit record without a
+uniform plan fails. No existing check is removed or relaxed.
 """
 from __future__ import annotations
 
@@ -480,6 +489,18 @@ def verify(original, output, source_sha, rec, cand, before, tag_before, source_t
     else:   # the raster classifier cannot read this location even in the original: no evidence either way
         checks.append(_inconclusive(name, 'control failed: the original symbol is not recognised from its '
                                           'rendering at this location (adjacent equipment / hatch). ' + detail))
+    # -- Phase 3: generalized uniform-scale replacement, measured again from the saved file
+    if rec.get('uniform_plan') is None:
+        checks.append(_check('Generalized uniform-scale replacement plan recorded', False,
+                             'edit record has no uniform plan; the stretching frame mapping is not accepted'))
+    else:
+        from . import uniform_verify
+        try:
+            for name, ok, detail in uniform_verify.checks(original, output, rec, cand, before, target_type, lib, frame,
+                                                          owned, oa_paths, la, ob_paths, lb, inserted, STAMP):
+                checks.append(_check(name, ok, detail))
+        except Exception as e:   # noqa: BLE001  a check that cannot run fails the replacement
+            checks.append(_check('Phase 3 uniform-scale checks completed', False, f'{type(e).__name__}: {e}'))
     return {'passed': accepted(checks), 'checks': checks, 'approved_region': region,
             'ownership': ownership_engine.summary(manifest, la), 'tally': tally(checks),
             'policy': 'accepted only if no check FAILs and every mandatory check PASSes; INCONCLUSIVE is never '

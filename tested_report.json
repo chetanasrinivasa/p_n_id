@@ -1,0 +1,174 @@
+{
+  "source_sha256": "d3fd81063fec627b5790ea79e552a00063e7429e2d33ec39cdf50f67468eef41",
+  "rule": {
+    "rule_id": "DEMO-V-001",
+    "drawing_id": "214THP1-DOINA-PSO-3005",
+    "service": "Quenching Cooling Water",
+    "line_tag": "QCW-24\"-AD01JS-FA00.3695",
+    "valve_number": "4300",
+    "required_type": "ball",
+    "source_page": 1,
+    "source_section": "4.2",
+    "spec_sha256": "444e68a2200fc168f6c83a29b244ca485c4ede3a9b309a1f9abfd3c9ed928f2f",
+    "synthetic": true
+  },
+  "candidates": [
+    {
+      "id": "p1-v001",
+      "page": 0,
+      "bbox": [
+        1028.52001953125,
+        1177.3599853515625,
+        1045.5599365234375,
+        1188.6400146484375
+      ],
+      "center": [
+        1037.0399780273438,
+        1183.06005859375
+      ],
+      "type": "butterfly",
+      "orientation": "horizontal",
+      "method": "calibrated vector signature",
+      "valve_number": null,
+      "raw_ocr": "20 AFOS11\u2014\n407]",
+      "recognition_status": "candidate",
+      "association_status": "requires_engineer_confirmation"
+    },
+    {
+      "id": "p1-v002",
+      "page": 0,
+      "bbox": [
+        741.47998046875,
+        1177.3599853515625,
+        758.3999633789062,
+        1188.6400146484375
+      ],
+      "center": [
+        749.9999694824219,
+        1183.06005859375
+      ],
+      "type": "butterfly",
+      "orientation": "horizontal",
+      "method": "calibrated vector signature",
+      "valve_number": "4078",
+      "raw_ocr": "20 AFOS11\u2014-\n4078",
+      "recognition_status": "candidate",
+      "association_status": "requires_engineer_confirmation"
+    },
+    {
+      "id": "p1-v003",
+      "page": 0,
+      "bbox": [
+        518.1599731445312,
+        1177.3599853515625,
+        535.2000122070312,
+        1188.6400146484375
+      ],
+      "center": [
+        526.6799926757812,
+        1183.06005859375
+      ],
+      "type": "butterfly",
+      "orientation": "horizontal",
+      "method": "calibrated vector signature",
+      "valve_number": "4081",
+      "raw_ocr": "20 AFOS11\u2014\n4081",
+      "recognition_status": "candidate",
+      "association_status": "requires_engineer_confirmation"
+    },
+    {
+      "id": "p1-v004",
+      "page": 0,
+      "bbox": [
+        540.9599609375,
+        529.47998046875,
+        557.8800048828125,
+        540.8800048828125
+      ],
+      "center": [
+        549.4199829101562,
+        535.1800537109375
+      ],
+      "type": "butterfly",
+      "orientation": "horizontal",
+      "method": "calibrated vector signature",
+      "valve_number": "4302",
+      "raw_ocr": "24 AFOS16-\n4302,",
+      "recognition_status": "candidate",
+      "association_status": "requires_engineer_confirmation"
+    },
+    {
+      "id": "p1-v005",
+      "page": 0,
+      "bbox": [
+        764.2799682617188,
+        529.47998046875,
+        781.3200073242188,
+        540.8800048828125
+      ],
+      "center": [
+        772.7999877929688,
+        535.1800537109375
+      ],
+      "type": "butterfly",
+      "orientation": "horizontal",
+      "method": "calibrated vector signature",
+      "valve_number": "4305",
+      "raw_ocr": "24 AFOS16-\n4305",
+      "recognition_status": "candidate",
+      "association_status": "requires_engineer_confirmation"
+    },
+    {
+      "id": "p1-v006",
+      "page": 0,
+      "bbox": [
+        334.0799865722656,
+        529.47998046875,
+        351.1199951171875,
+        540.8800048828125
+      ],
+      "center": [
+        342.59999084472656,
+        535.1800537109375
+      ],
+      "type": "butterfly",
+      "orientation": "horizontal",
+      "method": "calibrated vector signature",
+      "valve_number": "4300",
+      "raw_ocr": "24 AF9S16-\n4300,",
+      "recognition_status": "candidate",
+      "association_status": "requires_engineer_confirmation"
+    }
+  ],
+  "finding": {
+    "status": "REVIEW_REQUIRED",
+    "candidate_id": "p1-v006",
+    "actual": "butterfly",
+    "expected": "ball",
+    "provisional_result": "MISMATCH",
+    "reason": "Confirm drawing identity, line association and symbol type before applying rule"
+  },
+  "change": {
+    "status": "APPLIED_GRAPHICAL_ONLY",
+    "valve_number": "4300",
+    "from": "butterfly",
+    "to": "ball",
+    "source_sha256": "d3fd81063fec627b5790ea79e552a00063e7429e2d33ec39cdf50f67468eef41",
+    "spec_sha256": "444e68a2200fc168f6c83a29b244ca485c4ede3a9b309a1f9abfd3c9ed928f2f",
+    "output_sha256": "c085b1a0988b9776de96cc3dc7e4090ea3f6e86478b00d870842289f18fda436",
+    "changed_pixels_before_stamp_2x": 278,
+    "approved_region": [
+      331.0799865722656,
+      526.47998046875,
+      354.1199951171875,
+      543.8800048828125
+    ],
+    "stamp_region": [
+      1600.0,
+      1050.0,
+      1820.0,
+      1100.0
+    ],
+    "limitations": "Underlying vectors remain; valve identification code unchanged; association human-confirmed; no engineering release"
+  }
+}

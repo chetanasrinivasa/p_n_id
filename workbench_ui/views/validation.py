@@ -1,11 +1,15 @@
-"""5. Engineering Validation: component-specification findings and piping-class (PSM) line checks."""
+"""5. Engineering Validation: component-specification findings and piping-class (PSM) line checks.
+
+Refreshed layout: the drawing with an overview and a resizable, collapsible findings panel; the engineering list for
+findings and lines; the common status bar. Display only: the findings come from the existing analysis.
+"""
 from __future__ import annotations
 
 import streamlit as st
 
-from workbench_ui import adapter as A, state, theme as T
+from workbench_ui import adapter as A, design as D, state, theme as T
+from workbench_ui.listview import listview
 from workbench_ui.viewer import viewer
-from workbench_ui.views.common_table import selectable_table
 from workbench_ui.views.pipelines import line_groups
 from workbench_ui.views import workspace as W
 
@@ -20,7 +24,8 @@ def _legend():
 
 
 def render():
-    W.header('Engineering Validation', 'Drawing checked against the specification and the piping material specification')
+    W.header('Engineering Validation', 'Drawing checked against the specification and the piping material specification',
+             refreshed=True)
     state.require_documents()
     d = state.drawing()
     a = state.analysis()
@@ -29,12 +34,18 @@ def render():
     psm = a.get('psm_lines') or {}
     psm_bad = sum(1 for v in psm.values() if v['status'] == 'MISMATCH')
     rs = a['ruleset']
-    left, right = W.frame()
+    D.body_height('calc(100dvh - 168px)')
+    left, right = D.docked('validation', (2.0, 1), ('canvas', 'right'), dock_px={'right': 560})
+    with st.container(key='tn_bottom'):
+        D.status_bar(f"<b>Validation</b> · {len(findings)} valves checked against {T.esc(rs['document'])} rev "
+                     f"{T.esc(rs['revision'])}" + (' · SYNTHETIC specification' if rs.get('synthetic') else '')
+                     + f' · {psm_bad} of {len(psm)} lines with a PSM mismatch',
+                     D.AMBER if summ.get('MISMATCH') or psm_bad else D.GREEN, 'alert' if summ.get('MISMATCH') else 'check')
     shapes = []
     action = {}
     with right:
-        W.panel_heading('Findings', 'Select a finding or a component on the drawing to see its rule source.')
-        scroller = W.scroll()
+        D.dock_title('Findings', 'check', 'select one to see its rule source')
+        scroller = st.container(key='tn_rscroll')
     with scroller:
         W.tiles([(len(findings), 'Valves checked', T.NAVY_2),
                  (summ.get('MISMATCH', 0), 'Mismatch', T.RED),
@@ -63,7 +74,14 @@ def render():
             view_rows = [{'Valve': r['Valve'], 'Current': r['Current'].replace(' valve', ''),
                           'Required': r['Required'].replace(' valve', ''), 'Status': T.STATUS[r['Status']][0],
                           'Rule': r['Rule']} for r in rows]
-            picked = selectable_table('val_tbl', view_rows, ids, sel_f, height=min(38 + 35 * len(rows), 300))
+            colour = {s: T.STATUS[s][1] for s in FILTERS}
+            picked = listview('val_list', [{'key': 'Valve', 'label': 'Valve', 'width': 76, 'mono': True},
+                                           {'key': 'Current', 'label': 'Current'},
+                                           {'key': 'Required', 'label': 'Required'},
+                                           {'key': 'Status', 'label': 'Status', 'width': 142},
+                                           {'key': 'Rule', 'label': 'Rule', 'width': 86, 'mono': True}],
+                              [{'id': i, 'cells': v, 'color': colour[r['Status']]} for i, v, r in zip(ids, view_rows, rows)],
+                              sel_f, max_height='300px', empty='No finding with this status.')
             if picked:
                 S['val_finding'] = sel_f = picked
                 state.select_instance(findings[picked]['candidate_id'], 'validation')
@@ -87,8 +105,12 @@ def render():
             prow.sort(key=lambda r: (order.get(r['Status'], 9), r['Line']))
             ids = [r['Line'] for r in prow]
             sel_l = S.get('val_line')
-            picked = selectable_table('val_psm_tbl', [{'Line': r['Line'], 'Status': T.STATUS.get(r['Status'], (r['Status'],))[0]}
-                                                      for r in prow], ids, sel_l, height=min(38 + 35 * len(prow), 300))
+            picked = listview('val_psm_list', [{'key': 'Line', 'label': 'Line', 'mono': True},
+                                               {'key': 'Status', 'label': 'Status', 'width': 140}],
+                              [{'id': r['Line'], 'cells': {'Line': r['Line'],
+                                                           'Status': T.STATUS.get(r['Status'], (r['Status'],))[0]},
+                                'color': T.STATUS.get(r['Status'], (None, T.GREY))[1]} for r in prow],
+                              sel_l, max_height='300px')
             if picked:
                 S['val_line'] = sel_l = picked
             groups = line_groups(d)
@@ -114,7 +136,7 @@ def render():
                     S['_val_focus_line'] = sel_l
                     state.focus([min(p[0] for p in pts), min(p[1] for p in pts), max(p[0] for p in pts),
                                  max(p[1] for p in pts)], 'validation')
-    with right, W.footer():
+    with right, st.container(key='tn_rfoot'):
         if mode == 'Component specification':
             f = action.get('finding')
             actionable = bool(f and f['status'] in ACTIONABLE and f['valve_number'])
@@ -133,9 +155,8 @@ def render():
         W.canvas_heading('Drawing', 'Findings marked on the original drawing' if mode == 'Component specification'
                          else 'Selected line marked on the original drawing')
         clicked = viewer('validation', d.render((), 3.0), shapes, focus=state.focus_for('validation'),
-                         legend=_legend() if mode == 'Component specification' else [], height=W.CANVAS_HEIGHT,
-                         min_height=330, studio=True)
-        W.canvas_foot()
+                         legend=_legend() if mode == 'Component specification' else [],
+                         height='calc(var(--tn-body-h) - 50px)', min_height=300, cad=True, minimap=True)
         if clicked and clicked.get('id'):
             fid = next((f['finding_id'] for f in a['findings'] if f['candidate_id'] == clicked['id']), None)
             if fid and fid != S.get('val_finding'):

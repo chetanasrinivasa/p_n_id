@@ -1,0 +1,56 @@
+{
+  "drawing": "inputs/214THP1-DOINA-PSO-3005-001-02.pdf",
+  "drawing_sha256_prefix": "d3fd81063fec627b",
+  "annotator": "Claude (manual visual annotation of rendered regions at 2-6x, P2A); pending SME review",
+  "method": "Every valve-like symbol inside each region was identified visually on rendered crops and its centre measured from the vector geometry. Valve type follows the PSO-0100 legend; the valve-code letter (AF butterfly, AB ball, AR check, AG gate, AY strainer) was used only to double-check the visual label, never by the recognizer. Non-valve graphics (reducers, pumps, instrument bubbles) are not listed: any valve-class detection at an unlisted location counts as a false positive.",
+  "limitations": [
+    "Two regions of one drawing; this is not whole-drawing ground truth.",
+    "Only one representative P&ID is available; results do not demonstrate generalisation to other drawings.",
+    "Annotated by the developer of the recognizer; independent SME review pending.",
+    "The compact block variants seen here informed the candidate ratio range (1.3-2.2); the evaluation is therefore not held-out for that parameter."
+  ],
+  "match_tolerance_pt": 4.0,
+  "regions": [
+    {
+      "name": "A: upper process line (QCW-24\" around 4300)",
+      "box": [280, 440, 880, 700],
+      "objects": [
+        {"class": "butterfly", "center": [342.6, 535.2], "tag": "4300"},
+        {"class": "butterfly", "center": [549.4, 535.2], "tag": "4302"},
+        {"class": "butterfly", "center": [772.8, 535.2], "tag": "4305"},
+        {"class": "butterfly", "center": [715.3, 613.8], "tag": "4307", "note": "compact block variant"},
+        {"class": "ball", "center": [375.1, 562.7], "tag": "4301", "note": "vertical, compact variant"},
+        {"class": "ball", "center": [581.5, 562.6], "tag": "4303", "note": "vertical"},
+        {"class": "ball", "center": [724.1, 563.2], "tag": "4304", "note": "vertical"},
+        {"class": "ball", "center": [838.9, 556.7], "tag": "4306", "note": "vertical, compact variant"},
+        {"class": "negative:actuated", "center": [411.5, 535.2], "tag": null, "note": "control valve F.C."},
+        {"class": "negative:actuated", "center": [653.5, 535.2], "tag": null, "note": "control valve F.O."},
+        {"class": "negative:actuated", "center": [411.5, 492.6], "tag": null, "note": "solenoid valve YZV 130501"}
+      ]
+    },
+    {
+      "name": "B: lower pump suction/discharge lines (QCR)",
+      "box": [820, 1150, 1260, 1520],
+      "objects": [
+        {"class": "butterfly", "center": [1037.0, 1183.0], "tag": "4077", "note": "baseline raw OCR '407]'"},
+        {"class": "butterfly", "center": [871.4, 1289.0], "tag": "4088", "note": "compact variant"},
+        {"class": "butterfly", "center": [1227.7, 1300.2], "tag": "4083", "note": "compact variant; neighbouring tag text"},
+        {"class": "butterfly", "center": [871.4, 1444.5], "tag": "4094", "note": "compact variant"},
+        {"class": "butterfly", "center": [1224.7, 1455.7], "tag": "4089", "note": "compact variant"},
+        {"class": "ball", "center": [953.6, 1271.9], "tag": null, "note": "vertical root valve under PG 325121, untagged"},
+        {"class": "ball", "center": [969.5, 1320.2], "tag": "4086", "note": "vertical"},
+        {"class": "ball", "center": [1202.7, 1283.1], "tag": null, "note": "vertical root valve under PG 325122, untagged"},
+        {"class": "ball", "center": [1193.8, 1327.1], "tag": "4084", "note": "vertical"},
+        {"class": "ball", "center": [953.6, 1427.4], "tag": null, "note": "vertical root valve under PG 325111, untagged"},
+        {"class": "ball", "center": [974.5, 1472.4], "tag": "4092", "note": "vertical"},
+        {"class": "ball", "center": [1202.7, 1438.7], "tag": null, "note": "vertical root valve under PG 325112, untagged"},
+        {"class": "ball", "center": [1193.8, 1479.9], "tag": "4090", "note": "vertical"},
+        {"class": "negative:check", "center": [915.5, 1289.0], "tag": "4087", "note": "compact check valve"},
+        {"class": "negative:check", "center": [915.5, 1444.5], "tag": "4093", "note": "compact check valve"},
+        {"class": "negative:actuated", "center": [931.9, 1183.1], "tag": null, "note": "control valve F.C."},
+        {"class": "negative:strainer", "center": [1154.4, 1300.2], "tag": "4085", "note": "AY strainer symbol, not in library"},
+        {"class": "negative:strainer", "center": [1154.4, 1455.8], "tag": "4091", "note": "AY strainer symbol, not in library"}
+      ]
+    }
+  ]
+}

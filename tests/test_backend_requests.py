@@ -89,8 +89,9 @@ class ManualRequestsTest(unittest.TestCase):
             for step in result['steps']:
                 self.assertEqual(step['approval_mode'],'SIMULATED')
                 self.assertTrue(all(c['passed'] for c in step['change']['verification']['checks'] if c['mandatory']))
-                self.assertEqual(len(step['checks']),24)
-                self.assertEqual(sum(c['mandatory'] for c in step['checks']),23)
+                # Phase 3: the 24 existing checks (23 mandatory) plus 11 mandatory uniform-scale checks
+                self.assertEqual(len(step['checks']),24+11)
+                self.assertEqual(sum(c['mandatory'] for c in step['checks']),23+11)
                 self.assertTrue(all(c['name'] and c['passed'] for c in step['checks']))
             self.assertTrue(s.revalidate()['passed'])
             self.assertEqual(s.legend_inventory()['components'][2]['type_id'],'globe')

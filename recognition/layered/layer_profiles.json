@@ -1,0 +1,31 @@
+{
+  "version": "layers-1",
+  "note": "RECOGNITION ONLY. Independent of symbol_library.json 'exclude_layers', which ownership and replacement also read: do not merge the two. A role is what a layer is used for, not a promise about its content; mixed layers are listed in 'known_mixed'.",
+  "roles": {
+    "fittings": ["I15P FITTINGS"],
+    "instruments": ["I01INSTRUMENTOS"],
+    "equipment": ["I05EQUIPOS"],
+    "process": ["I09PRIMARY LINE", "I10SECONDARY LINE"],
+    "tables": ["I17TABLAS"],
+    "impulse": ["I19LINEA INSTRUMENTOS", "I12CAPILLARY TUBE", "ICAPILLARY TUBE"],
+    "signals": ["I11CONNSOFTWARE", "I13PNEUMATIC SIGNAL", "I16ELETTRICA"],
+    "connectors": ["I14CONNECTOR"],
+    "annotation": ["IDDIM", "Annotation", "I18SEGMENTS"],
+    "text": ["ITTEXT", "Text"],
+    "frame": ["99FORMATO"],
+    "hatch": ["IHHATCH"]
+  },
+  "known_mixed": {
+    "I15P FITTINGS": "also holds the letters inside interlock and solenoid symbols",
+    "I17TABLAS": "tables and also short drain pipes: used only as connection evidence, never searched for symbols",
+    "I01INSTRUMENTOS": "also holds relief valves, actuators and pump motors' instrument links"
+  },
+  "passes": {
+    "valve_body": {"search": ["fittings"], "connect": ["process", "tables", "impulse", "equipment", "signals", "annotation"]},
+    "multiport": {"search": ["fittings", "instruments"], "connect": ["process", "tables", "impulse", "equipment", "signals", "annotation", "instruments"]},
+    "actuator": {"search": ["instruments", "fittings"], "connect": []},
+    "piping": {"search": ["fittings"], "connect": ["process", "tables", "impulse", "equipment", "annotation"]},
+    "instrument": {"search": ["instruments", "fittings"], "connect": []},
+    "equipment": {"search": ["equipment", "fittings"], "connect": ["process"]}
+  }
+}

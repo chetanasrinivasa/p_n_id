@@ -1,21 +1,28 @@
-# Internal handover: adding a remote requires a separate publication review.
 .venv/
 __pycache__/
-*.py[cod]
-.env
-.env.*
-!.env.example
-.streamlit/secrets.toml
-inputs/
+*.pending.pdf
+
+# generated from customer drawings: keep local, do not commit
+evaluation/results/p2d/
+evaluation/results/replacement_results.json
+recognition_report.json
 outputs/
+evaluation/results/association_results.json
+evaluation/results/p2b/
+evaluation/results/validation_results.json
+evaluation/results/p2e/
+evaluation/results/p2f/*.pdf
+evaluation/results/p2f/benchmark_manifest.json
+evaluation/results/p2f/predictions_*.json
+evaluation/results/p2f/pages/
 local_evidence/
 local_ownership/
+
+# P4-S1 repository confidentiality (REPOSITORY_CONFIDENTIALITY.md). Ignore rules never untrack files that are already
+# tracked: the historical customer inputs stay tracked and unchanged; NEW files placed here are never added.
+inputs/
+.~lock.*#
+# screenshots, renders and browser evidence from customer drawings
 screenshots/
 shots/
-specs/synthetic/*.pdf
-specs/synthetic/REGISTRY.json
-evaluation/results/
-evaluation/ground_truth*.json
-*.pending.pdf
-*.log
-recognition_report.json
+*.screenshot.png

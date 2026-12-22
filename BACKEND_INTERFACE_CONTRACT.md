@@ -67,8 +67,19 @@ not native pipe strokes, and are not painted as pipeline vectors by `render()`.
 A source must be a classified, uniquely identified valve on a supported one-page drawing. A target must have a
 supported compatible insertion template; it need not occur in the drawing. `preview()` returns `eligible`,
 `reason`, `source_ownership` (decision, reference, owned spans, continuous/raster gate), `target_insertion`
-(source, mapped vector paths, ports, path count), `removal_png`, `replacement_png` and source hash.
+(source, mapped vector paths, ports, path count, `uniform_plan`), `removal_png`, `replacement_png` and source hash.
 Read-only sessions can report disabled simulation without creating approvals or accessing a production store.
+
+Phase 3 (generalized replacement): preview and apply use the same planner, `vector_replace.plan_uniform`. The target
+template (the qualified legend symbol, or a qualified block of the target type in the drawing) is placed by
+translation, rotation and one uniform scale on the source's measured end-stroke ports; width and height are never
+fitted separately. `target_insertion.uniform_plan` reports the scale, rotation, size class, port-spacing difference,
+port and pipe-end alignment, collision contacts and clearance, every template considered with its decision, and the
+policy id. The policy (`replacement/scale_policy.json`, provisional) refuses other size classes (compact valves are
+never enlarged), port-spacing differences beyond the class tolerance (none approved for compact valves), sources
+without exactly one pipeline segment ending on each end stroke, and any new contact. A refusal names the condition
+in `reason`. No valve-specific logic: the same rules apply to every source and target type. `apply_vector` adds
+eleven saved-file checks (replacement/uniform_verify.py) to the existing ones; none is removed or relaxed.
 
 Mutating requests require `simulated=True`, `TENOVA_SIMULATED_DEMO=enabled`, explicit confirmation and a named
 operator; all approvals are labelled SIMULATED and held in memory. `TENOVA_LIVE_CORRECTION` must be unset.

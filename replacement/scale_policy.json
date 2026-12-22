@@ -1,0 +1,49 @@
+{
+  "policy_id": "P3-uniform-scale-provisional-1",
+  "status": "PROVISIONAL engineering assumption (Phase 2 decisions D2/D3, 2026-12-22). Not a Tenova or customer standard; to be confirmed by Tenova or by the DWG/export settings.",
+  "basis": "Phase 2 native measurements: 36 classified valve instances on PSO-3005 and 4 legend symbols on PSO-0100 (GENERALIZED_REPLACEMENT_PHASE2.md, sections 5A and 9A).",
+  "mapping": "translation + rotation + one uniform scale taken from the two connection ports; no reflection; width and height are never fitted independently",
+  "handedness": "the template's own handedness is kept; geometry is rotated into the source axis, never mirrored",
+  "size_classes": {
+    "standard": {
+      "end_length_over_port_spacing": [
+        0.655,
+        0.681
+      ],
+      "max_port_spacing_delta_pt": 0.12,
+      "note": "Observed 94-95 / 141-142 grid units (0.662-0.674), widened by one grid step of end length (1/141). The 0.12 pt (one grid unit) port-spacing difference is accepted provisionally for standard-size valves only (D2)."
+    },
+    "compact": {
+      "end_length_over_port_spacing": [
+        0.486,
+        0.511
+      ],
+      "max_port_spacing_delta_pt": null,
+      "note": "Observed 70-71 / 141-142 grid units (0.493-0.504), widened by one grid step. No scale tolerance is approved for compact valves (D2 covers standard only), and no qualified compact template exists; compact replacements are refused until both are approved (D3)."
+    }
+  },
+  "require_same_size_class": true,
+  "end_stroke_equal_length_tol_pt": 0.06,
+  "source_frame_consistency_tol_pt": 0.05,
+  "require_pipe_at_both_ports": true,
+  "pipe_search_radius_pt": 0.25,
+  "pipe_endpoint_axial_tol_pt": 0.01,
+  "port_alignment_tol_pt": 0.005,
+  "collision": {
+    "min_half_width_pt": 0.06,
+    "preexisting_contact_allowance_pt": 0.25,
+    "new_contact_area_eps_pt2": 1e-06,
+    "check_text_words": true,
+    "check_annotation_boxes": true,
+    "search_margin_pt": 3.0,
+    "report_only_box_kinds": [
+      "annotation_without_appearance"
+    ],
+    "note": "Vector paths (including the ITTEXT glyph strokes of SHX text) and real page words are collisions. Annotations with an appearance are collisions by their rectangle. Annotations without an appearance stream (the AutoCAD \"SHX Text\" search comments: Square, /F 64, no /AP, integer-rounded boxes) draw nothing; their overlaps are reported as proximity only, because the text they describe is checked as ink."
+  },
+  "verification": {
+    "max_anisotropy": 0.0001,
+    "max_similarity_residual_pt": 0.002,
+    "max_proportion_deviation": 0.0001
+  }
+}

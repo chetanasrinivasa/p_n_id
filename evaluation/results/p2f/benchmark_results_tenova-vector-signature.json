@@ -1,0 +1,2156 @@
+{
+ "note": "SYNTHETIC benchmark generated from the legend reference symbols. It measures invariance of a recognizer to controlled factors; it is not an accuracy estimate for real drawings.",
+ "recognizer": {
+  "name": "tenova-vector-signature",
+  "version": "P2A-1",
+  "kind": "vector"
+ },
+ "objects": 784,
+ "positives": {
+  "n": 704,
+  "correct": 652,
+  "wrong": 0,
+  "ambiguous": 14,
+  "rejected": 0,
+  "unknown": 6,
+  "missed": 32,
+  "detection_recall": 0.9545,
+  "recall": 0.9261,
+  "accuracy_of_detected": 0.9702,
+  "accuracy_of_committed": 1.0,
+  "ambiguity_rate": 0.0199,
+  "rejection_rate": 0.0085,
+  "miss_rate": 0.0455
+ },
+ "precision": 1.0,
+ "precision_definition": "correct classifications / all classified predictions (positives, lookalikes, unknown and actuated symbols, and detections with no ground truth)",
+ "false_positives": {
+  "lookalike_or_unknown_classified": 0,
+  "actuated_classified_as_manual": 0,
+  "classified_or_ambiguous_without_ground_truth": 0,
+  "examples": []
+ },
+ "negatives": {
+  "actuated:ball": {
+   "n": 6,
+   "classified_as_valve": 0,
+   "ambiguous": 0,
+   "not_accepted": 6,
+   "outcomes": [
+    "rejected:actuated_valve_body"
+   ]
+  },
+  "actuated:butterfly": {
+   "n": 6,
+   "classified_as_valve": 0,
+   "ambiguous": 0,
+   "not_accepted": 6,
+   "outcomes": [
+    "unknown:None"
+   ]
+  },
+  "actuated:gate": {
+   "n": 6,
+   "classified_as_valve": 0,
+   "ambiguous": 0,
+   "not_accepted": 6,
+   "outcomes": [
+    "rejected:actuated_valve_body"
+   ]
+  },
+  "actuated:globe": {
+   "n": 6,
+   "classified_as_valve": 0,
+   "ambiguous": 0,
+   "not_accepted": 6,
+   "outcomes": [
+    "rejected:actuated_valve_body"
+   ]
+  },
+  "negative:box_with_x": {
+   "n": 3,
+   "classified_as_valve": 0,
+   "ambiguous": 0,
+   "not_accepted": 3,
+   "outcomes": [
+    "unknown:None"
+   ]
+  },
+  "negative:bubble_on_line": {
+   "n": 3,
+   "classified_as_valve": 0,
+   "ambiguous": 0,
+   "not_accepted": 3,
+   "outcomes": [
+    "missed:None"
+   ]
+  },
+  "negative:check": {
+   "n": 3,
+   "classified_as_valve": 0,
+   "ambiguous": 0,
+   "not_accepted": 3,
+   "outcomes": [
+    "rejected:check"
+   ]
+  },
+  "negative:diamond": {
+   "n": 3,
+   "classified_as_valve": 0,
+   "ambiguous": 0,
+   "not_accepted": 3,
+   "outcomes": [
+    "missed:None"
+   ]
+  },
+  "negative:flange_pair": {
+   "n": 3,
+   "classified_as_valve": 0,
+   "ambiguous": 0,
+   "not_accepted": 3,
+   "outcomes": [
+    "unknown:None"
+   ]
+  },
+  "negative:flow_arrow": {
+   "n": 3,
+   "classified_as_valve": 0,
+   "ambiguous": 0,
+   "not_accepted": 3,
+   "outcomes": [
+    "missed:None"
+   ]
+  },
+  "negative:inline_box": {
+   "n": 3,
+   "classified_as_valve": 0,
+   "ambiguous": 0,
+   "not_accepted": 3,
+   "outcomes": [
+    "unknown:None"
+   ]
+  },
+  "negative:orifice": {
+   "n": 3,
+   "classified_as_valve": 0,
+   "ambiguous": 0,
+   "not_accepted": 3,
+   "outcomes": [
+    "missed:None"
+   ]
+  },
+  "negative:plug": {
+   "n": 3,
+   "classified_as_valve": 0,
+   "ambiguous": 0,
+   "not_accepted": 3,
+   "outcomes": [
+    "unknown:None"
+   ]
+  },
+  "negative:reducer": {
+   "n": 3,
+   "classified_as_valve": 0,
+   "ambiguous": 0,
+   "not_accepted": 3,
+   "outcomes": [
+    "missed:None"
+   ]
+  },
+  "negative:spectacle": {
+   "n": 3,
+   "classified_as_valve": 0,
+   "ambiguous": 0,
+   "not_accepted": 3,
+   "outcomes": [
+    "missed:None"
+   ]
+  },
+  "negative:unconnected_ball": {
+   "n": 2,
+   "classified_as_valve": 0,
+   "ambiguous": 0,
+   "not_accepted": 2,
+   "outcomes": [
+    "unknown:None"
+   ]
+  },
+  "negative:unconnected_butterfly": {
+   "n": 2,
+   "classified_as_valve": 0,
+   "ambiguous": 0,
+   "not_accepted": 2,
+   "outcomes": [
+    "unknown:None"
+   ]
+  },
+  "negative:unconnected_gate": {
+   "n": 2,
+   "classified_as_valve": 0,
+   "ambiguous": 0,
+   "not_accepted": 2,
+   "outcomes": [
+    "unknown:None"
+   ]
+  },
+  "negative:unconnected_globe": {
+   "n": 2,
+   "classified_as_valve": 0,
+   "ambiguous": 0,
+   "not_accepted": 2,
+   "outcomes": [
+    "unknown:None"
+   ]
+  },
+  "unknown:hexagon": {
+   "n": 3,
+   "classified_as_valve": 0,
+   "ambiguous": 0,
+   "not_accepted": 3,
+   "outcomes": [
+    "missed:None"
+   ]
+  },
+  "unknown:pentagon_open": {
+   "n": 3,
+   "classified_as_valve": 0,
+   "ambiguous": 0,
+   "not_accepted": 3,
+   "outcomes": [
+    "missed:None"
+   ]
+  },
+  "unknown:star": {
+   "n": 3,
+   "classified_as_valve": 0,
+   "ambiguous": 0,
+   "not_accepted": 3,
+   "outcomes": [
+    "missed:None"
+   ]
+  },
+  "unknown:trapezoid": {
+   "n": 3,
+   "classified_as_valve": 0,
+   "ambiguous": 0,
+   "not_accepted": 3,
+   "outcomes": [
+    "missed:None"
+   ]
+  },
+  "unknown:zigzag": {
+   "n": 3,
+   "classified_as_valve": 0,
+   "ambiguous": 0,
+   "not_accepted": 3,
+   "outcomes": [
+    "missed:None"
+   ]
+  }
+ },
+ "by_suite": {
+  "annotations": {
+   "n": 24,
+   "correct": 24,
+   "wrong": 0,
+   "ambiguous": 0,
+   "rejected": 0,
+   "unknown": 0,
+   "missed": 0,
+   "detection_recall": 1.0,
+   "recall": 1.0,
+   "accuracy_of_detected": 1.0,
+   "accuracy_of_committed": 1.0,
+   "ambiguity_rate": 0.0,
+   "rejection_rate": 0.0,
+   "miss_rate": 0.0
+  },
+  "density": {
+   "n": 36,
+   "correct": 36,
+   "wrong": 0,
+   "ambiguous": 0,
+   "rejected": 0,
+   "unknown": 0,
+   "missed": 0,
+   "detection_recall": 1.0,
+   "recall": 1.0,
+   "accuracy_of_detected": 1.0,
+   "accuracy_of_committed": 1.0,
+   "ambiguity_rate": 0.0,
+   "rejection_rate": 0.0,
+   "miss_rate": 0.0
+  },
+  "fills": {
+   "n": 12,
+   "correct": 4,
+   "wrong": 0,
+   "ambiguous": 8,
+   "rejected": 0,
+   "unknown": 0,
+   "missed": 0,
+   "detection_recall": 1.0,
+   "recall": 0.3333,
+   "accuracy_of_detected": 0.3333,
+   "accuracy_of_committed": 1.0,
+   "ambiguity_rate": 0.6667,
+   "rejection_rate": 0.0,
+   "miss_rate": 0.0
+  },
+  "layer_names": {
+   "n": 20,
+   "correct": 20,
+   "wrong": 0,
+   "ambiguous": 0,
+   "rejected": 0,
+   "unknown": 0,
+   "missed": 0,
+   "detection_recall": 1.0,
+   "recall": 1.0,
+   "accuracy_of_detected": 1.0,
+   "accuracy_of_committed": 1.0,
+   "ambiguity_rate": 0.0,
+   "rejection_rate": 0.0,
+   "miss_rate": 0.0
+  },
+  "mirror": {
+   "n": 36,
+   "correct": 36,
+   "wrong": 0,
+   "ambiguous": 0,
+   "rejected": 0,
+   "unknown": 0,
+   "missed": 0,
+   "detection_recall": 1.0,
+   "recall": 1.0,
+   "accuracy_of_detected": 1.0,
+   "accuracy_of_committed": 1.0,
+   "ambiguity_rate": 0.0,
+   "rejection_rate": 0.0,
+   "miss_rate": 0.0
+  },
+  "non_uniform_scale": {
+   "n": 48,
+   "correct": 24,
+   "wrong": 0,
+   "ambiguous": 0,
+   "rejected": 0,
+   "unknown": 0,
+   "missed": 24,
+   "detection_recall": 0.5,
+   "recall": 0.5,
+   "accuracy_of_detected": 1.0,
+   "accuracy_of_committed": 1.0,
+   "ambiguity_rate": 0.0,
+   "rejection_rate": 0.0,
+   "miss_rate": 0.5
+  },
+  "overlap": {
+   "n": 24,
+   "correct": 12,
+   "wrong": 0,
+   "ambiguous": 6,
+   "rejected": 0,
+   "unknown": 6,
+   "missed": 0,
+   "detection_recall": 1.0,
+   "recall": 0.5,
+   "accuracy_of_detected": 0.5,
+   "accuracy_of_committed": 1.0,
+   "ambiguity_rate": 0.25,
+   "rejection_rate": 0.25,
+   "miss_rate": 0.0
+  },
+  "primitives": {
+   "n": 32,
+   "correct": 32,
+   "wrong": 0,
+   "ambiguous": 0,
+   "rejected": 0,
+   "unknown": 0,
+   "missed": 0,
+   "detection_recall": 1.0,
+   "recall": 1.0,
+   "accuracy_of_detected": 1.0,
+   "accuracy_of_committed": 1.0,
+   "ambiguity_rate": 0.0,
+   "rejection_rate": 0.0,
+   "miss_rate": 0.0
+  },
+  "random_angle": {
+   "n": 80,
+   "correct": 80,
+   "wrong": 0,
+   "ambiguous": 0,
+   "rejected": 0,
+   "unknown": 0,
+   "missed": 0,
+   "detection_recall": 1.0,
+   "recall": 1.0,
+   "accuracy_of_detected": 1.0,
+   "accuracy_of_committed": 1.0,
+   "ambiguity_rate": 0.0,
+   "rejection_rate": 0.0,
+   "miss_rate": 0.0
+  },
+  "rotation_5deg": {
+   "n": 288,
+   "correct": 288,
+   "wrong": 0,
+   "ambiguous": 0,
+   "rejected": 0,
+   "unknown": 0,
+   "missed": 0,
+   "detection_recall": 1.0,
+   "recall": 1.0,
+   "accuracy_of_detected": 1.0,
+   "accuracy_of_committed": 1.0,
+   "ambiguity_rate": 0.0,
+   "rejection_rate": 0.0,
+   "miss_rate": 0.0
+  },
+  "scale": {
+   "n": 64,
+   "correct": 56,
+   "wrong": 0,
+   "ambiguous": 0,
+   "rejected": 0,
+   "unknown": 0,
+   "missed": 8,
+   "detection_recall": 0.875,
+   "recall": 0.875,
+   "accuracy_of_detected": 1.0,
+   "accuracy_of_committed": 1.0,
+   "ambiguity_rate": 0.0,
+   "rejection_rate": 0.0,
+   "miss_rate": 0.125
+  },
+  "stroke_width": {
+   "n": 40,
+   "correct": 40,
+   "wrong": 0,
+   "ambiguous": 0,
+   "rejected": 0,
+   "unknown": 0,
+   "missed": 0,
+   "detection_recall": 1.0,
+   "recall": 1.0,
+   "accuracy_of_detected": 1.0,
+   "accuracy_of_committed": 1.0,
+   "ambiguity_rate": 0.0,
+   "rejection_rate": 0.0,
+   "miss_rate": 0.0
+  }
+ },
+ "by_class": {
+  "ball": {
+   "n": 177,
+   "correct": 163,
+   "wrong": 0,
+   "ambiguous": 6,
+   "rejected": 0,
+   "unknown": 0,
+   "missed": 8,
+   "detection_recall": 0.9548,
+   "recall": 0.9209,
+   "accuracy_of_detected": 0.9645,
+   "accuracy_of_committed": 1.0,
+   "ambiguity_rate": 0.0339,
+   "rejection_rate": 0.0,
+   "miss_rate": 0.0452
+  },
+  "butterfly": {
+   "n": 173,
+   "correct": 161,
+   "wrong": 0,
+   "ambiguous": 2,
+   "rejected": 0,
+   "unknown": 2,
+   "missed": 8,
+   "detection_recall": 0.9538,
+   "recall": 0.9306,
+   "accuracy_of_detected": 0.9758,
+   "accuracy_of_committed": 1.0,
+   "ambiguity_rate": 0.0116,
+   "rejection_rate": 0.0116,
+   "miss_rate": 0.0462
+  },
+  "gate": {
+   "n": 177,
+   "correct": 161,
+   "wrong": 0,
+   "ambiguous": 6,
+   "rejected": 0,
+   "unknown": 2,
+   "missed": 8,
+   "detection_recall": 0.9548,
+   "recall": 0.9096,
+   "accuracy_of_detected": 0.9527,
+   "accuracy_of_committed": 1.0,
+   "ambiguity_rate": 0.0339,
+   "rejection_rate": 0.0113,
+   "miss_rate": 0.0452
+  },
+  "globe": {
+   "n": 177,
+   "correct": 167,
+   "wrong": 0,
+   "ambiguous": 0,
+   "rejected": 0,
+   "unknown": 2,
+   "missed": 8,
+   "detection_recall": 0.9548,
+   "recall": 0.9435,
+   "accuracy_of_detected": 0.9882,
+   "accuracy_of_committed": 1.0,
+   "ambiguity_rate": 0.0,
+   "rejection_rate": 0.0113,
+   "miss_rate": 0.0452
+  }
+ },
+ "by_factor": {
+  "scale": {
+   "0.4": {
+    "n": 8,
+    "correct": 8,
+    "wrong": 0,
+    "ambiguous": 0,
+    "rejected": 0,
+    "unknown": 0,
+    "missed": 0,
+    "detection_recall": 1.0,
+    "recall": 1.0,
+    "accuracy_of_detected": 1.0,
+    "accuracy_of_committed": 1.0,
+    "ambiguity_rate": 0.0,
+    "rejection_rate": 0.0,
+    "miss_rate": 0.0
+   },
+   "0.6": {
+    "n": 8,
+    "correct": 8,
+    "wrong": 0,
+    "ambiguous": 0,
+    "rejected": 0,
+    "unknown": 0,
+    "missed": 0,
+    "detection_recall": 1.0,
+    "recall": 1.0,
+    "accuracy_of_detected": 1.0,
+    "accuracy_of_committed": 1.0,
+    "ambiguity_rate": 0.0,
+    "rejection_rate": 0.0,
+    "miss_rate": 0.0
+   },
+   "0.8": {
+    "n": 8,
+    "correct": 8,
+    "wrong": 0,
+    "ambiguous": 0,
+    "rejected": 0,
+    "unknown": 0,
+    "missed": 0,
+    "detection_recall": 1.0,
+    "recall": 1.0,
+    "accuracy_of_detected": 1.0,
+    "accuracy_of_committed": 1.0,
+    "ambiguity_rate": 0.0,
+    "rejection_rate": 0.0,
+    "miss_rate": 0.0
+   },
+   "1.0": {
+    "n": 8,
+    "correct": 8,
+    "wrong": 0,
+    "ambiguous": 0,
+    "rejected": 0,
+    "unknown": 0,
+    "missed": 0,
+    "detection_recall": 1.0,
+    "recall": 1.0,
+    "accuracy_of_detected": 1.0,
+    "accuracy_of_committed": 1.0,
+    "ambiguity_rate": 0.0,
+    "rejection_rate": 0.0,
+    "miss_rate": 0.0
+   },
+   "1.5": {
+    "n": 8,
+    "correct": 8,
+    "wrong": 0,
+    "ambiguous": 0,
+    "rejected": 0,
+    "unknown": 0,
+    "missed": 0,
+    "detection_recall": 1.0,
+    "recall": 1.0,
+    "accuracy_of_detected": 1.0,
+    "accuracy_of_committed": 1.0,
+    "ambiguity_rate": 0.0,
+    "rejection_rate": 0.0,
+    "miss_rate": 0.0
+   },
+   "2.0": {
+    "n": 8,
+    "correct": 8,
+    "wrong": 0,
+    "ambiguous": 0,
+    "rejected": 0,
+    "unknown": 0,
+    "missed": 0,
+    "detection_recall": 1.0,
+    "recall": 1.0,
+    "accuracy_of_detected": 1.0,
+    "accuracy_of_committed": 1.0,
+    "ambiguity_rate": 0.0,
+    "rejection_rate": 0.0,
+    "miss_rate": 0.0
+   },
+   "3.0": {
+    "n": 8,
+    "correct": 8,
+    "wrong": 0,
+    "ambiguous": 0,
+    "rejected": 0,
+    "unknown": 0,
+    "missed": 0,
+    "detection_recall": 1.0,
+    "recall": 1.0,
+    "accuracy_of_detected": 1.0,
+    "accuracy_of_committed": 1.0,
+    "ambiguity_rate": 0.0,
+    "rejection_rate": 0.0,
+    "miss_rate": 0.0
+   },
+   "4.0": {
+    "n": 8,
+    "correct": 0,
+    "wrong": 0,
+    "ambiguous": 0,
+    "rejected": 0,
+    "unknown": 0,
+    "missed": 8,
+    "detection_recall": 0.0,
+    "recall": 0.0,
+    "accuracy_of_detected": null,
+    "accuracy_of_committed": null,
+    "ambiguity_rate": 0.0,
+    "rejection_rate": 0.0,
+    "miss_rate": 1.0
+   }
+  },
+  "mirror": {
+   "None": {
+    "n": 12,
+    "correct": 12,
+    "wrong": 0,
+    "ambiguous": 0,
+    "rejected": 0,
+    "unknown": 0,
+    "missed": 0,
+    "detection_recall": 1.0,
+    "recall": 1.0,
+    "accuracy_of_detected": 1.0,
+    "accuracy_of_committed": 1.0,
+    "ambiguity_rate": 0.0,
+    "rejection_rate": 0.0,
+    "miss_rate": 0.0
+   },
+   "across": {
+    "n": 12,
+    "correct": 12,
+    "wrong": 0,
+    "ambiguous": 0,
+    "rejected": 0,
+    "unknown": 0,
+    "missed": 0,
+    "detection_recall": 1.0,
+    "recall": 1.0,
+    "accuracy_of_detected": 1.0,
+    "accuracy_of_committed": 1.0,
+    "ambiguity_rate": 0.0,
+    "rejection_rate": 0.0,
+    "miss_rate": 0.0
+   },
+   "along": {
+    "n": 12,
+    "correct": 12,
+    "wrong": 0,
+    "ambiguous": 0,
+    "rejected": 0,
+    "unknown": 0,
+    "missed": 0,
+    "detection_recall": 1.0,
+    "recall": 1.0,
+    "accuracy_of_detected": 1.0,
+    "accuracy_of_committed": 1.0,
+    "ambiguity_rate": 0.0,
+    "rejection_rate": 0.0,
+    "miss_rate": 0.0
+   }
+  },
+  "non_uniform_scale": {
+   "(0.6, 1)": {
+    "n": 8,
+    "correct": 0,
+    "wrong": 0,
+    "ambiguous": 0,
+    "rejected": 0,
+    "unknown": 0,
+    "missed": 8,
+    "detection_recall": 0.0,
+    "recall": 0.0,
+    "accuracy_of_detected": null,
+    "accuracy_of_committed": null,
+    "ambiguity_rate": 0.0,
+    "rejection_rate": 0.0,
+    "miss_rate": 1.0
+   },
+   "(0.75, 0.75)": {
+    "n": 8,
+    "correct": 8,
+    "wrong": 0,
+    "ambiguous": 0,
+    "rejected": 0,
+    "unknown": 0,
+    "missed": 0,
+    "detection_recall": 1.0,
+    "recall": 1.0,
+    "accuracy_of_detected": 1.0,
+    "accuracy_of_committed": 1.0,
+    "ambiguity_rate": 0.0,
+    "rejection_rate": 0.0,
+    "miss_rate": 0.0
+   },
+   "(0.75, 1)": {
+    "n": 8,
+    "correct": 8,
+    "wrong": 0,
+    "ambiguous": 0,
+    "rejected": 0,
+    "unknown": 0,
+    "missed": 0,
+    "detection_recall": 1.0,
+    "recall": 1.0,
+    "accuracy_of_detected": 1.0,
+    "accuracy_of_committed": 1.0,
+    "ambiguity_rate": 0.0,
+    "rejection_rate": 0.0,
+    "miss_rate": 0.0
+   },
+   "(1, 0.8)": {
+    "n": 8,
+    "correct": 0,
+    "wrong": 0,
+    "ambiguous": 0,
+    "rejected": 0,
+    "unknown": 0,
+    "missed": 8,
+    "detection_recall": 0.0,
+    "recall": 0.0,
+    "accuracy_of_detected": null,
+    "accuracy_of_committed": null,
+    "ambiguity_rate": 0.0,
+    "rejection_rate": 0.0,
+    "miss_rate": 1.0
+   },
+   "(1, 1.25)": {
+    "n": 8,
+    "correct": 8,
+    "wrong": 0,
+    "ambiguous": 0,
+    "rejected": 0,
+    "unknown": 0,
+    "missed": 0,
+    "detection_recall": 1.0,
+    "recall": 1.0,
+    "accuracy_of_detected": 1.0,
+    "accuracy_of_committed": 1.0,
+    "ambiguity_rate": 0.0,
+    "rejection_rate": 0.0,
+    "miss_rate": 0.0
+   },
+   "(1.25, 1)": {
+    "n": 8,
+    "correct": 0,
+    "wrong": 0,
+    "ambiguous": 0,
+    "rejected": 0,
+    "unknown": 0,
+    "missed": 8,
+    "detection_recall": 0.0,
+    "recall": 0.0,
+    "accuracy_of_detected": null,
+    "accuracy_of_committed": null,
+    "ambiguity_rate": 0.0,
+    "rejection_rate": 0.0,
+    "miss_rate": 1.0
+   }
+  },
+  "stroke_width": {
+   "0.1": {
+    "n": 8,
+    "correct": 8,
+    "wrong": 0,
+    "ambiguous": 0,
+    "rejected": 0,
+    "unknown": 0,
+    "missed": 0,
+    "detection_recall": 1.0,
+    "recall": 1.0,
+    "accuracy_of_detected": 1.0,
+    "accuracy_of_committed": 1.0,
+    "ambiguity_rate": 0.0,
+    "rejection_rate": 0.0,
+    "miss_rate": 0.0
+   },
+   "0.25": {
+    "n": 8,
+    "correct": 8,
+    "wrong": 0,
+    "ambiguous": 0,
+    "rejected": 0,
+    "unknown": 0,
+    "missed": 0,
+    "detection_recall": 1.0,
+    "recall": 1.0,
+    "accuracy_of_detected": 1.0,
+    "accuracy_of_committed": 1.0,
+    "ambiguity_rate": 0.0,
+    "rejection_rate": 0.0,
+    "miss_rate": 0.0
+   },
+   "0.5": {
+    "n": 8,
+    "correct": 8,
+    "wrong": 0,
+    "ambiguous": 0,
+    "rejected": 0,
+    "unknown": 0,
+    "missed": 0,
+    "detection_recall": 1.0,
+    "recall": 1.0,
+    "accuracy_of_detected": 1.0,
+    "accuracy_of_committed": 1.0,
+    "ambiguity_rate": 0.0,
+    "rejection_rate": 0.0,
+    "miss_rate": 0.0
+   },
+   "1.0": {
+    "n": 8,
+    "correct": 8,
+    "wrong": 0,
+    "ambiguous": 0,
+    "rejected": 0,
+    "unknown": 0,
+    "missed": 0,
+    "detection_recall": 1.0,
+    "recall": 1.0,
+    "accuracy_of_detected": 1.0,
+    "accuracy_of_committed": 1.0,
+    "ambiguity_rate": 0.0,
+    "rejection_rate": 0.0,
+    "miss_rate": 0.0
+   },
+   "2.0": {
+    "n": 8,
+    "correct": 8,
+    "wrong": 0,
+    "ambiguous": 0,
+    "rejected": 0,
+    "unknown": 0,
+    "missed": 0,
+    "detection_recall": 1.0,
+    "recall": 1.0,
+    "accuracy_of_detected": 1.0,
+    "accuracy_of_committed": 1.0,
+    "ambiguity_rate": 0.0,
+    "rejection_rate": 0.0,
+    "miss_rate": 0.0
+   }
+  },
+  "primitives": {
+   "compound": {
+    "n": 8,
+    "correct": 8,
+    "wrong": 0,
+    "ambiguous": 0,
+    "rejected": 0,
+    "unknown": 0,
+    "missed": 0,
+    "detection_recall": 1.0,
+    "recall": 1.0,
+    "accuracy_of_detected": 1.0,
+    "accuracy_of_committed": 1.0,
+    "ambiguity_rate": 0.0,
+    "rejection_rate": 0.0,
+    "miss_rate": 0.0
+   },
+   "duplicated": {
+    "n": 8,
+    "correct": 8,
+    "wrong": 0,
+    "ambiguous": 0,
+    "rejected": 0,
+    "unknown": 0,
+    "missed": 0,
+    "detection_recall": 1.0,
+    "recall": 1.0,
+    "accuracy_of_detected": 1.0,
+    "accuracy_of_committed": 1.0,
+    "ambiguity_rate": 0.0,
+    "rejection_rate": 0.0,
+    "miss_rate": 0.0
+   },
+   "reversed": {
+    "n": 8,
+    "correct": 8,
+    "wrong": 0,
+    "ambiguous": 0,
+    "rejected": 0,
+    "unknown": 0,
+    "missed": 0,
+    "detection_recall": 1.0,
+    "recall": 1.0,
+    "accuracy_of_detected": 1.0,
+    "accuracy_of_committed": 1.0,
+    "ambiguity_rate": 0.0,
+    "rejection_rate": 0.0,
+    "miss_rate": 0.0
+   },
+   "split": {
+    "n": 8,
+    "correct": 8,
+    "wrong": 0,
+    "ambiguous": 0,
+    "rejected": 0,
+    "unknown": 0,
+    "missed": 0,
+    "detection_recall": 1.0,
+    "recall": 1.0,
+    "accuracy_of_detected": 1.0,
+    "accuracy_of_committed": 1.0,
+    "ambiguity_rate": 0.0,
+    "rejection_rate": 0.0,
+    "miss_rate": 0.0
+   }
+  },
+  "annotations": {
+   "leader_arrow": {
+    "n": 8,
+    "correct": 8,
+    "wrong": 0,
+    "ambiguous": 0,
+    "rejected": 0,
+    "unknown": 0,
+    "missed": 0,
+    "detection_recall": 1.0,
+    "recall": 1.0,
+    "accuracy_of_detected": 1.0,
+    "accuracy_of_committed": 1.0,
+    "ambiguity_rate": 0.0,
+    "rejection_rate": 0.0,
+    "miss_rate": 0.0
+   },
+   "pdf_annotation": {
+    "n": 8,
+    "correct": 8,
+    "wrong": 0,
+    "ambiguous": 0,
+    "rejected": 0,
+    "unknown": 0,
+    "missed": 0,
+    "detection_recall": 1.0,
+    "recall": 1.0,
+    "accuracy_of_detected": 1.0,
+    "accuracy_of_committed": 1.0,
+    "ambiguity_rate": 0.0,
+    "rejection_rate": 0.0,
+    "miss_rate": 0.0
+   },
+   "tag_text": {
+    "n": 8,
+    "correct": 8,
+    "wrong": 0,
+    "ambiguous": 0,
+    "rejected": 0,
+    "unknown": 0,
+    "missed": 0,
+    "detection_recall": 1.0,
+    "recall": 1.0,
+    "accuracy_of_detected": 1.0,
+    "accuracy_of_committed": 1.0,
+    "ambiguity_rate": 0.0,
+    "rejection_rate": 0.0,
+    "miss_rate": 0.0
+   }
+  },
+  "overlap": {
+   "hatch": {
+    "n": 8,
+    "correct": 4,
+    "wrong": 0,
+    "ambiguous": 4,
+    "rejected": 0,
+    "unknown": 0,
+    "missed": 0,
+    "detection_recall": 1.0,
+    "recall": 0.5,
+    "accuracy_of_detected": 0.5,
+    "accuracy_of_committed": 1.0,
+    "ambiguity_rate": 0.5,
+    "rejection_rate": 0.0,
+    "miss_rate": 0.0
+   },
+   "pipe_through_body": {
+    "n": 8,
+    "correct": 8,
+    "wrong": 0,
+    "ambiguous": 0,
+    "rejected": 0,
+    "unknown": 0,
+    "missed": 0,
+    "detection_recall": 1.0,
+    "recall": 1.0,
+    "accuracy_of_detected": 1.0,
+    "accuracy_of_committed": 1.0,
+    "ambiguity_rate": 0.0,
+    "rejection_rate": 0.0,
+    "miss_rate": 0.0
+   },
+   "text_over_body": {
+    "n": 8,
+    "correct": 0,
+    "wrong": 0,
+    "ambiguous": 2,
+    "rejected": 0,
+    "unknown": 6,
+    "missed": 0,
+    "detection_recall": 1.0,
+    "recall": 0.0,
+    "accuracy_of_detected": 0.0,
+    "accuracy_of_committed": null,
+    "ambiguity_rate": 0.25,
+    "rejection_rate": 0.75,
+    "miss_rate": 0.0
+   }
+  },
+  "layer_names": {
+   "0": {
+    "n": 4,
+    "correct": 4,
+    "wrong": 0,
+    "ambiguous": 0,
+    "rejected": 0,
+    "unknown": 0,
+    "missed": 0,
+    "detection_recall": 1.0,
+    "recall": 1.0,
+    "accuracy_of_detected": 1.0,
+    "accuracy_of_committed": 1.0,
+    "ambiguity_rate": 0.0,
+    "rejection_rate": 0.0,
+    "miss_rate": 0.0
+   },
+   "I15P FITTINGS": {
+    "n": 4,
+    "correct": 4,
+    "wrong": 0,
+    "ambiguous": 0,
+    "rejected": 0,
+    "unknown": 0,
+    "missed": 0,
+    "detection_recall": 1.0,
+    "recall": 1.0,
+    "accuracy_of_detected": 1.0,
+    "accuracy_of_committed": 1.0,
+    "ambiguity_rate": 0.0,
+    "rejection_rate": 0.0,
+    "miss_rate": 0.0
+   },
+   "Layer 7": {
+    "n": 4,
+    "correct": 4,
+    "wrong": 0,
+    "ambiguous": 0,
+    "rejected": 0,
+    "unknown": 0,
+    "missed": 0,
+    "detection_recall": 1.0,
+    "recall": 1.0,
+    "accuracy_of_detected": 1.0,
+    "accuracy_of_committed": 1.0,
+    "ambiguity_rate": 0.0,
+    "rejection_rate": 0.0,
+    "miss_rate": 0.0
+   },
+   "P-VALV-MANUAL": {
+    "n": 4,
+    "correct": 4,
+    "wrong": 0,
+    "ambiguous": 0,
+    "rejected": 0,
+    "unknown": 0,
+    "missed": 0,
+    "detection_recall": 1.0,
+    "recall": 1.0,
+    "accuracy_of_detected": 1.0,
+    "accuracy_of_committed": 1.0,
+    "ambiguity_rate": 0.0,
+    "rejection_rate": 0.0,
+    "miss_rate": 0.0
+   },
+   "VALVES": {
+    "n": 4,
+    "correct": 4,
+    "wrong": 0,
+    "ambiguous": 0,
+    "rejected": 0,
+    "unknown": 0,
+    "missed": 0,
+    "detection_recall": 1.0,
+    "recall": 1.0,
+    "accuracy_of_detected": 1.0,
+    "accuracy_of_committed": 1.0,
+    "ambiguity_rate": 0.0,
+    "rejection_rate": 0.0,
+    "miss_rate": 0.0
+   }
+  },
+  "density": {
+   "1.25": {
+    "n": 12,
+    "correct": 12,
+    "wrong": 0,
+    "ambiguous": 0,
+    "rejected": 0,
+    "unknown": 0,
+    "missed": 0,
+    "detection_recall": 1.0,
+    "recall": 1.0,
+    "accuracy_of_detected": 1.0,
+    "accuracy_of_committed": 1.0,
+    "ambiguity_rate": 0.0,
+    "rejection_rate": 0.0,
+    "miss_rate": 0.0
+   },
+   "1.6": {
+    "n": 12,
+    "correct": 12,
+    "wrong": 0,
+    "ambiguous": 0,
+    "rejected": 0,
+    "unknown": 0,
+    "missed": 0,
+    "detection_recall": 1.0,
+    "recall": 1.0,
+    "accuracy_of_detected": 1.0,
+    "accuracy_of_committed": 1.0,
+    "ambiguity_rate": 0.0,
+    "rejection_rate": 0.0,
+    "miss_rate": 0.0
+   },
+   "2.2": {
+    "n": 12,
+    "correct": 12,
+    "wrong": 0,
+    "ambiguous": 0,
+    "rejected": 0,
+    "unknown": 0,
+    "missed": 0,
+    "detection_recall": 1.0,
+    "recall": 1.0,
+    "accuracy_of_detected": 1.0,
+    "accuracy_of_committed": 1.0,
+    "ambiguity_rate": 0.0,
+    "rejection_rate": 0.0,
+    "miss_rate": 0.0
+   }
+  }
+ },
+ "by_orientation_5deg": {
+  "butterfly": {
+   "335": "correct",
+   "30": "correct",
+   "165": "correct",
+   "75": "correct",
+   "125": "correct",
+   "260": "correct",
+   "350": "correct",
+   "290": "correct",
+   "5": "correct",
+   "235": "correct",
+   "285": "correct",
+   "265": "correct",
+   "160": "correct",
+   "120": "correct",
+   "185": "correct",
+   "115": "correct",
+   "330": "correct",
+   "240": "correct",
+   "310": "correct",
+   "95": "correct",
+   "275": "correct",
+   "345": "correct",
+   "280": "correct",
+   "135": "correct",
+   "15": "correct",
+   "80": "correct",
+   "220": "correct",
+   "100": "correct",
+   "145": "correct",
+   "140": "correct",
+   "340": "correct",
+   "25": "correct",
+   "215": "correct",
+   "300": "correct",
+   "295": "correct",
+   "210": "correct",
+   "150": "correct",
+   "320": "correct",
+   "155": "correct",
+   "205": "correct",
+   "55": "correct",
+   "35": "correct",
+   "60": "correct",
+   "45": "correct",
+   "105": "correct",
+   "50": "correct",
+   "175": "correct",
+   "230": "correct",
+   "0": "correct",
+   "110": "correct",
+   "250": "correct",
+   "305": "correct",
+   "85": "correct",
+   "180": "correct",
+   "170": "correct",
+   "195": "correct",
+   "270": "correct",
+   "190": "correct",
+   "245": "correct",
+   "10": "correct",
+   "255": "correct",
+   "90": "correct",
+   "65": "correct",
+   "70": "correct",
+   "325": "correct",
+   "200": "correct",
+   "40": "correct",
+   "20": "correct",
+   "315": "correct",
+   "355": "correct",
+   "225": "correct",
+   "130": "correct"
+  },
+  "ball": {
+   "155": "correct",
+   "215": "correct",
+   "190": "correct",
+   "175": "correct",
+   "210": "correct",
+   "185": "correct",
+   "290": "correct",
+   "335": "correct",
+   "300": "correct",
+   "140": "correct",
+   "30": "correct",
+   "80": "correct",
+   "120": "correct",
+   "275": "correct",
+   "165": "correct",
+   "200": "correct",
+   "75": "correct",
+   "150": "correct",
+   "65": "correct",
+   "320": "correct",
+   "130": "correct",
+   "95": "correct",
+   "270": "correct",
+   "220": "correct",
+   "105": "correct",
+   "20": "correct",
+   "330": "correct",
+   "280": "correct",
+   "225": "correct",
+   "60": "correct",
+   "35": "correct",
+   "325": "correct",
+   "205": "correct",
+   "195": "correct",
+   "255": "correct",
+   "295": "correct",
+   "110": "correct",
+   "50": "correct",
+   "355": "correct",
+   "125": "correct",
+   "350": "correct",
+   "315": "correct",
+   "15": "correct",
+   "285": "correct",
+   "40": "correct",
+   "55": "correct",
+   "240": "correct",
+   "170": "correct",
+   "70": "correct",
+   "90": "correct",
+   "100": "correct",
+   "245": "correct",
+   "10": "correct",
+   "0": "correct",
+   "260": "correct",
+   "345": "correct",
+   "85": "correct",
+   "250": "correct",
+   "235": "correct",
+   "305": "correct",
+   "180": "correct",
+   "115": "correct",
+   "340": "correct",
+   "160": "correct",
+   "135": "correct",
+   "145": "correct",
+   "265": "correct",
+   "45": "correct",
+   "310": "correct",
+   "230": "correct",
+   "25": "correct",
+   "5": "correct"
+  },
+  "globe": {
+   "160": "correct",
+   "130": "correct",
+   "170": "correct",
+   "285": "correct",
+   "70": "correct",
+   "280": "correct",
+   "45": "correct",
+   "10": "correct",
+   "215": "correct",
+   "75": "correct",
+   "210": "correct",
+   "195": "correct",
+   "220": "correct",
+   "245": "correct",
+   "155": "correct",
+   "345": "correct",
+   "270": "correct",
+   "205": "correct",
+   "15": "correct",
+   "110": "correct",
+   "350": "correct",
+   "315": "correct",
+   "40": "correct",
+   "335": "correct",
+   "125": "correct",
+   "300": "correct",
+   "175": "correct",
+   "265": "correct",
+   "55": "correct",
+   "140": "correct",
+   "275": "correct",
+   "240": "correct",
+   "230": "correct",
+   "330": "correct",
+   "295": "correct",
+   "325": "correct",
+   "225": "correct",
+   "185": "correct",
+   "5": "correct",
+   "60": "correct",
+   "25": "correct",
+   "100": "correct",
+   "65": "correct",
+   "145": "correct",
+   "135": "correct",
+   "310": "correct",
+   "0": "correct",
+   "85": "correct",
+   "305": "correct",
+   "90": "correct",
+   "250": "correct",
+   "260": "correct",
+   "30": "correct",
+   "20": "correct",
+   "95": "correct",
+   "50": "correct",
+   "165": "correct",
+   "150": "correct",
+   "180": "correct",
+   "115": "correct",
+   "320": "correct",
+   "235": "correct",
+   "120": "correct",
+   "355": "correct",
+   "190": "correct",
+   "105": "correct",
+   "290": "correct",
+   "80": "correct",
+   "255": "correct",
+   "200": "correct",
+   "35": "correct",
+   "340": "correct"
+  },
+  "gate": {
+   "90": "correct",
+   "290": "correct",
+   "125": "correct",
+   "250": "correct",
+   "40": "correct",
+   "315": "correct",
+   "5": "correct",
+   "180": "correct",
+   "150": "correct",
+   "355": "correct",
+   "35": "correct",
+   "285": "correct",
+   "115": "correct",
+   "25": "correct",
+   "185": "correct",
+   "215": "correct",
+   "160": "correct",
+   "190": "correct",
+   "30": "correct",
+   "85": "correct",
+   "245": "correct",
+   "100": "correct",
+   "345": "correct",
+   "135": "correct",
+   "230": "correct",
+   "0": "correct",
+   "310": "correct",
+   "330": "correct",
+   "210": "correct",
+   "130": "correct",
+   "195": "correct",
+   "280": "correct",
+   "350": "correct",
+   "255": "correct",
+   "55": "correct",
+   "15": "correct",
+   "270": "correct",
+   "105": "correct",
+   "325": "correct",
+   "170": "correct",
+   "10": "correct",
+   "260": "correct",
+   "175": "correct",
+   "20": "correct",
+   "335": "correct",
+   "95": "correct",
+   "240": "correct",
+   "275": "correct",
+   "225": "correct",
+   "155": "correct",
+   "60": "correct",
+   "120": "correct",
+   "220": "correct",
+   "300": "correct",
+   "200": "correct",
+   "165": "correct",
+   "145": "correct",
+   "50": "correct",
+   "305": "correct",
+   "320": "correct",
+   "65": "correct",
+   "75": "correct",
+   "205": "correct",
+   "265": "correct",
+   "140": "correct",
+   "235": "correct",
+   "295": "correct",
+   "340": "correct",
+   "70": "correct",
+   "45": "correct",
+   "110": "correct",
+   "80": "correct"
+  }
+ },
+ "rotation_summary": {
+  "axis-aligned (0/90)": {
+   "n": 16,
+   "correct": 16,
+   "wrong": 0,
+   "ambiguous": 0,
+   "rejected": 0,
+   "unknown": 0,
+   "missed": 0,
+   "detection_recall": 1.0,
+   "recall": 1.0,
+   "accuracy_of_detected": 1.0,
+   "accuracy_of_committed": 1.0,
+   "ambiguity_rate": 0.0,
+   "rejection_rate": 0.0,
+   "miss_rate": 0.0
+  },
+  "diagonal (45/135)": {
+   "n": 16,
+   "correct": 16,
+   "wrong": 0,
+   "ambiguous": 0,
+   "rejected": 0,
+   "unknown": 0,
+   "missed": 0,
+   "detection_recall": 1.0,
+   "recall": 1.0,
+   "accuracy_of_detected": 1.0,
+   "accuracy_of_committed": 1.0,
+   "ambiguity_rate": 0.0,
+   "rejection_rate": 0.0,
+   "miss_rate": 0.0
+  },
+  "other angles": {
+   "n": 256,
+   "correct": 256,
+   "wrong": 0,
+   "ambiguous": 0,
+   "rejected": 0,
+   "unknown": 0,
+   "missed": 0,
+   "detection_recall": 1.0,
+   "recall": 1.0,
+   "accuracy_of_detected": 1.0,
+   "accuracy_of_committed": 1.0,
+   "ambiguity_rate": 0.0,
+   "rejection_rate": 0.0,
+   "miss_rate": 0.0
+  }
+ },
+ "time": {
+  "recognize_s": 4.13,
+  "ms_per_object": 5.27
+ },
+ "positive_failures": [
+  {
+   "id": "o0025",
+   "suite": "overlap",
+   "class": "butterfly",
+   "outcome": "ambiguous",
+   "predicted": "butterfly",
+   "factors": {
+    "rotation": 45,
+    "stroke": 0.5,
+    "clutter": "hatch"
+   }
+  },
+  {
+   "id": "o0037",
+   "suite": "non_uniform_scale",
+   "class": "butterfly",
+   "outcome": "missed",
+   "predicted": null,
+   "factors": {
+    "rotation": 60,
+    "aspect_w": 0.8,
+    "stroke": 0.5
+   }
+  },
+  {
+   "id": "o0044",
+   "suite": "non_uniform_scale",
+   "class": "ball",
+   "outcome": "missed",
+   "predicted": null,
+   "factors": {
+    "rotation": 0,
+    "aspect_h": 1.25,
+    "stroke": 0.5
+   }
+  },
+  {
+   "id": "o0057",
+   "suite": "non_uniform_scale",
+   "class": "gate",
+   "outcome": "missed",
+   "predicted": null,
+   "factors": {
+    "rotation": 60,
+    "aspect_h": 0.6,
+    "stroke": 0.5
+   }
+  },
+  {
+   "id": "o0061",
+   "suite": "non_uniform_scale",
+   "class": "gate",
+   "outcome": "missed",
+   "predicted": null,
+   "factors": {
+    "rotation": 0,
+    "aspect_h": 0.6,
+    "stroke": 0.5
+   }
+  },
+  {
+   "id": "o0063",
+   "suite": "overlap",
+   "class": "butterfly",
+   "outcome": "ambiguous",
+   "predicted": "butterfly",
+   "factors": {
+    "rotation": 0,
+    "stroke": 0.5,
+    "clutter": "hatch"
+   }
+  },
+  {
+   "id": "o0086",
+   "suite": "fills",
+   "class": "gate",
+   "outcome": "ambiguous",
+   "predicted": "gate",
+   "factors": {
+    "rotation": 150,
+    "stroke": 0.5,
+    "fill": "solid_body"
+   }
+  },
+  {
+   "id": "o0089",
+   "suite": "scale",
+   "class": "gate",
+   "outcome": "missed",
+   "predicted": null,
+   "factors": {
+    "rotation": 37,
+    "scale": 4.0,
+    "stroke": 0.5
+   }
+  },
+  {
+   "id": "o0108",
+   "suite": "non_uniform_scale",
+   "class": "globe",
+   "outcome": "missed",
+   "predicted": null,
+   "factors": {
+    "rotation": 60,
+    "aspect_h": 0.6,
+    "stroke": 0.5
+   }
+  },
+  {
+   "id": "o0110",
+   "suite": "scale",
+   "class": "gate",
+   "outcome": "missed",
+   "predicted": null,
+   "factors": {
+    "rotation": 0,
+    "scale": 4.0,
+    "stroke": 0.5
+   }
+  },
+  {
+   "id": "o0144",
+   "suite": "overlap",
+   "class": "ball",
+   "outcome": "ambiguous",
+   "predicted": "ball",
+   "factors": {
+    "rotation": 0,
+    "stroke": 0.5,
+    "clutter": "text_over_body"
+   }
+  },
+  {
+   "id": "o0145",
+   "suite": "non_uniform_scale",
+   "class": "ball",
+   "outcome": "missed",
+   "predicted": null,
+   "factors": {
+    "rotation": 0,
+    "aspect_w": 0.8,
+    "stroke": 0.5
+   }
+  },
+  {
+   "id": "o0201",
+   "suite": "non_uniform_scale",
+   "class": "gate",
+   "outcome": "missed",
+   "predicted": null,
+   "factors": {
+    "rotation": 0,
+    "aspect_w": 0.8,
+    "stroke": 0.5
+   }
+  },
+  {
+   "id": "o0217",
+   "suite": "non_uniform_scale",
+   "class": "butterfly",
+   "outcome": "missed",
+   "predicted": null,
+   "factors": {
+    "rotation": 0,
+    "aspect_h": 1.25,
+    "stroke": 0.5
+   }
+  },
+  {
+   "id": "o0227",
+   "suite": "overlap",
+   "class": "globe",
+   "outcome": "unknown",
+   "predicted": null,
+   "factors": {
+    "rotation": 45,
+    "stroke": 0.5,
+    "clutter": "text_over_body"
+   }
+  },
+  {
+   "id": "o0240",
+   "suite": "non_uniform_scale",
+   "class": "ball",
+   "outcome": "missed",
+   "predicted": null,
+   "factors": {
+    "rotation": 60,
+    "aspect_w": 0.8,
+    "stroke": 0.5
+   }
+  },
+  {
+   "id": "o0246",
+   "suite": "scale",
+   "class": "globe",
+   "outcome": "missed",
+   "predicted": null,
+   "factors": {
+    "rotation": 37,
+    "scale": 4.0,
+    "stroke": 0.5
+   }
+  },
+  {
+   "id": "o0298",
+   "suite": "overlap",
+   "class": "butterfly",
+   "outcome": "unknown",
+   "predicted": null,
+   "factors": {
+    "rotation": 45,
+    "stroke": 0.5,
+    "clutter": "text_over_body"
+   }
+  },
+  {
+   "id": "o0303",
+   "suite": "overlap",
+   "class": "gate",
+   "outcome": "unknown",
+   "predicted": null,
+   "factors": {
+    "rotation": 0,
+    "stroke": 0.5,
+    "clutter": "text_over_body"
+   }
+  },
+  {
+   "id": "o0333",
+   "suite": "non_uniform_scale",
+   "class": "globe",
+   "outcome": "missed",
+   "predicted": null,
+   "factors": {
+    "rotation": 60,
+    "aspect_h": 1.25,
+    "stroke": 0.5
+   }
+  },
+  {
+   "id": "o0334",
+   "suite": "fills",
+   "class": "gate",
+   "outcome": "ambiguous",
+   "predicted": "gate",
+   "factors": {
+    "rotation": 0,
+    "stroke": 0.5,
+    "fill": "solid_body"
+   }
+  },
+  {
+   "id": "o0338",
+   "suite": "non_uniform_scale",
+   "class": "butterfly",
+   "outcome": "missed",
+   "predicted": null,
+   "factors": {
+    "rotation": 60,
+    "aspect_h": 1.25,
+    "stroke": 0.5
+   }
+  },
+  {
+   "id": "o0344",
+   "suite": "non_uniform_scale",
+   "class": "gate",
+   "outcome": "missed",
+   "predicted": null,
+   "factors": {
+    "rotation": 0,
+    "aspect_h": 1.25,
+    "stroke": 0.5
+   }
+  },
+  {
+   "id": "o0377",
+   "suite": "non_uniform_scale",
+   "class": "ball",
+   "outcome": "missed",
+   "predicted": null,
+   "factors": {
+    "rotation": 60,
+    "aspect_h": 0.6,
+    "stroke": 0.5
+   }
+  },
+  {
+   "id": "o0413",
+   "suite": "scale",
+   "class": "ball",
+   "outcome": "missed",
+   "predicted": null,
+   "factors": {
+    "rotation": 0,
+    "scale": 4.0,
+    "stroke": 0.5
+   }
+  },
+  {
+   "id": "o0428",
+   "suite": "overlap",
+   "class": "ball",
+   "outcome": "ambiguous",
+   "predicted": "ball",
+   "factors": {
+    "rotation": 45,
+    "stroke": 0.5,
+    "clutter": "text_over_body"
+   }
+  },
+  {
+   "id": "o0442",
+   "suite": "overlap",
+   "class": "globe",
+   "outcome": "unknown",
+   "predicted": null,
+   "factors": {
+    "rotation": 0,
+    "stroke": 0.5,
+    "clutter": "text_over_body"
+   }
+  },
+  {
+   "id": "o0452",
+   "suite": "scale",
+   "class": "globe",
+   "outcome": "missed",
+   "predicted": null,
+   "factors": {
+    "rotation": 0,
+    "scale": 4.0,
+    "stroke": 0.5
+   }
+  },
+  {
+   "id": "o0458",
+   "suite": "non_uniform_scale",
+   "class": "globe",
+   "outcome": "missed",
+   "predicted": null,
+   "factors": {
+    "rotation": 0,
+    "aspect_h": 1.25,
+    "stroke": 0.5
+   }
+  },
+  {
+   "id": "o0485",
+   "suite": "non_uniform_scale",
+   "class": "gate",
+   "outcome": "missed",
+   "predicted": null,
+   "factors": {
+    "rotation": 60,
+    "aspect_h": 1.25,
+    "stroke": 0.5
+   }
+  },
+  {
+   "id": "o0504",
+   "suite": "non_uniform_scale",
+   "class": "butterfly",
+   "outcome": "missed",
+   "predicted": null,
+   "factors": {
+    "rotation": 60,
+    "aspect_h": 0.6,
+    "stroke": 0.5
+   }
+  },
+  {
+   "id": "o0514",
+   "suite": "non_uniform_scale",
+   "class": "globe",
+   "outcome": "missed",
+   "predicted": null,
+   "factors": {
+    "rotation": 0,
+    "aspect_h": 0.6,
+    "stroke": 0.5
+   }
+  },
+  {
+   "id": "o0521",
+   "suite": "non_uniform_scale",
+   "class": "gate",
+   "outcome": "missed",
+   "predicted": null,
+   "factors": {
+    "rotation": 60,
+    "aspect_w": 0.8,
+    "stroke": 0.5
+   }
+  },
+  {
+   "id": "o0538",
+   "suite": "fills",
+   "class": "gate",
+   "outcome": "ambiguous",
+   "predicted": "gate",
+   "factors": {
+    "rotation": 300,
+    "stroke": 0.5,
+    "fill": "solid_body"
+   }
+  },
+  {
+   "id": "o0541",
+   "suite": "overlap",
+   "class": "gate",
+   "outcome": "ambiguous",
+   "predicted": "gate",
+   "factors": {
+    "rotation": 45,
+    "stroke": 0.5,
+    "clutter": "hatch"
+   }
+  },
+  {
+   "id": "o0553",
+   "suite": "overlap",
+   "class": "gate",
+   "outcome": "ambiguous",
+   "predicted": "gate",
+   "factors": {
+    "rotation": 0,
+    "stroke": 0.5,
+    "clutter": "hatch"
+   }
+  },
+  {
+   "id": "o0555",
+   "suite": "non_uniform_scale",
+   "class": "globe",
+   "outcome": "missed",
+   "predicted": null,
+   "factors": {
+    "rotation": 60,
+    "aspect_w": 0.8,
+    "stroke": 0.5
+   }
+  },
+  {
+   "id": "o0557",
+   "suite": "fills",
+   "class": "gate",
+   "outcome": "ambiguous",
+   "predicted": "gate",
+   "factors": {
+    "rotation": 90,
+    "stroke": 0.5,
+    "fill": "solid_body"
+   }
+  },
+  {
+   "id": "o0569",
+   "suite": "fills",
+   "class": "ball",
+   "outcome": "ambiguous",
+   "predicted": "ball",
+   "factors": {
+    "rotation": 90,
+    "stroke": 0.5,
+    "fill": "solid_body"
+   }
+  },
+  {
+   "id": "o0573",
+   "suite": "fills",
+   "class": "ball",
+   "outcome": "ambiguous",
+   "predicted": "ball",
+   "factors": {
+    "rotation": 0,
+    "stroke": 0.5,
+    "fill": "solid_body"
+   }
+  },
+  {
+   "id": "o0596",
+   "suite": "scale",
+   "class": "butterfly",
+   "outcome": "missed",
+   "predicted": null,
+   "factors": {
+    "rotation": 37,
+    "scale": 4.0,
+    "stroke": 0.5
+   }
+  },
+  {
+   "id": "o0626",
+   "suite": "non_uniform_scale",
+   "class": "globe",
+   "outcome": "missed",
+   "predicted": null,
+   "factors": {
+    "rotation": 0,
+    "aspect_w": 0.8,
+    "stroke": 0.5
+   }
+  },
+  {
+   "id": "o0628",
+   "suite": "overlap",
+   "class": "gate",
+   "outcome": "unknown",
+   "predicted": null,
+   "factors": {
+    "rotation": 45,
+    "stroke": 0.5,
+    "clutter": "text_over_body"
+   }
+  },
+  {
+   "id": "o0647",
+   "suite": "non_uniform_scale",
+   "class": "butterfly",
+   "outcome": "missed",
+   "predicted": null,
+   "factors": {
+    "rotation": 0,
+    "aspect_h": 0.6,
+    "stroke": 0.5
+   }
+  },
+  {
+   "id": "o0660",
+   "suite": "fills",
+   "class": "ball",
+   "outcome": "ambiguous",
+   "predicted": "ball",
+   "factors": {
+    "rotation": 150,
+    "stroke": 0.5,
+    "fill": "solid_body"
+   }
+  },
+  {
+   "id": "o0664",
+   "suite": "fills",
+   "class": "ball",
+   "outcome": "ambiguous",
+   "predicted": "ball",
+   "factors": {
+    "rotation": 300,
+    "stroke": 0.5,
+    "fill": "solid_body"
+   }
+  },
+  {
+   "id": "o0677",
+   "suite": "non_uniform_scale",
+   "class": "ball",
+   "outcome": "missed",
+   "predicted": null,
+   "factors": {
+    "rotation": 60,
+    "aspect_h": 1.25,
+    "stroke": 0.5
+   }
+  },
+  {
+   "id": "o0716",
+   "suite": "non_uniform_scale",
+   "class": "butterfly",
+   "outcome": "missed",
+   "predicted": null,
+   "factors": {
+    "rotation": 0,
+    "aspect_w": 0.8,
+    "stroke": 0.5
+   }
+  },
+  {
+   "id": "o0756",
+   "suite": "overlap",
+   "class": "butterfly",
+   "outcome": "unknown",
+   "predicted": null,
+   "factors": {
+    "rotation": 0,
+    "stroke": 0.5,
+    "clutter": "text_over_body"
+   }
+  },
+  {
+   "id": "o0767",
+   "suite": "non_uniform_scale",
+   "class": "ball",
+   "outcome": "missed",
+   "predicted": null,
+   "factors": {
+    "rotation": 0,
+    "aspect_h": 0.6,
+    "stroke": 0.5
+   }
+  },
+  {
+   "id": "o0777",
+   "suite": "scale",
+   "class": "ball",
+   "outcome": "missed",
+   "predicted": null,
+   "factors": {
+    "rotation": 37,
+    "scale": 4.0,
+    "stroke": 0.5
+   }
+  },
+  {
+   "id": "o0781",
+   "suite": "scale",
+   "class": "butterfly",
+   "outcome": "missed",
+   "predicted": null,
+   "factors": {
+    "rotation": 0,
+    "scale": 4.0,
+    "stroke": 0.5
+   }
+  }
+ ],
+ "dataset": {
+  "format": "tenova-valve-benchmark/1",
+  "seed": 11,
+  "pdf": "benchmark_s11.pdf",
+  "pdf_sha256": "3c6ae9fdf25617fdda51bdb7c5264f816ec55cfe32c66df53d8ded226aebd404",
+  "library_version": "P2A-1"
+ }
+}

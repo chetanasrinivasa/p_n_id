@@ -1,0 +1,691 @@
+{
+ "version": "catalogue-1",
+ "legend": "inputs/214THP1-DOINA-PSO-0100-001-02-ISO.pdf",
+ "note": "Symbol families of the project legend. legend_region (PDF points on the legend sheet) locates the reference glyph only; nothing here refers to a target drawing. method: signature = engine features on layer input; triangles = triangles meeting at a point; stem = shape on the valve stem; rule = geometric rule; letter = box with a letter; glyph = legend strokes matched under rotation, mirroring and scale; text = embedded text; too_simple / not_a_component = no pass, see note.",
+ "families": [
+  {
+   "family": "ball_valve",
+   "label": "Ball valve",
+   "kind": "valve",
+   "method": "signature",
+   "legend_region": [580.6, 1142.7, 597.5, 1154.1]
+  },
+  {
+   "family": "globe_valve",
+   "label": "Globe valve",
+   "kind": "valve",
+   "method": "signature",
+   "legend_region": [580.9, 1172.2, 597.8, 1183.6]
+  },
+  {
+   "family": "butterfly_valve",
+   "label": "Butterfly valve",
+   "kind": "valve",
+   "method": "signature",
+   "legend_region": [581.4, 1201.7, 598.4, 1213.1]
+  },
+  {
+   "family": "check_valve",
+   "label": "Check valve",
+   "kind": "valve",
+   "method": "signature",
+   "legend_region": [581.9, 1231.1, 598.8, 1242.4]
+  },
+  {
+   "family": "gate_valve",
+   "label": "Gate valve (or generic valve)",
+   "kind": "valve",
+   "method": "signature",
+   "legend_region": [580.6, 1258.8, 597.5, 1270.1]
+  },
+  {
+   "family": "pressure_safety_valve",
+   "label": "Pressure safety valve",
+   "kind": "valve",
+   "method": "triangles",
+   "legend_region": [580.1, 1285.4, 594.2, 1303.2]
+  },
+  {
+   "family": "four_way_valve",
+   "label": "4-way valve",
+   "kind": "valve",
+   "method": "triangles",
+   "legend_region": [580.0, 1312.8, 597.0, 1329.9]
+  },
+  {
+   "family": "plug_valve",
+   "label": "Plug valve",
+   "kind": "valve",
+   "method": "glyph",
+   "legend_region": [781.8, 1142.7, 804.5, 1154.1]
+  },
+  {
+   "family": "three_way_valve",
+   "label": "3-way valve",
+   "kind": "valve",
+   "method": "triangles",
+   "legend_region": [783.6, 1172.2, 800.6, 1186.4]
+  },
+  {
+   "family": "angle_valve",
+   "label": "Angle valve",
+   "kind": "valve",
+   "method": "triangles",
+   "legend_region": [786.4, 1195.6, 800.6, 1209.8]
+  },
+  {
+   "family": "condensate_trap",
+   "label": "Condensate trap",
+   "kind": "valve",
+   "method": "glyph",
+   "legend_region": [781.8, 1223.0, 801.6, 1234.4]
+  },
+  {
+   "family": "slide_gate",
+   "label": "Slide gate",
+   "kind": "valve",
+   "method": "glyph",
+   "legend_region": [780.6, 1250.8, 801.0, 1257.9]
+  },
+  {
+   "family": "solids_diverter_valve",
+   "label": "Solids diverter valve",
+   "kind": "valve",
+   "method": "glyph",
+   "legend_region": [783.2, 1269.5, 812.2, 1303.6]
+  },
+  {
+   "family": "pressure_vacuum_relief_valve",
+   "label": "Pressure-vacuum relief valve",
+   "kind": "valve",
+   "method": "triangles",
+   "legend_region": [783.6, 1307.0, 800.7, 1328.4]
+  },
+  {
+   "family": "pneumatic_diaphragm",
+   "label": "Pneumatic diaphragm actuator",
+   "kind": "actuator",
+   "method": "stem",
+   "legend_region": [571.0, 1390.0, 590.0, 1421.0]
+  },
+  {
+   "family": "pneumatic_cylinder",
+   "label": "Pneumatic cylinder actuator",
+   "kind": "actuator",
+   "method": "stem",
+   "legend_region": [569.0, 1436.0, 588.0, 1470.0]
+  },
+  {
+   "family": "manual",
+   "label": "Manual actuator",
+   "kind": "actuator",
+   "method": "stem",
+   "legend_region": [794.0, 1446.0, 813.0, 1470.0]
+  },
+  {
+   "family": "fail_closed",
+   "label": "Fail closed position",
+   "kind": "actuator",
+   "method": "text",
+   "note": "read from the F.C. text beside the valve"
+  },
+  {
+   "family": "fail_open",
+   "label": "Fail open position",
+   "kind": "actuator",
+   "method": "text",
+   "note": "read from the F.O. text beside the valve"
+  },
+  {
+   "family": "fail_last",
+   "label": "Fail locked / last position",
+   "kind": "actuator",
+   "method": "text",
+   "note": "read from the F.L. text beside the valve; the legend also draws two bars on the stem"
+  },
+  {
+   "family": "concentric_reducer",
+   "label": "Concentric reducer",
+   "kind": "piping",
+   "method": "rule",
+   "legend_region": [766.4, 437.0, 777.0, 447.6]
+  },
+  {
+   "family": "female_cap",
+   "label": "Female cap",
+   "kind": "piping",
+   "method": "rule",
+   "legend_region": [765.7, 383.1, 771.5, 400.1]
+  },
+  {
+   "family": "weld_cap",
+   "label": "Weld cap",
+   "kind": "piping",
+   "method": "rule",
+   "legend_region": [771.1, 416.5, 774.7, 427.8]
+  },
+  {
+   "family": "atmospheric_vent",
+   "label": "Atmospheric vent",
+   "kind": "piping",
+   "method": "rule",
+   "legend_region": [751.2, 174.0, 767.2, 191.7]
+  },
+  {
+   "family": "open_discharge",
+   "label": "Open discharge",
+   "kind": "piping",
+   "method": "rule",
+   "legend_region": [765.1, 535.0, 781.1, 549.0]
+  },
+  {
+   "family": "hose_connection",
+   "label": "Hose connection",
+   "kind": "piping",
+   "method": "rule",
+   "legend_region": [764.6, 688.6, 791.6, 700.0]
+  },
+  {
+   "family": "strainer",
+   "label": "Filter, strainer",
+   "kind": "piping",
+   "method": "rule",
+   "legend_region": [764.2, 514.4, 784.1, 529.0]
+  },
+  {
+   "family": "flexible_joint",
+   "label": "Flexible joint",
+   "kind": "piping",
+   "method": "glyph",
+   "legend_region": [766.9, 562.2, 778.4, 573.6]
+  },
+  {
+   "family": "quick_connection",
+   "label": "Quick connection",
+   "kind": "piping",
+   "method": "glyph",
+   "legend_region": [770.4, 709.0, 787.0, 721.1]
+  },
+  {
+   "family": "high_vibration_hose",
+   "label": "High vibration flexible hose",
+   "kind": "piping",
+   "method": "glyph",
+   "legend_region": [770.0, 640.4, 798.4, 647.4]
+  },
+  {
+   "family": "flexible_hose",
+   "label": "Flexible hose",
+   "kind": "piping",
+   "method": "glyph",
+   "legend_region": [756.7, 664.6, 816.2, 680.3]
+  },
+  {
+   "family": "sucker",
+   "label": "Sucker",
+   "kind": "piping",
+   "method": "glyph",
+   "legend_region": [750.2, 146.3, 767.2, 160.5]
+  },
+  {
+   "family": "pressure_regulator",
+   "label": "Pressure regulator",
+   "kind": "valve",
+   "method": "stem",
+   "legend_region": [773.0, 74.0, 804.0, 106.5],
+   "note": "legend GENERIC SYMBOLS panel: generic body, diaphragm and a sensing line"
+  },
+  {
+   "family": "eccentric_reducer",
+   "label": "Eccentric reducer",
+   "kind": "piping",
+   "method": "rule",
+   "legend_region": [765.4, 460.6, 777.0, 472.4]
+  },
+  {
+   "family": "temporary_strainer",
+   "label": "Temporary strainer",
+   "kind": "piping",
+   "method": "glyph",
+   "legend_region": [765.0, 473.5, 778.0, 509.4]
+  },
+  {
+   "family": "blind_flange",
+   "label": "Blind flange",
+   "kind": "piping",
+   "method": "rule",
+   "legend_region": [761.6, 361.4, 766.5, 373.4]
+  },
+  {
+   "family": "spectacle_plate",
+   "label": "Spectacle plate (open / closed)",
+   "kind": "piping",
+   "method": "rule",
+   "legend_region": [571.5, 864.5, 609.0, 886.8],
+   "note": "open and closed are two states of one family"
+  },
+  {
+   "family": "rupture_disk",
+   "label": "Rupture disk",
+   "kind": "piping",
+   "method": "glyph",
+   "legend_region": [586.6, 701.3, 603.6, 712.6]
+  },
+  {
+   "family": "vortex_breaker",
+   "label": "Vortex breaker",
+   "kind": "piping",
+   "method": "too_simple",
+   "legend_region": [589.2, 919.6, 600.5, 931.0],
+   "note": "a plain T of two strokes: cannot be told from ordinary line work by shape"
+  },
+  {
+   "family": "plow",
+   "label": "Plow",
+   "kind": "piping",
+   "method": "glyph",
+   "legend_region": [787.7, 612.6, 816.0, 627.0]
+  },
+  {
+   "family": "expansion_joint",
+   "label": "Expansion joint",
+   "kind": "piping",
+   "method": "rule",
+   "legend_region": [784.0, 725.0, 816.0, 747.0]
+  },
+  {
+   "family": "flange_pair",
+   "label": "Flange pair",
+   "kind": "piping",
+   "method": "rule",
+   "note": "NOT IN THE LEGEND: two parallel bars with pipe on both sides, used at nozzles and pump suctions on the drawing"
+  },
+  {
+   "family": "discrete_instrument",
+   "label": "Discrete instrument",
+   "kind": "instrument",
+   "method": "rule",
+   "note": "legend instrument table: circle; the line inside gives the location"
+  },
+  {
+   "family": "shared_display",
+   "label": "Shared display, shared control",
+   "kind": "instrument",
+   "method": "rule",
+   "note": "legend instrument table: circle in a square"
+  },
+  {
+   "family": "computer_function",
+   "label": "Computer function",
+   "kind": "instrument",
+   "method": "rule",
+   "note": "legend instrument table: hexagon"
+  },
+  {
+   "family": "safety_system",
+   "label": "Safety instrumented system / PLC",
+   "kind": "instrument",
+   "method": "rule",
+   "note": "legend instrument table: diamond in a square"
+  },
+  {
+   "family": "solenoid",
+   "label": "Solenoid",
+   "kind": "instrument",
+   "method": "letter",
+   "legend_region": [578.4, 468.9, 594.7, 485.2]
+  },
+  {
+   "family": "magnetic_flow_meter",
+   "label": "Magnetic flow meter",
+   "kind": "instrument",
+   "method": "letter",
+   "legend_region": [580.8, 150.9, 597.8, 167.9]
+  },
+  {
+   "family": "coriolis_flow_meter",
+   "label": "Coriolis flow meter",
+   "kind": "instrument",
+   "method": "letter",
+   "legend_region": [580.1, 259.2, 596.9, 275.9]
+  },
+  {
+   "family": "electropneumatic_converter",
+   "label": "Electropneumatic converter (I/P)",
+   "kind": "instrument",
+   "method": "letter",
+   "legend_region": [578.8, 521.1, 595.2, 537.5]
+  },
+  {
+   "family": "interlock",
+   "label": "Electrical interlock",
+   "kind": "instrument",
+   "method": "rule",
+   "legend_region": [580.0, 492.8, 601.3, 514.0]
+  },
+  {
+   "family": "rotameter",
+   "label": "Rotameter",
+   "kind": "instrument",
+   "method": "rule",
+   "legend_region": [570.0, 79.0, 619.0, 114.0]
+  },
+  {
+   "family": "venturi_flow_meter",
+   "label": "Venturi flow meter",
+   "kind": "instrument",
+   "method": "glyph",
+   "legend_region": [577.3, 177.6, 603.0, 194.7]
+  },
+  {
+   "family": "pitot_flow_meter",
+   "label": "Averaging pitot tube flow meter",
+   "kind": "instrument",
+   "method": "glyph",
+   "legend_region": [582.6, 206.0, 596.6, 220.0]
+  },
+  {
+   "family": "integral_orifice_plate",
+   "label": "Integral orifice plate flow meter",
+   "kind": "instrument",
+   "method": "glyph",
+   "legend_region": [566.3, 231.3, 610.4, 248.3]
+  },
+  {
+   "family": "sonic_flow_meter",
+   "label": "Sonic flow meter",
+   "kind": "instrument",
+   "method": "glyph",
+   "legend_region": [581.4, 307.4, 598.4, 324.4]
+  },
+  {
+   "family": "conditioning_orifice_plate",
+   "label": "Conditioning orifice plate",
+   "kind": "instrument",
+   "method": "glyph",
+   "legend_region": [575.6, 333.8, 606.8, 366.4]
+  },
+  {
+   "family": "skin_temperature_element",
+   "label": "Skin type temperature element",
+   "kind": "instrument",
+   "method": "glyph",
+   "legend_region": [578.4, 395.2, 597.7, 421.2]
+  },
+  {
+   "family": "take_over_point",
+   "label": "Take over point",
+   "kind": "instrument",
+   "method": "rule",
+   "legend_region": [574.9, 553.7, 608.2, 582.5]
+  },
+  {
+   "family": "diaphragm_seal",
+   "label": "Diaphragm seal",
+   "kind": "instrument",
+   "method": "glyph",
+   "legend_region": [581.3, 682.7, 611.0, 691.2]
+  },
+  {
+   "family": "corrosion_coupon",
+   "label": "Corrosion coupon",
+   "kind": "instrument",
+   "method": "glyph",
+   "legend_region": [588.5, 968.1, 605.8, 984.9]
+  },
+  {
+   "family": "conductivity_analyzer",
+   "label": "Analyzer indicator transmitter, conductivity",
+   "kind": "instrument",
+   "method": "glyph",
+   "legend_region": [587.6, 1069.6, 604.6, 1086.6]
+  },
+  {
+   "family": "ph_analyzer",
+   "label": "Analyzer indicator transmitter, pH",
+   "kind": "instrument",
+   "method": "glyph",
+   "legend_region": [777.1, 1049.4, 794.2, 1066.5]
+  },
+  {
+   "family": "vortex_flow_meter",
+   "label": "Vortex flow meter",
+   "kind": "instrument",
+   "method": "glyph",
+   "legend_region": [580.0, 283.0, 599.0, 301.5]
+  },
+  {
+   "family": "orifice_plate",
+   "label": "Orifice plate",
+   "kind": "instrument",
+   "method": "glyph",
+   "legend_region": [576.0, 117.0, 603.0, 141.0]
+  },
+  {
+   "family": "thermowell",
+   "label": "Well for temperature element",
+   "kind": "instrument",
+   "method": "too_simple",
+   "legend_region": [584.0, 435.0, 596.0, 457.0],
+   "note": "two short bars and a stem: cannot be told from ordinary line work by shape"
+  },
+  {
+   "family": "nuclear_sensor",
+   "label": "Nuclear sensor",
+   "kind": "instrument",
+   "method": "too_simple",
+   "legend_region": [781.8, 1031.4, 789.6, 1032.9],
+   "note": "a single short wave stroke"
+  },
+  {
+   "family": "pump",
+   "label": "Pump",
+   "kind": "equipment",
+   "method": "glyph",
+   "legend_region": [772.8, 786.6, 808.7, 822.5]
+  },
+  {
+   "family": "fan",
+   "label": "Fan",
+   "kind": "equipment",
+   "method": "glyph",
+   "legend_region": [772.1, 749.3, 803.4, 780.6]
+  },
+  {
+   "family": "sump_pump",
+   "label": "Sump pump",
+   "kind": "equipment",
+   "method": "glyph",
+   "legend_region": [772.8, 827.9, 796.9, 863.2]
+  },
+  {
+   "family": "dosing_pump",
+   "label": "Dosing pump",
+   "kind": "equipment",
+   "method": "glyph",
+   "legend_region": [770.6, 870.9, 802.0, 926.2]
+  },
+  {
+   "family": "motor_actuator",
+   "label": "Motor type actuator",
+   "kind": "equipment",
+   "method": "glyph",
+   "legend_region": [778.2, 929.6, 792.0, 955.8]
+  },
+  {
+   "family": "damper",
+   "label": "Damper",
+   "kind": "equipment",
+   "method": "glyph",
+   "legend_region": [772.4, 964.6, 799.4, 983.4]
+  },
+  {
+   "family": "spray_sprinkler",
+   "label": "Spray sprinkler",
+   "kind": "equipment",
+   "method": "glyph",
+   "legend_region": [773.6, 992.6, 797.8, 1014.4]
+  },
+  {
+   "family": "electric_motor",
+   "label": "Electric motor",
+   "kind": "equipment",
+   "method": "rule",
+   "legend_region": [738.5, 117.4, 762.6, 132.6]
+  },
+  {
+   "family": "mixer",
+   "label": "Mixer",
+   "kind": "equipment",
+   "method": "glyph",
+   "legend_region": [582.0, 949.1, 610.9, 963.4]
+  },
+  {
+   "family": "tv_camera",
+   "label": "TV camera",
+   "kind": "equipment",
+   "method": "glyph",
+   "legend_region": [577.1, 1012.6, 608.9, 1035.5]
+  },
+  {
+   "family": "piston",
+   "label": "Piston",
+   "kind": "equipment",
+   "method": "glyph",
+   "legend_region": [581.4, 1042.5, 615.5, 1051.6]
+  },
+  {
+   "family": "return_spring",
+   "label": "Return spring",
+   "kind": "equipment",
+   "method": "glyph",
+   "legend_region": [587.0, 937.2, 595.2, 945.8]
+  },
+  {
+   "family": "vessel_outline",
+   "label": "Vessel or tank outline",
+   "kind": "equipment",
+   "method": "rule",
+   "note": "NOT IN THE LEGEND: two opposite round ends joined by straight sides"
+  },
+  {
+   "family": "capillary_tube",
+   "label": "Capillary tube",
+   "kind": "line_style",
+   "method": "not_a_component",
+   "note": "a line style or a mark on a line, not a countable component; signal lines have their own CAD layers"
+  },
+  {
+   "family": "pneumatic_signal",
+   "label": "Pneumatic signal",
+   "kind": "line_style",
+   "method": "not_a_component",
+   "note": "a line style or a mark on a line, not a countable component; signal lines have their own CAD layers"
+  },
+  {
+   "family": "electric_signal",
+   "label": "Electric signal",
+   "kind": "line_style",
+   "method": "not_a_component",
+   "note": "a line style or a mark on a line, not a countable component; signal lines have their own CAD layers"
+  },
+  {
+   "family": "internal_system_link",
+   "label": "Internal system link (software or data link)",
+   "kind": "line_style",
+   "method": "not_a_component",
+   "note": "a line style or a mark on a line, not a countable component; signal lines have their own CAD layers"
+  },
+  {
+   "family": "electric_heat_tracing",
+   "label": "Electric heat tracing",
+   "kind": "line_style",
+   "method": "not_a_component",
+   "note": "a line style or a mark on a line, not a countable component; signal lines have their own CAD layers"
+  },
+  {
+   "family": "package_delimitation",
+   "label": "Package delimitation",
+   "kind": "line_style",
+   "method": "not_a_component",
+   "note": "a line style or a mark on a line, not a countable component; signal lines have their own CAD layers"
+  },
+  {
+   "family": "plant_unit",
+   "label": "Plant unit",
+   "kind": "line_style",
+   "method": "not_a_component",
+   "note": "a line style or a mark on a line, not a countable component; signal lines have their own CAD layers"
+  },
+  {
+   "family": "battery_limit",
+   "label": "Battery limit",
+   "kind": "line_style",
+   "method": "not_a_component",
+   "note": "a line style or a mark on a line, not a countable component; signal lines have their own CAD layers"
+  },
+  {
+   "family": "pneumatic_transport_pipe",
+   "label": "Pneumatic transport pipe",
+   "kind": "line_style",
+   "method": "not_a_component",
+   "note": "a line style or a mark on a line, not a countable component; signal lines have their own CAD layers"
+  },
+  {
+   "family": "solids_duct",
+   "label": "Solids duct",
+   "kind": "line_style",
+   "method": "not_a_component",
+   "note": "a line style or a mark on a line, not a countable component; signal lines have their own CAD layers"
+  },
+  {
+   "family": "pipe_insulation",
+   "label": "Pipe insulation",
+   "kind": "line_style",
+   "method": "not_a_component",
+   "note": "a line style or a mark on a line, not a countable component; signal lines have their own CAD layers"
+  },
+  {
+   "family": "refractory_lined_pipe",
+   "label": "Refractory lined pipe",
+   "kind": "line_style",
+   "method": "not_a_component",
+   "note": "a line style or a mark on a line, not a countable component; signal lines have their own CAD layers"
+  },
+  {
+   "family": "equipment_insulation",
+   "label": "Equipment insulation",
+   "kind": "line_style",
+   "method": "not_a_component",
+   "note": "a line style or a mark on a line, not a countable component; signal lines have their own CAD layers"
+  },
+  {
+   "family": "instrument_heat_tracing",
+   "label": "Instrument heat tracing",
+   "kind": "line_style",
+   "method": "not_a_component",
+   "note": "a line style or a mark on a line, not a countable component; signal lines have their own CAD layers"
+  },
+  {
+   "family": "equipment_heat_tracing",
+   "label": "Equipment heat tracing",
+   "kind": "line_style",
+   "method": "not_a_component",
+   "note": "a line style or a mark on a line, not a countable component; signal lines have their own CAD layers"
+  },
+  {
+   "family": "line_slope",
+   "label": "Line slope",
+   "kind": "line_style",
+   "method": "not_a_component",
+   "note": "a line style or a mark on a line, not a countable component; signal lines have their own CAD layers"
+  },
+  {
+   "family": "piping_class_changes",
+   "label": "Piping class changes",
+   "kind": "line_style",
+   "method": "not_a_component",
+   "note": "a line style or a mark on a line, not a countable component; signal lines have their own CAD layers"
+  }
+ ]
+}

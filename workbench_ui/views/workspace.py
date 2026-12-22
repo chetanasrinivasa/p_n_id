@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import streamlit as st
 
-from workbench_ui import state, theme as T, workspace_theme
+from workbench_ui import design, state, theme as T, workspace_theme
 
 S = state.S
 CANVAS_HEIGHT = 'calc(100dvh - 292px)'      # drawing card minus its heading row and foot (as in the Studio)
@@ -25,9 +25,12 @@ def demo_status():
     st.markdown('\n'.join(f'- {t}' for t in T.LIMITATIONS))
 
 
-def header(title, context):
-    """Page heading (30 px), the drawing and its state, and the Demo mode indicator at the right."""
+def header(title, context, refreshed=False):
+    """Page heading (30 px), the drawing and its state, and the Demo mode indicator at the right. refreshed=True
+    applies the refreshed CAD-style design (workbench_ui/design.py) on this page."""
     workspace_theme.setup()
+    if refreshed:
+        design.setup()
     with st.container(key='ws_header'):
         head, mode = st.columns([8.9, 1.4], vertical_alignment='center', gap='small')
         name = S.get('ev_inputs', {}).get('drawing', {}).get('name')

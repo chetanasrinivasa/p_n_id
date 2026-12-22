@@ -1,0 +1,14 @@
+{
+  "a7526f667d27d9cabd28611d87be8e3a01346445b362c81f7eceaf0ba09e9730": {
+    "file": "specs/synthetic/SYN-VSS-001_revA.pdf",
+    "provenance": "synthetic fixture supplied with the PoC (invented rules)"
+  },
+  "b159bdd8680ff710dbcb1553dea21a2d5b2819b8e8be4dbde88acdea0c8f136b": {
+    "file": "specs/synthetic/SYN-VSS-001_revB.pdf",
+    "provenance": "synthetic fixture supplied with the PoC (invented rules)"
+  },
+  "444e68a2200fc168f6c83a29b244ca485c4ede3a9b309a1f9abfd3c9ed928f2f": {
+    "file": "demo_customer_spec.pdf",
+    "provenance": "synthetic fixture supplied with the PoC (invented rules)"
+  }
+}
